@@ -6,7 +6,9 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Caviar.Core.Censure;
+using Caviar.Core.Detection;
 using Caviar.Core.Modele;
 
 namespace Caviar.Gui;
@@ -16,6 +18,9 @@ internal enum Outil
     Texte,
     Rectangle,
 }
+
+/// <summary>Une censure telle que le panneau la montre.</summary>
+internal sealed record Ligne(int Indice, bool Accepte, string Titre, string Detail);
 
 public sealed partial class FenetrePrincipale : Window
 {
@@ -43,7 +48,30 @@ public sealed partial class FenetrePrincipale : Window
         BoutonAjuster.Click += (_, _) => AjusterALaLargeur();
         BoutonAnnuler.Click += (_, _) => Annuler();
         BoutonSupprimer.Click += (_, _) => Supprimer();
+        BoutonChercher.Click += (_, _) => AnalyseEnCours = ChercherAsync();
+        BoutonReperer.Click += (_, _) => AnalyseEnCours = RepererAsync();
+        SaisieRecherche.KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Enter)
+            {
+                e.Handled = true;
+                AnalyseEnCours = ChercherAsync();
+            }
+        };
+        BoutonToutAccepter.Click += (_, _) => AccepterTout(true);
+        BoutonToutRefuser.Click += (_, _) => AccepterTout(false);
+        Liste.AddHandler(Button.ClickEvent, Cocher);
         Liste.SelectionChanged += (_, _) => MontrerChoisie();
+        // Recliquer la ligne déjà choisie ramène aussi à son occurrence.
+        Liste.Tapped += (_, e) =>
+        {
+            // Une ligne seulement : ni sa case, ni la barre de défilement.
+            if (e.Source is Visual v && v.FindAncestorOfType<ListBoxItem>(includeSelf: true) is not null
+                && v.FindAncestorOfType<CheckBox>(includeSelf: true) is null)
+            {
+                MontrerChoisie();
+            }
+        };
         Defilement.AddHandler(PointerWheelChangedEvent, Molette, RoutingStrategies.Tunnel);
         AddHandler(KeyDownEvent, Raccourci, RoutingStrategies.Tunnel);
         AddHandler(DragDrop.DragOverEvent, (_, e) =>
@@ -60,6 +88,9 @@ public sealed partial class FenetrePrincipale : Window
 
     /// <summary>Demande avant de perdre des zones non exportées ; remplaçable par les tests.</summary>
     internal Func<Task<bool>> ConfirmerPerte { get; set; }
+
+    /// <summary>La dernière recherche ou le dernier repérage lancé.</summary>
+    internal Task AnalyseEnCours { get; private set; } = Task.CompletedTask;
 
     internal IReadOnlyList<Proposition> Propositions => _propositions;
 
@@ -133,7 +164,7 @@ public sealed partial class FenetrePrincipale : Window
             return;
         }
 
-        var zones = _propositions.SelectMany(p => p.Zones).ToList();
+        var zones = _propositions.Where(p => p.Accepte).SelectMany(p => p.Zones).ToList();
         Occuper(true);
         Informer("Censure et vérification de la copie en cours…");
         try
@@ -152,13 +183,92 @@ public sealed partial class FenetrePrincipale : Window
         }
     }
 
-    /// <summary>Ajoute des censures à la liste, en une seule action annulable.</summary>
-    internal void Ajouter(IReadOnlyList<Proposition> propositions)
+    /// <summary>
+    /// Ajoute des censures à la liste, en une seule action annulable, et rend leur nombre. Une proposition
+    /// d'un détecteur qui désigne un passage déjà listé est écartée : en double, la refuser ne suffirait pas.
+    /// </summary>
+    internal int Ajouter(IReadOnlyList<Proposition> propositions)
     {
-        Modifier([.. _propositions, .. propositions]);
-        ChoisirSansDefiler(_propositions.Count - 1); // la zone est là où la personne vient de la tracer
-        Liste.ScrollIntoView(Liste.SelectedIndex);
+        List<Proposition> toutes = [.. _propositions];
+        foreach (var p in propositions)
+        {
+            if (p.Origine == Origine.Manuelle || !toutes.Any(autre => autre.Zones.SequenceEqual(p.Zones)))
+            {
+                toutes.Add(p);
+            }
+        }
+
+        var ajoutees = toutes.Count - _propositions.Count;
+        if (ajoutees > 0)
+        {
+            Modifier(toutes);
+            ChoisirSansDefiler(_propositions.Count - 1); // la zone est là où la personne vient de la tracer
+            Liste.ScrollIntoView(Liste.SelectedIndex);
+        }
+
+        return ajoutees;
     }
+
+    private async Task ChercherAsync()
+    {
+        var expression = SaisieRecherche.Text ?? "";
+        await AnalyserAsync(() => new RechercheMot(expression), $"Aucune occurrence de « {expression.Trim()} » trouvée.");
+    }
+
+    private Task RepererAsync() => AnalyserAsync(() => new ReperageDonnees(), "Aucune donnée sensible repérée.");
+
+    private async Task AnalyserAsync(Func<IDetecteur> creer, string rien)
+    {
+        if (_occupe || _document is not { } document)
+        {
+            return;
+        }
+
+        Occuper(true);
+        Informer("Analyse du texte en cours…");
+        try
+        {
+            var (trouvees, sansTexte) = await Task.Run(() => (
+                document.Detecter(creer()),
+                Enumerable.Range(1, document.NombrePages)
+                    .Where(page => document.LireTexte(page).Rectangles.All(r => r is null))
+                    .ToList()));
+            var ajoutees = Ajouter(trouvees);
+            var bilan = trouvees.Count == 0 ? rien
+                : ajoutees == 0 ? $"Aucun nouveau résultat : {trouvees.Count} trouvé(s), déjà dans la liste."
+                : $"{ajoutees} résultat(s) ajouté(s) à la liste.";
+            var images = sansTexte.Count == 0 ? ""
+                : $" Page(s) sans texte : {string.Join(", ", sansTexte)} — à censurer avec l'outil Rectangle.";
+            Informer($"{bilan} Les images et les pages scannées ne sont pas analysées.{images}");
+        }
+        catch (CaviarException e)
+        {
+            Signaler(e.Message);
+        }
+        catch (Exception e)
+        {
+            Signaler($"L'analyse du texte a échoué, rien n'a été ajouté : {e.Message}");
+        }
+        finally
+        {
+            Occuper(false);
+        }
+    }
+
+    /// <summary>La case d'une ligne : refuse la censure, ou la rétablit.</summary>
+    private void Cocher(object? sender, RoutedEventArgs e)
+    {
+        if (e.Source is CheckBox { DataContext: Ligne ligne })
+        {
+            Modifier([.. _propositions.Select((p, i) => i == ligne.Indice ? p with { Accepte = !ligne.Accepte } : p)]);
+            ChoisirSansDefiler(ligne.Indice);
+            Liste.ScrollIntoView(ligne.Indice);
+        }
+    }
+
+    /// <summary>Accepte ou refuse d'un coup les résultats ; les zones tracées à la main ne bougent pas.</summary>
+    private void AccepterTout(bool accepte) => Modifier(
+        [.. _propositions.Select(p => p.Origine == Origine.Manuelle ? p : p with { Accepte = accepte })]);
 
     /// <summary>Choisit dans la liste la zone qui est sous un point de la page, en points PDF.</summary>
     internal void Choisir(int page, Point p) =>
@@ -255,21 +365,43 @@ public sealed partial class FenetrePrincipale : Window
         _miseAJour = true;
         Liste.ItemsSource = _propositions.Select(Decrire).ToList();
         ChoisirSansDefiler(Math.Min(choisie, _propositions.Count - 1));
-        TitreZones.Text = $"Zones à censurer ({_propositions.Count})";
+        var acceptees = _propositions.Count(p => p.Accepte);
+        TitreZones.Text = acceptees == _propositions.Count
+            ? $"Zones à censurer ({acceptees})"
+            : $"Zones à censurer ({acceptees} sur {_propositions.Count})";
         Accueil.IsVisible = _document is null;
-        BoutonExporter.IsEnabled = _document is not null && _propositions.Count > 0;
+        BoutonExporter.IsEnabled = _document is not null && acceptees > 0;
+        SaisieRecherche.IsEnabled = BoutonChercher.IsEnabled = BoutonReperer.IsEnabled = _document is not null;
+        BoutonToutAccepter.IsEnabled = _propositions.Any(p => p.Origine != Origine.Manuelle && !p.Accepte);
+        BoutonToutRefuser.IsEnabled = _propositions.Any(p => p.Origine != Origine.Manuelle && p.Accepte);
         BoutonAnnuler.IsEnabled = _historique.Count > 0;
         BoutonSupprimer.IsEnabled = Choisie >= 0;
         BoutonReduire.IsEnabled = BoutonAgrandir.IsEnabled = BoutonAjuster.IsEnabled = _document is not null;
         Redessiner();
     }
 
-    private static string Decrire(Proposition p)
+    private static Ligne Decrire(Proposition p, int indice)
     {
         var texte = p.Texte.ReplaceLineEndings(" ");
-        var objet = texte.Length == 0 ? "rectangle" : $"« {(texte.Length > 60 ? texte[..60] + "…" : texte)} »";
-        return $"Page {p.Zones[0].Page} — {objet}";
+        var detail = texte.Length == 0 ? "" : $"« {(texte.Length > 60 ? texte[..60] + "…" : texte)} »";
+        var refus = p.Accepte ? "" : " (refusé)";
+        return new Ligne(indice, p.Accepte, $"Page {p.Zones[0].Page} — {Libelle(p)}{refus}", detail);
     }
+
+    private static string Libelle(Proposition p) => p.Categorie switch
+    {
+        Categorie.Email => "E-mail",
+        Categorie.Telephone => "Téléphone",
+        Categorie.Iban => "IBAN",
+        Categorie.CarteBancaire => "Carte bancaire",
+        Categorie.SecuriteSociale => "Sécurité sociale",
+        Categorie.Siren => "SIREN",
+        Categorie.Siret => "SIRET",
+        Categorie.Nom => "Nom",
+        Categorie.Adresse => "Adresse",
+        _ when p.Origine == Origine.Recherche => "Mot recherché",
+        _ => p.Texte.Length == 0 ? "Rectangle" : "Texte sélectionné",
+    };
 
     private void Redessiner()
     {
@@ -368,11 +500,12 @@ public sealed partial class FenetrePrincipale : Window
         }
 
         var controle = e.KeyModifiers.HasFlag(KeyModifiers.Control);
-        if (e.Key == Key.Delete)
+        var saisie = e.Source is TextBox; // Suppr et Ctrl+Z y corrigent le texte, pas les zones
+        if (e.Key == Key.Delete && !saisie)
         {
             Supprimer();
         }
-        else if (controle && e.Key == Key.Z)
+        else if (controle && e.Key == Key.Z && !saisie)
         {
             Annuler();
         }

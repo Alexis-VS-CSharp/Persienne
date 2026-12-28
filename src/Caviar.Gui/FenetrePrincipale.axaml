@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Caviar.Gui"
         x:Class="Caviar.Gui.FenetrePrincipale"
         Title="Caviar" Width="1100" Height="750" MinWidth="700" MinHeight="400"
         DragDrop.AllowDrop="True">
@@ -21,13 +22,34 @@
     </Border>
 
     <DockPanel DockPanel.Dock="Right" Width="270" Margin="8">
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <Button x:Name="BoutonChercher" DockPanel.Dock="Right" Content="Chercher" Margin="4,0,0,0"
+                ToolTip.Tip="Toutes les occurrences, en mots entiers, sans tenir compte des majuscules ni des accents" />
+        <TextBox x:Name="SaisieRecherche" Watermark="Mot à censurer" />
+      </DockPanel>
+      <Button x:Name="BoutonReperer" DockPanel.Dock="Top" Content="Repérer les données sensibles"
+              ToolTip.Tip="E-mails, téléphones, IBAN, cartes bancaires, numéros de sécurité sociale, SIREN et SIRET"
+              HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,0,12" />
       <TextBlock x:Name="TitreZones" DockPanel.Dock="Top" FontWeight="Bold" Margin="0,0,0,8" />
       <Button x:Name="BoutonSupprimer" DockPanel.Dock="Bottom" Content="Supprimer la zone"
               ToolTip.Tip="Suppr" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,8,0,0" />
+      <UniformGrid DockPanel.Dock="Bottom" Columns="2" Margin="0,8,0,0">
+        <Button x:Name="BoutonToutAccepter" Content="Tout rétablir" ToolTip.Tip="Censurer de nouveau tous les résultats"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,4,0" />
+        <Button x:Name="BoutonToutRefuser" Content="Tout refuser" ToolTip.Tip="Ne censurer aucun résultat ; les zones tracées à la main restent"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="4,0,0,0" />
+      </UniformGrid>
       <ListBox x:Name="Liste" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
         <ListBox.ItemTemplate>
-          <DataTemplate x:DataType="x:String">
-            <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+          <DataTemplate x:DataType="local:Ligne">
+            <DockPanel>
+              <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Accepte, Mode=OneWay}" MinWidth="0" Margin="0,0,8,0"
+                        VerticalAlignment="Top" ToolTip.Tip="Coché : sera censuré. Décoché : refusé." />
+              <StackPanel>
+                <TextBlock Text="{Binding Titre}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Detail}" TextWrapping="Wrap" />
+              </StackPanel>
+            </DockPanel>
           </DataTemplate>
         </ListBox.ItemTemplate>
       </ListBox>

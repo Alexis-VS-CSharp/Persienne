@@ -22,6 +22,8 @@ internal sealed class VuePage : Control
     private static readonly IBrush Fond = new SolidColorBrush(Colors.Black, 0.45);
     private static readonly IPen Bord = new Pen(Brushes.Crimson, 1);
     private static readonly IPen BordChoisi = new Pen(Brushes.Orange, 3);
+    private static readonly IPen BordRefuse = new Pen(Brushes.DimGray, 1, DashStyle.Dash);
+    private static readonly IPen BordRefuseChoisi = new Pen(Brushes.Orange, 3, DashStyle.Dash);
 
     private readonly FenetrePrincipale _fenetre;
     private readonly byte[] _contenu;
@@ -163,7 +165,15 @@ internal sealed class VuePage : Control
         {
             foreach (var zone in propositions[i].Zones.Where(z => z.Page == Numero))
             {
-                context.DrawRectangle(Fond, i == _fenetre.Choisie ? BordChoisi : Bord, Affiche(zone.Rectangle));
+                // Refusée : le texte reste lisible, seul un pointillé dit où elle était.
+                var (fond, bord) = (propositions[i].Accepte, i == _fenetre.Choisie) switch
+                {
+                    (true, false) => (Fond, Bord),
+                    (true, true) => (Fond, BordChoisi),
+                    (false, false) => (null, BordRefuse),
+                    (false, true) => (null, BordRefuseChoisi),
+                };
+                context.DrawRectangle(fond, bord, Affiche(zone.Rectangle));
             }
         }
 
