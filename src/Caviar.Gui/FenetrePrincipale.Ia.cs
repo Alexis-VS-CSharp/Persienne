@@ -19,7 +19,7 @@ public sealed partial class FenetrePrincipale
     internal Func<DocumentPdf, IProgress<double>, CancellationToken, IReadOnlyList<Proposition>> DetecterIa { get; set; } =
         (document, progres, annulation) =>
         {
-            using var detecteur = DetecteurIa.Ouvrir();
+            using var detecteur = DetecteurIa.Ouvrir("relancez la détection : Caviar proposera de le télécharger");
             return detecteur.Detecter(document, progres, annulation);
         };
 
