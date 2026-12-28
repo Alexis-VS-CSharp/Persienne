@@ -119,12 +119,12 @@ S'il reste des zones non exportées, il vous demande avant (**Abandonner les zon
 - **« Le moteur d'IA (ONNX Runtime) ne se charge pas sur ce système »** : un composant de
   Windows manque peut-être. Vous pouvez essayer d'installer le « Microsoft Visual C++
   Redistributable » (version x64) : <https://aka.ms/vs/17/release/vc_redist.x64.exe>, puis
-  relancer Caviar. (Le message parle aussi de Linux : sous Windows, n'en tenez pas compte.)
+  relancer Caviar.
 - **« Le modèle n'a pas pu être installé »** : vérifiez votre connexion Internet et l'espace
   libre sur le disque, puis cliquez de nouveau sur **Détecter les noms et adresses**.
-- **« Le modèle d'IA … ne se charge pas »** : fermez Caviar, supprimez le dossier indiqué dans
-  le message, rouvrez Caviar et relancez la détection, qui proposera de le télécharger à
-  nouveau. (Le message cite une commande `caviar modele installer` : elle n'est pas nécessaire.)
+- **« Le modèle d'IA … ne se charge pas »** : supprimez le dossier indiqué dans le message,
+  puis cliquez de nouveau sur **Détecter les noms et adresses** : Caviar proposera de le
+  télécharger à nouveau.
 - **« Une petite image … n'est couverte qu'en partie »** : agrandissez le rectangle pour
   couvrir toute l'image.
 

@@ -37,12 +37,15 @@ public sealed partial class DetecteurIa : IDetecteur, IDisposable
     }
 
     /// <summary>Charge le modèle installé (quelques secondes). Aucun accès réseau.</summary>
-    public static DetecteurIa Ouvrir()
+    /// <param name="telecharger">
+    /// Comment obtenir le modèle, pour les messages d'erreur ; par défaut, la ligne de commande.
+    /// </param>
+    public static DetecteurIa Ouvrir(string telecharger = $"lancez « {ModeleIa.CommandeInstallation} »")
     {
         if (!ModeleIa.EstInstalle)
         {
             throw new CaviarException(
-                $"Le modèle d'IA n'est pas installé. Lancez « {ModeleIa.CommandeInstallation} » (environ {ModeleIa.Taille / 1_000_000} Mo, une seule fois), puis réessayez.");
+                $"Le modèle d'IA n'est pas installé. Pour le télécharger (environ {ModeleIa.Taille / 1_000_000} Mo, une seule fois), {telecharger}.");
         }
 
         try
@@ -52,9 +55,7 @@ public sealed partial class DetecteurIa : IDetecteur, IDisposable
         }
         catch (Exception e) when (e is TypeInitializationException or DllNotFoundException)
         {
-            // La bibliothèque fournie par Microsoft exige glibc : Alpine (musl) doit fournir la sienne.
-            throw new CaviarException(
-                "Le moteur d'IA (ONNX Runtime) ne se charge pas sur ce système. Sous Linux avec musl (Alpine), la bibliothèque « libonnxruntime.so » 1.30 de la distribution doit être trouvable.", e);
+            throw new CaviarException(MoteurAbsent(OperatingSystem.IsWindows()), e);
         }
 
         try
@@ -68,9 +69,15 @@ public sealed partial class DetecteurIa : IDetecteur, IDisposable
         catch (Exception e)
         {
             throw new CaviarException(
-                $"Le modèle d'IA de « {ModeleIa.Dossier} » ne se charge pas ({e.Message}). Supprimez ce dossier, puis lancez « {ModeleIa.CommandeInstallation} ».", e);
+                $"Le modèle d'IA de « {ModeleIa.Dossier} » ne se charge pas ({e.Message}). Supprimez ce dossier, puis {telecharger}.", e);
         }
     }
+
+    internal static string MoteurAbsent(bool windows) =>
+        "Le moteur d'IA (ONNX Runtime) ne se charge pas sur ce système. " + (windows
+            ? "Il manque peut-être un composant de Windows : installez « Microsoft Visual C++ Redistributable » (x64), depuis https://aka.ms/vs/17/release/vc_redist.x64.exe, puis relancez Caviar."
+            // La bibliothèque fournie par Microsoft exige glibc : Alpine (musl) doit fournir la sienne.
+            : "Sous Linux avec musl (Alpine), la bibliothèque « libonnxruntime.so » 1.30 de la distribution doit être trouvable.");
 
     public IEnumerable<Proposition> Detecter(TextePage page) => Detecter([page]);
 

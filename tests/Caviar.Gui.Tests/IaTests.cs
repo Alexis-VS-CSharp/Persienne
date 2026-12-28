@@ -235,4 +235,24 @@ public sealed class IaTests : BancDeFenetre
         Assert.False(fenetre.Relecture.IsVisible);
         Assert.False(fenetre.Progression.IsVisible);
     }
+
+    [AvaloniaFact]
+    public async Task Missing_model_message_does_not_send_to_the_command_line()
+    {
+        var fenetre = await Ouvrir(Lignes("Paul"));
+        fenetre.ModeleInstalle = () => true; // le vrai détecteur, lui, ne trouvera rien
+        var avant = Environment.GetEnvironmentVariable("CAVIAR_MODELES");
+        Environment.SetEnvironmentVariable("CAVIAR_MODELES", Path.Combine(Dossier, "vide"));
+        try
+        {
+            await Detecter(fenetre);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("CAVIAR_MODELES", avant);
+        }
+
+        Assert.Contains("relancez la détection", fenetre.Message.Text);
+        Assert.DoesNotContain("modele installer", fenetre.Message.Text);
+    }
 }

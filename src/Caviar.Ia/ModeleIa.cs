@@ -90,7 +90,7 @@ public static class ModeleIa
                 if (obtenue != fichier.Sha256)
                 {
                     throw new CaviarException(
-                        $"Téléchargement rejeté : « {fichier.Nom} » n'a pas l'empreinte SHA-256 attendue ({obtenue} au lieu de {fichier.Sha256}). Rien n'a été installé ; relancez « {CommandeInstallation} ».");
+                        $"Téléchargement rejeté : « {fichier.Nom} » n'a pas l'empreinte SHA-256 attendue ({obtenue} au lieu de {fichier.Sha256}). Rien n'a été installé ; réessayez.");
                 }
             }
 

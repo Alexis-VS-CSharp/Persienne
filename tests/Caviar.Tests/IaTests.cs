@@ -113,6 +113,16 @@ public sealed class IaTests : IDisposable
     }
 
     [Fact]
+    public void Engine_failure_message_only_speaks_of_the_current_system()
+    {
+        var windows = DetecteurIa.MoteurAbsent(windows: true);
+        Assert.Contains("Visual C++", windows);
+        Assert.DoesNotContain("Linux", windows);
+        Assert.DoesNotContain("Alpine", windows);
+        Assert.Contains("libonnxruntime.so", DetecteurIa.MoteurAbsent(windows: false));
+    }
+
+    [Fact]
     public async Task Censor_command_refuses_the_ai_option()
     {
         var source = Pdf([Nom]);
