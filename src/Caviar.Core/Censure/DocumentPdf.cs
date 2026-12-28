@@ -106,8 +106,7 @@ public sealed class DocumentPdf
         }
 
         var cible = Path.GetFullPath(destination);
-        var casse = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-        if (string.Equals(Resoudre(cible), Resoudre(_source), casse))
+        if (EstLaSource(cible))
         {
             throw new CaviarException($"« {destination} » est le fichier d'origine, qui n'est jamais modifié. Choisissez un autre nom pour la copie.");
         }
@@ -134,8 +133,26 @@ public sealed class DocumentPdf
         }
     }
 
-    private static string Resoudre(string chemin) =>
-        File.Exists(chemin) ? File.ResolveLinkTarget(chemin, returnFinalTarget: true)?.FullName ?? chemin : chemin;
+    /// <summary>Le chemin désigne-t-il le fichier ouvert, directement ou par des liens symboliques ?</summary>
+    public bool EstLaSource(string chemin)
+    {
+        var casse = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        return string.Equals(Resoudre(Path.GetFullPath(chemin)), Resoudre(_source), casse);
+    }
+
+    // Dossier par dossier : un lien peut se trouver au milieu du chemin, pas seulement au bout.
+    private static string Resoudre(string chemin)
+    {
+        var parent = Path.GetDirectoryName(chemin);
+        if (parent is null)
+        {
+            return chemin;
+        }
+
+        var complet = Path.Combine(Resoudre(parent), Path.GetFileName(chemin));
+        FileSystemInfo entree = Directory.Exists(complet) ? new DirectoryInfo(complet) : new FileInfo(complet);
+        return entree.LinkTarget is null ? complet : entree.ResolveLinkTarget(returnFinalTarget: true)?.FullName ?? complet;
+    }
 
     private void VerifierPage(int page)
     {

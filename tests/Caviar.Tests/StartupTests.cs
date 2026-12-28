@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using Xunit;
 
 namespace Caviar.Tests;
@@ -6,24 +5,13 @@ namespace Caviar.Tests;
 public class StartupTests
 {
     [Fact]
-    public async Task Application_starts_and_exits_cleanly()
+    public async Task Application_without_argument_shows_the_help()
     {
         // Un vrai processus : c'est le démarrage qu'on vérifie, pas une méthode.
-        // La référence de projet copie Caviar.dll à côté des tests.
-        var start = new ProcessStartInfo("dotnet")
-        {
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        };
-        start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, "Caviar.dll"));
+        var (code, sortie, erreur) = await IaTests.Lancer(null);
 
-        using var app = Process.Start(start)!;
-        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
-        var output = app.StandardOutput.ReadToEndAsync(timeout.Token);
-        var error = app.StandardError.ReadToEndAsync(timeout.Token);
-        await app.WaitForExitAsync(timeout.Token);
-
-        Assert.True(app.ExitCode == 0, $"Code de sortie {app.ExitCode} : {await error}");
-        Assert.Equal("Caviar", (await output).Trim());
+        Assert.True(code == 0, $"Code de sortie {code} : {erreur}");
+        Assert.Contains("caviar censurer <entrée.pdf> -o <sortie.pdf>", sortie);
+        Assert.Contains("caviar detecter <entrée.pdf>", sortie);
     }
 }
