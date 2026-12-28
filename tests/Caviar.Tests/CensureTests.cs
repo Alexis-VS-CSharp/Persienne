@@ -19,7 +19,7 @@ using Path = System.IO.Path;
 
 namespace Caviar.Tests;
 
-public sealed class CensureTests : IDisposable
+public sealed partial class CensureTests : IDisposable
 {
     private readonly string _dossier = Directory.CreateTempSubdirectory("caviar-").FullName;
 
@@ -299,7 +299,7 @@ public sealed class CensureTests : IDisposable
     }
 
     [Fact]
-    public void Keeps_links_and_comment_notes_as_annotations()
+    public void Keeps_links_and_removes_comment_notes()
     {
         var source = Creer(document =>
         {
@@ -317,7 +317,7 @@ public sealed class CensureTests : IDisposable
 
         Assert.DoesNotContain("LIENSECRET", ContenuDecompresse(copie));
         using var relu = new PdfDocument(new PdfReader(copie));
-        Assert.Equal([PdfName.Link, PdfName.Text], relu.GetPage(1).GetAnnotations().Select(a => a.GetSubtype()));
+        Assert.Equal([PdfName.Link], relu.GetPage(1).GetAnnotations().Select(a => a.GetSubtype()));
     }
 
     /// <summary>La vérification ne doit pas refuser ce que pdfSweep a bien censuré, où que tombe la zone.</summary>
@@ -475,16 +475,36 @@ public sealed class CensureTests : IDisposable
         foreach (var objet in Objets(document))
         {
             tout.AppendLine(objet is PdfStream flux ? Encoding.Latin1.GetString(flux.GetBytes(true)) : "");
-            if (objet is PdfDictionary dictionnaire)
-            {
-                foreach (var valeur in dictionnaire.KeySet().Select(k => dictionnaire.Get(k)).OfType<PdfString>())
-                {
-                    tout.AppendLine(valeur.ToUnicodeString());
-                }
-            }
+            Chaines(objet, tout);
         }
 
         return tout.ToString();
+    }
+
+    /// <summary>Les chaînes et les noms d'un objet, y compris dans ses tableaux et dictionnaires directs.</summary>
+    private static void Chaines(PdfObject objet, StringBuilder tout)
+    {
+        var enfants = objet switch
+        {
+            PdfDictionary d => d.KeySet().SelectMany(k => new[] { k, d.Get(k, false) }),
+            PdfArray a => Enumerable.Range(0, a.Size()).Select(i => a.Get(i, false)),
+            _ => [],
+        };
+        foreach (var enfant in enfants)
+        {
+            if (enfant is PdfString chaine)
+            {
+                tout.AppendLine(chaine.ToUnicodeString());
+            }
+            else if (enfant is PdfName nom)
+            {
+                tout.AppendLine(nom.GetValue());
+            }
+            else if (enfant is PdfDictionary or PdfArray && enfant.GetIndirectReference() is null)
+            {
+                Chaines(enfant, tout);
+            }
+        }
     }
 
     /// <summary>Les images dessinées sur une page et les rectangles remplis en noir.</summary>
