@@ -1,4 +1,3 @@
-using System.Text;
 using System.Text.RegularExpressions;
 using Caviar.Core.Modele;
 using Caviar.Core.Texte;
@@ -9,6 +8,9 @@ namespace Caviar.Core.Nettoyage;
 internal sealed class TexteCensure
 {
     private const double Tolerance = 0.1;
+
+    /// <summary>Longueur au-delà de laquelle des zones recollées ne sont plus une même valeur coupée.</summary>
+    private const int LongueurValeur = 200;
 
     /// <summary>Mots trop courants pour désigner à eux seuls un passage de plusieurs mots.</summary>
     private static readonly HashSet<string> Courants =
@@ -38,27 +40,56 @@ internal sealed class TexteCensure
             return;
         }
 
-        var passage = new StringBuilder();
-        for (var i = debut; i <= Array.LastIndexOf(couverts, true); i++)
-        {
-            // Les espaces déduits de la mise en page n'ont pas de rectangle.
-            passage.Append(couverts[i] || page.Rectangles[i] is null ? page.Texte[i] : ' ');
-        }
+        // Les espaces déduits de la mise en page n'ont pas de rectangle.
+        var visible = string.Concat(page.Texte.Select((c, i) => couverts[i] || page.Rectangles[i] is null ? c : ' '));
+        var passage = visible[debut..(Array.LastIndexOf(couverts, true) + 1)];
 
         var mots = Regex.Matches(page.Texte, @"\S+")
             .Where(m => Enumerable.Range(m.Index, m.Length).Any(i => couverts[i]))
             .Select(m => m.Value)
             .ToList();
         // Le passage entier, ligne par ligne et morceau par morceau : deux zones éloignées n'en font pas un seul.
-        foreach (var morceau in passage.ToString().Split(["  ", "\n"], StringSplitOptions.RemoveEmptyEntries))
+        foreach (var morceau in passage.Split(["  ", "\n"], StringSplitOptions.RemoveEmptyEntries))
         {
             Ajouter(morceau, 2);
         }
 
-        Ajouter(passage.ToString(), 2);
+        Ajouter(passage, 2);
+        Recoller(page, zones, couverts, visible);
         foreach (var mot in mots)
         {
             Ajouter(mot, mots.Count == 1 ? 2 : 3);
+        }
+    }
+
+    /// <summary>
+    /// Une valeur coupée en fin de ligne a une zone par ligne, parmi d'autres : on recolle les zones qui se suivent
+    /// dans la lecture sans lettre ni chiffre resté visible entre elles.
+    /// </summary>
+    private void Recoller(TextePage page, IReadOnlyCollection<Zone> zones, bool[] couverts, string visible)
+    {
+        var plages = zones
+            .Select(z => Enumerable.Range(0, couverts.Length)
+                .Where(i => page.Rectangles[i] is { } c && Recouvre(c, z.Rectangle))
+                .ToList())
+            .Where(p => p.Count > 0)
+            .Select(p => (Debut: p[0], Fin: p[^1]))
+            .OrderBy(p => p.Debut)
+            .ToList();
+        for (var i = 0; i < plages.Count; i++)
+        {
+            var (debut, fin) = plages[i];
+            foreach (var suivante in plages.Skip(i + 1).Where(p => p.Fin - debut < LongueurValeur))
+            {
+                if (Enumerable.Range(fin, Math.Max(0, suivante.Debut - fin))
+                    .Any(k => !couverts[k] && char.IsLetterOrDigit(page.Texte[k])))
+                {
+                    break;
+                }
+
+                fin = Math.Max(fin, suivante.Fin);
+                Ajouter(visible[debut..(fin + 1)], 2);
+            }
         }
     }
 
