@@ -56,6 +56,51 @@ public sealed class DetectionTests : IDisposable
     }
 
     [Theory]
+    [InlineData(0)] // lignes des deux colonnes à la même hauteur
+    [InlineData(3)] // légèrement décalées
+    [InlineData(7)] // alternées
+    public void Follows_each_column_of_a_multi_column_page(int decalage)
+    {
+        var colonnes = DeuxColonnes(
+            decalage,
+            ["Nous avons rencontre Jean", "Dupont, joignable au 06 12", "34 56 78 apres midi. Voici", "enfin son amie Marie"],
+            ["Curie qui habite loin de", "la ville et ne repond que", "rarement aux lettres qu on", "lui envoie chaque mois."]);
+        var document = Creer(colonnes);
+
+        var trouves = document.Detecter(new RechercheMot("Jean Dupont"))
+            .Concat(document.Detecter(new ReperageDonnees()))
+            .Concat(document.Detecter(new RechercheMot("Marie Curie"))) // du bas d'une colonne au haut de la suivante
+            .ToList();
+
+        Assert.Equal(["Jean\nDupont", "06 12\n34 56 78", "Marie\nCurie"], trouves.Select(p => p.Texte));
+        Assert.All(trouves, p => Assert.Equal(2, p.Zones.Count));
+
+        var copie = Path.Combine(_dossier, "copie.pdf");
+        document.Censurer(trouves.SelectMany(p => p.Zones).ToList(), copie);
+        var reste = DocumentPdf.Ouvrir(copie).LireTexte(1).Texte;
+        Assert.All(["Jean", "Dupont", "06 12", "34 56 78", "Marie", "Curie"], v => Assert.DoesNotContain(v, reste));
+        Assert.Contains("joignable", reste);
+    }
+
+    [Fact]
+    public void Still_reads_table_rows_across_and_reports_each_value_once()
+    {
+        var document = Creer(DeuxColonnes(0, ["Jean", "Paul", "06 12 34 56 78"], ["Dupont", "Martin", "fin"]));
+
+        Assert.Equal("Jean Dupont", Assert.Single(document.Detecter(new RechercheMot("Jean Dupont"))).Texte);
+        Assert.Single(document.Detecter(new RechercheMot("Martin")));
+        Assert.Single(document.Detecter(new ReperageDonnees()));
+    }
+
+    [Fact]
+    public void Does_not_take_wide_word_spaces_for_a_column_gutter()
+    {
+        var document = Creer(["Nous     avons     vu     Jean", "Dupont hier soir, puis."]);
+
+        Assert.Single(document.Detecter(new RechercheMot("vu Jean Dupont")));
+    }
+
+    [Theory]
     [InlineData("")]
     [InlineData("  \n ")]
     public void Refuses_an_empty_search(string cherche) =>
@@ -161,6 +206,28 @@ public sealed class DetectionTests : IDisposable
             canvas.BeginText().SetFontAndSize(police, 12).MoveText(20, 700 - (i * 15)).ShowText(lignes[i]).EndText();
         }
     })).ToArray());
+
+    /// <summary>Un titre sur toute la largeur, puis deux colonnes ; la droite est plus basse de <c>decalage</c> points.</summary>
+    private static Action<PdfCanvas> DeuxColonnes(int decalage, string[] gauche, string[] droite) => canvas =>
+    {
+        var police = PdfFontFactory.CreateFont();
+        Ecrire(20, 730, "Compte rendu de la visite faite au printemps dernier par le service");
+        for (var i = 0; i < Math.Max(gauche.Length, droite.Length); i++)
+        {
+            if (i < gauche.Length)
+            {
+                Ecrire(20, 700 - (i * 15), gauche[i]);
+            }
+
+            if (i < droite.Length)
+            {
+                Ecrire(300, 700 - (i * 15) - decalage, droite[i]);
+            }
+        }
+
+        void Ecrire(int x, int y, string texte) =>
+            canvas.BeginText().SetFontAndSize(police, 12).MoveText(x, y).ShowText(texte).EndText();
+    };
 
     private DocumentPdf Creer(params Action<PdfCanvas>[] pages)
     {
