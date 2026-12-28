@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# Installe un paquet sur un système neuf (conteneur Docker) et vérifie que la fenêtre de Caviar s'ouvre.
+# Usage : packaging/linux/essayer.sh deb|rpm|appimage <image Docker> <dossier des paquets>
+# Demande docker, Xvfb et xdotool. Le serveur X virtuel tourne hors du conteneur : rien d'autre que le
+# paquet et ses dépendances n'y est installé, ce qui éprouve la liste qu'il déclare.
+set -euo pipefail
+
+if [ $# -ne 3 ]; then
+  echo "Usage : $0 deb|rpm|appimage <image Docker> <dossier des paquets>" >&2
+  exit 2
+fi
+format=$1
+image=$2
+paquets=$(cd "$3" && pwd)
+
+# Exécuté dans le conteneur : les bibliothèques chargées à l'exécution doivent être présentes,
+# « Ouvrir… » et le téléchargement du modèle ne les demandant qu'après le démarrage.
+controle='
+for bibliotheque in libX11.so libICE.so libSM.so libXext.so libXi.so libXrandr.so libXcursor.so libXfixes.so \
+    libfontconfig.so libGL.so libicuuc.so libssl.so; do
+  ldconfig -p | grep -q "$bibliotheque" || { echo "$bibliotheque absente : dépendance non déclarée." >&2; exit 1; }
+done'
+# liblttng-ust ne sert qu'au traçage de .NET, facultatif et dans une version que les distributions n'ont plus.
+controle_installe="$controle"'
+if ldd /usr/lib/caviar/Caviar.Gui /usr/lib/caviar/*.so | grep "not found" | grep -v liblttng-ust; then
+  echo "Bibliothèques introuvables après installation (ci-dessus)." >&2
+  exit 1
+fi
+exec caviar'
+
+case $format in
+  deb)
+    script="apt-get update -qq
+apt-get install -y -qq --no-install-recommends /paquets/Caviar-linux-x64.deb
+$controle_installe" ;;
+  rpm)
+    script="dnf install -y -q --setopt=install_weak_deps=False /paquets/Caviar-linux-x64.rpm
+$controle_installe" ;;
+  appimage)
+    # Une AppImage ne déclare rien : on n'installe que ce que tout bureau Debian ou Ubuntu possède déjà.
+    # Image attendue : ubuntu:24.04, à cause des noms d'ICU et d'OpenSSL.
+    script="apt-get update -qq
+apt-get install -y -qq --no-install-recommends ca-certificates libfontconfig1 libgl1 libice6 libsm6 libicu74 libssl3t64 \
+  libx11-6 libxcursor1 libxext6 libxfixes3 libxi6 libxrandr2
+$controle
+cp /paquets/Caviar-linux-x64.AppImage /opt/
+chmod 755 /opt/Caviar-linux-x64.AppImage
+# Un conteneur n'a pas FUSE : l'AppImage se décompresse au lieu de se monter.
+APPIMAGE_EXTRACT_AND_RUN=1 exec /opt/Caviar-linux-x64.AppImage" ;;
+  *)
+    echo "Format « $format » inconnu : attendu deb, rpm ou appimage." >&2
+    exit 2 ;;
+esac
+
+export DISPLAY=:99
+Xvfb "$DISPLAY" -ac -nolisten tcp >/dev/null 2>&1 &
+serveur=$!
+conteneur=
+terminer() {
+  if [ -n "$conteneur" ]; then
+    docker logs "$conteneur" || true
+    docker rm -f "$conteneur" >/dev/null || true
+  fi
+  kill "$serveur" || true
+}
+trap terminer EXIT
+for _ in $(seq 30); do
+  [ -S /tmp/.X11-unix/X99 ] && break
+  sleep 1
+done
+
+conteneur=$(docker run -d --ipc=host -e DISPLAY -e DEBIAN_FRONTEND=noninteractive \
+  -v /tmp/.X11-unix:/tmp/.X11-unix -v "$paquets:/paquets:ro" "$image" bash -euc "$script")
+en_marche() { [ "$(docker inspect -f '{{.State.Running}}' "$conteneur")" = true ]; }
+# La classe de fenêtre est celle que déclare caviar.desktop (StartupWMClass).
+fenetre() { xdotool search --all --onlyvisible --name '^Caviar$' --class '^Caviar\.Gui$' >/dev/null 2>&1; }
+
+# Dix minutes : l'installation des dépendances est comprise.
+for _ in $(seq 600); do
+  if fenetre; then
+    break
+  fi
+  if ! en_marche; then
+    echo "::error::$format sur $image : l'installation ou Caviar s'est arrêté avant l'ouverture de la fenêtre."
+    exit 1
+  fi
+  sleep 1
+done
+# Une application qui plante juste après avoir ouvert sa fenêtre ne doit pas passer.
+sleep 10
+if ! fenetre || ! en_marche; then
+  echo "::error::$format sur $image : la fenêtre de Caviar ne s'est pas ouverte, ou s'est refermée."
+  exit 1
+fi
+echo "$format sur $image : Caviar démarre."
