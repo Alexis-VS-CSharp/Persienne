@@ -24,10 +24,11 @@ public static class DetectionDocument
         return trouves;
     }
 
-    private static bool Couvre(Proposition a, Proposition b) => b.Zones.All(z => a.Zones.Any(autre =>
+    /// <summary>Chaque zone de <paramref name="b"/> tient-elle dans une zone de <paramref name="a"/>, sur la même page ?</summary>
+    internal static bool Couvre(Proposition a, Proposition b) => b.Zones.All(z => a.Zones.Any(autre =>
     {
         var (dehors, dedans) = (autre.Rectangle, z.Rectangle);
-        return dehors.X - 0.01 <= dedans.X && dehors.Y - 0.01 <= dedans.Y
+        return autre.Page == z.Page && dehors.X - 0.01 <= dedans.X && dehors.Y - 0.01 <= dedans.Y
             && dehors.Droite + 0.01 >= dedans.Droite && dehors.Bas + 0.01 >= dedans.Bas;
     }));
 }

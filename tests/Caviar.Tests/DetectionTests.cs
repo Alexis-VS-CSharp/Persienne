@@ -208,7 +208,7 @@ public sealed class DetectionTests : IDisposable
     })).ToArray());
 
     /// <summary>Un titre sur toute la largeur, puis deux colonnes ; la droite est plus basse de <c>decalage</c> points.</summary>
-    private static Action<PdfCanvas> DeuxColonnes(int decalage, string[] gauche, string[] droite) => canvas =>
+    internal static Action<PdfCanvas> DeuxColonnes(int decalage, string[] gauche, string[] droite) => canvas =>
     {
         var police = PdfFontFactory.CreateFont();
         Ecrire(20, 730, "Compte rendu de la visite faite au printemps dernier par le service");
