@@ -5,6 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <ApplicationIcon>Caviar.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,6 +17,10 @@
     <PackageReference Include="PDFtoImage" Version="5.2.1" />
     <!-- Avalonia livre la bibliothèque native de SkiaSharp 2.88, incompatible avec la 3.x qu'exige PDFtoImage. -->
     <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="3.119.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Caviar.ico" />
   </ItemGroup>
 
   <ItemGroup>

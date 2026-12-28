@@ -295,7 +295,7 @@ public sealed class FenetreTests : BancDeFenetre
         Stabiliser();
         await vue.RenduEnCours;
 
-        Assert.Equal(fenetre.Defilement.Viewport.Width - 24, vue.Bounds.Width, 1.0);
+        Assert.Equal(fenetre.Defilement.Viewport.Width - 40, vue.Bounds.Width, 1.0);
         Assert.True(vue.ImagePrete, fenetre.Message.Text);
     }
 

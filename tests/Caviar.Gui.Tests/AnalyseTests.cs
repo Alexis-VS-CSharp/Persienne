@@ -74,13 +74,13 @@ public sealed class AnalyseTests : BancDeFenetre
         await Chercher(fenetre, "Helene");
 
         Assert.Equal(
-            ["Page 1 — Mot recherché", "Page 2 — Mot recherché", "Page 3 — Mot recherché"],
-            Panneau(fenetre).Select(l => l.Titre));
+            [("Page 1", "Mot recherché"), ("Page 2", "Mot recherché"), ("Page 3", "Mot recherché")],
+            Panneau(fenetre).Select(l => (l.Entete, l.Type)));
         Cliquer(fenetre, Case(fenetre, 1));
         Assert.False(fenetre.Propositions[1].Accepte);
         Assert.False(Case(fenetre, 1).IsChecked);
-        Assert.Equal("Page 2 — Mot recherché (refusé)", Panneau(fenetre)[1].Titre);
-        Assert.Equal("Zones à censurer (2 sur 3)", fenetre.TitreZones.Text);
+        Assert.Equal("Mot recherché, refusée", Panneau(fenetre)[1].Type);
+        Assert.Equal("2 sur 3", fenetre.Compte.Text);
 
         var copie = Path.Combine(Dossier, "copie.pdf");
         await fenetre.ExporterAsync(copie);
@@ -102,15 +102,15 @@ public sealed class AnalyseTests : BancDeFenetre
 
         Assert.Equal(
             [
-                ("Page 1 — E-mail", "« jean.dupont@exemple.fr »"),
-                ("Page 1 — Téléphone", "« 06 12 34 56 78 »"),
-                ("Page 1 — IBAN", "« FR76 3000 6000 0112 3456 7890 189 »"),
-                ("Page 2 — Carte bancaire", "« 4111 1111 1111 1111 »"),
-                ("Page 2 — Sécurité sociale", "« 2 55 08 14 168 025 38 »"),
-                ("Page 2 — SIREN", "« 732 829 320 »"),
-                ("Page 2 — SIRET", "« 732 829 320 00074 »"),
+                (1, "E-mail", "jean.dupont@exemple.fr"),
+                (1, "Téléphone", "06 12 34 56 78"),
+                (1, "IBAN", "FR76 3000 6000 0112 3456 7890 189"),
+                (2, "Carte bancaire", "4111 1111 1111 1111"),
+                (2, "Numéro de sécurité sociale", "2 55 08 14 168 025 38"),
+                (2, "SIREN", "732 829 320"),
+                (2, "SIRET", "732 829 320 00074"),
             ],
-            Panneau(fenetre).Select(l => (l.Titre, l.Detail)));
+            Panneau(fenetre).Select(l => (l.Page, l.Type, l.Texte)));
         Assert.StartsWith("7 résultat(s) ajouté(s)", fenetre.Message.Text);
     }
 
@@ -130,6 +130,54 @@ public sealed class AnalyseTests : BancDeFenetre
 
         fenetre.Annuler();
         Assert.Equal([true, false, false], fenetre.Propositions.Select(p => p.Accepte));
+    }
+
+    /// <summary>Trié par page et filtré, le panneau n'a plus l'ordre des propositions : la case et la corbeille doivent viser juste.</summary>
+    [AvaloniaFact]
+    public async Task Sorted_and_filtered_list_still_acts_on_the_right_zone()
+    {
+        var fenetre = await Ouvrir(Pages(["Paul", "Marie"], ["Paul"]));
+        await Chercher(fenetre, "Paul");
+        await Chercher(fenetre, "Marie"); // ajoutée en dernier, mais listée avant la page 2
+        Assert.Equal(["Paul", "Marie", "Paul"], Panneau(fenetre).Select(l => l.Texte));
+        Assert.Equal(["Page 1", null, "Page 2"], Panneau(fenetre).Select(l => l.Entete));
+
+        Cliquer(fenetre, Case(fenetre, 1));
+        Assert.Equal([true, true, false], fenetre.Propositions.Select(p => p.Accepte));
+
+        Cliquer(fenetre, fenetre.FiltreRefusees);
+        Assert.Equal("Marie", Assert.Single(Panneau(fenetre)).Texte);
+        Assert.Equal(2, fenetre.Choisie);
+        Cliquer(fenetre, fenetre.Liste.ContainerFromIndex(0)!.GetVisualDescendants().OfType<Button>().Single(b => b.Classes.Contains("supprimer")));
+        Assert.Equal(["Paul", "Paul"], fenetre.Propositions.Select(p => p.Texte));
+
+        // Une zone cliquée dans la page se montre même si le filtre la cachait.
+        var zone = fenetre.Propositions[0].Zones[0].Rectangle;
+        fenetre.Choisir(1, new Point(zone.X + 1, zone.Y + 1));
+        Assert.Equal(0, fenetre.Choisie);
+        Assert.True(fenetre.FiltreToutes.IsChecked);
+
+        fenetre.Annuler();
+        Assert.Equal(3, fenetre.Propositions.Count);
+        fenetre.KeyPressQwerty(PhysicalKey.Y, RawInputModifiers.Control);
+        Assert.Equal(2, fenetre.Propositions.Count);
+    }
+
+    [AvaloniaFact]
+    public async Task Page_controls_follow_the_scroll_and_scans_are_flagged()
+    {
+        var fenetre = await Ouvrir(Pages(["un"], ["deux"], []));
+        Assert.Equal("Page 1 sur 3", fenetre.LibellePage.Text);
+
+        Cliquer(fenetre, fenetre.BoutonPageSuivante);
+        Assert.Equal((2, 1), (fenetre.PageCourante, fenetre.Vignettes.SelectedIndex));
+        Assert.False(fenetre.PageScannee.IsVisible);
+
+        Cliquer(fenetre, fenetre.Vignettes.ContainerFromIndex(2)!);
+        await fenetre.VuesPages.Last().RenduEnCours;
+        Stabiliser();
+        Assert.Equal(3, fenetre.PageCourante);
+        Assert.True(fenetre.PageScannee.IsVisible);
     }
 
     [AvaloniaFact]

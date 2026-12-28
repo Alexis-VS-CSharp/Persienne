@@ -66,7 +66,7 @@ fonctionne hors ligne.
    un mot de passe, ou dont les droits sont restreints, est refusé : enregistrez-en d'abord une
    copie sans protection.
 2. **Marquer ce qui doit disparaître**, avec une ou plusieurs de ces méthodes :
-   - **Sélection de texte** : faites glisser la souris sur le texte, comme dans un traitement
+   - **Texte** : faites glisser la souris sur le texte, comme dans un traitement
      de texte.
    - **Rectangle** : tracez un cadre sur n'importe quelle partie de la page (photo, signature,
      tampon, page scannée).
@@ -77,8 +77,10 @@ fonctionne hors ligne.
      de sécurité sociale, SIREN et SIRET.
    - **Détecter les noms et adresses** : par l'IA (voir ci-dessus).
 3. **Relire la liste**, à droite. Cliquez sur une ligne pour voir l'endroit dans la page. Une
-   ligne cochée sera censurée ; décochez-la pour garder le passage. **Supprimer la zone** retire
-   la ligne choisie, **Annuler** revient sur la dernière action. **Tout refuser** décoche tous
+   ligne cochée sera censurée ; décochez-la pour garder le passage. La corbeille (ou la touche
+   Suppr) retire la ligne choisie. Les flèches **Annuler** (Ctrl+Z) et **Rétablir** (Ctrl+Y)
+   reviennent sur vos actions. **Toutes**, **À censurer** et **Refusées** filtrent la liste sans
+   rien changer à la censure. **Tout refuser** décoche tous
    les résultats trouvés automatiquement, **Tout rétablir** les coche de nouveau ; vos tracés à
    la main ne changent pas.
 4. **Après une détection par IA, la relecture est obligatoire** : relisez la liste, ajoutez ce
@@ -89,7 +91,8 @@ fonctionne hors ligne.
    garder ; s'il reste du contenu sous un carré noir, aucune copie n'est écrite.
 6. **Vérifier** : ouvrez la copie et relisez-la en entier avant de la diffuser.
 
-Les boutons **−**, **+** et **Ajuster à la largeur** changent la taille d'affichage.
+Sous la page, une barre flottante permet de changer de page et de taille d'affichage. À gauche,
+les miniatures mènent à chaque page et montrent en noir ce qui sera censuré.
 
 Caviar n'enregistre pas votre travail en cours : la liste des zones est perdue à la fermeture.
 S'il reste des zones non exportées, il vous demande avant (**Abandonner les zones** ou

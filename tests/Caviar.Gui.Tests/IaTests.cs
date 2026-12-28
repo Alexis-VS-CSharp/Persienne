@@ -67,7 +67,7 @@ public sealed class IaTests : BancDeFenetre
 
         await Detecter(fenetre);
 
-        Assert.Equal("Page 1 — Nom", Assert.Single(fenetre.Liste.ItemsSource!.Cast<Ligne>()).Titre);
+        Assert.Equal("Nom", Assert.Single(fenetre.Liste.ItemsSource!.Cast<Ligne>()).Type);
         Assert.True(fenetre.Relecture.IsVisible);
         await AssertBloque(fenetre);
 
