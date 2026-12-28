@@ -2,65 +2,86 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="using:Caviar.Gui"
         x:Class="Caviar.Gui.FenetrePrincipale"
-        Title="Caviar" Width="1100" Height="750" MinWidth="700" MinHeight="400"
+        Title="Caviar" Width="1100" Height="750" MinWidth="700" MinHeight="600"
         DragDrop.AllowDrop="True">
-  <DockPanel x:Name="Racine">
-    <WrapPanel DockPanel.Dock="Top" Margin="8,8,8,0">
-      <Button x:Name="BoutonOuvrir" Content="Ouvrir…" ToolTip.Tip="Ouvrir un PDF (Ctrl+O)" Margin="0,0,16,8" />
-      <RadioButton x:Name="OutilTexte" GroupName="outil" Content="Sélection de texte" IsChecked="True" Margin="0,0,12,8" />
-      <RadioButton x:Name="OutilRectangle" GroupName="outil" Content="Rectangle" Margin="0,0,16,8" />
-      <Button x:Name="BoutonReduire" Content="−" ToolTip.Tip="Réduire (Ctrl+molette)" Margin="0,0,4,8" />
-      <TextBlock x:Name="LibelleZoom" Text="100 %" Width="50" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,4,8" />
-      <Button x:Name="BoutonAgrandir" Content="+" ToolTip.Tip="Agrandir (Ctrl+molette)" Margin="0,0,4,8" />
-      <Button x:Name="BoutonAjuster" Content="Ajuster à la largeur" Margin="0,0,16,8" />
-      <Button x:Name="BoutonAnnuler" Content="Annuler" ToolTip.Tip="Annuler la dernière action (Ctrl+Z)" Margin="0,0,16,8" />
-      <Button x:Name="BoutonExporter" Classes="accent" Content="Exporter la copie censurée…" ToolTip.Tip="Ctrl+S" Margin="0,0,0,8" />
-    </WrapPanel>
-
-    <Border x:Name="Bandeau" DockPanel.Dock="Bottom" Padding="8">
-      <SelectableTextBlock x:Name="Message" TextWrapping="Wrap" />
-    </Border>
-
-    <DockPanel DockPanel.Dock="Right" Width="270" Margin="8">
-      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-        <Button x:Name="BoutonChercher" DockPanel.Dock="Right" Content="Chercher" Margin="4,0,0,0"
-                ToolTip.Tip="Toutes les occurrences, en mots entiers, sans tenir compte des majuscules ni des accents" />
-        <TextBox x:Name="SaisieRecherche" Watermark="Mot à censurer" />
+  <DockPanel>
+    <!-- Hors de « Racine », désactivée pendant un travail : ce bouton doit rester cliquable. -->
+    <Border x:Name="Progression" DockPanel.Dock="Bottom" Padding="8,0,8,8" IsVisible="False">
+      <DockPanel>
+        <Button x:Name="BoutonInterrompre" DockPanel.Dock="Right" Content="Interrompre" Margin="8,0,0,0" />
+        <ProgressBar x:Name="Avancement" Maximum="1" VerticalAlignment="Center" />
       </DockPanel>
-      <Button x:Name="BoutonReperer" DockPanel.Dock="Top" Content="Repérer les données sensibles"
-              ToolTip.Tip="E-mails, téléphones, IBAN, cartes bancaires, numéros de sécurité sociale, SIREN et SIRET"
-              HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,0,12" />
-      <TextBlock x:Name="TitreZones" DockPanel.Dock="Top" FontWeight="Bold" Margin="0,0,0,8" />
-      <Button x:Name="BoutonSupprimer" DockPanel.Dock="Bottom" Content="Supprimer la zone"
-              ToolTip.Tip="Suppr" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,8,0,0" />
-      <UniformGrid DockPanel.Dock="Bottom" Columns="2" Margin="0,8,0,0">
-        <Button x:Name="BoutonToutAccepter" Content="Tout rétablir" ToolTip.Tip="Censurer de nouveau tous les résultats"
-                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,4,0" />
-        <Button x:Name="BoutonToutRefuser" Content="Tout refuser" ToolTip.Tip="Ne censurer aucun résultat ; les zones tracées à la main restent"
-                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="4,0,0,0" />
-      </UniformGrid>
-      <ListBox x:Name="Liste" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-        <ListBox.ItemTemplate>
-          <DataTemplate x:DataType="local:Ligne">
-            <DockPanel>
-              <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Accepte, Mode=OneWay}" MinWidth="0" Margin="0,0,8,0"
-                        VerticalAlignment="Top" ToolTip.Tip="Coché : sera censuré. Décoché : refusé." />
-              <StackPanel>
-                <TextBlock Text="{Binding Titre}" FontWeight="SemiBold" TextWrapping="Wrap" />
-                <TextBlock Text="{Binding Detail}" TextWrapping="Wrap" />
-              </StackPanel>
-            </DockPanel>
-          </DataTemplate>
-        </ListBox.ItemTemplate>
-      </ListBox>
-    </DockPanel>
+    </Border>
+    <DockPanel x:Name="Racine">
+      <WrapPanel DockPanel.Dock="Top" Margin="8,8,8,0">
+        <Button x:Name="BoutonOuvrir" Content="Ouvrir…" ToolTip.Tip="Ouvrir un PDF (Ctrl+O)" Margin="0,0,16,8" />
+        <RadioButton x:Name="OutilTexte" GroupName="outil" Content="Sélection de texte" IsChecked="True" Margin="0,0,12,8" />
+        <RadioButton x:Name="OutilRectangle" GroupName="outil" Content="Rectangle" Margin="0,0,16,8" />
+        <Button x:Name="BoutonReduire" Content="−" ToolTip.Tip="Réduire (Ctrl+molette)" Margin="0,0,4,8" />
+        <TextBlock x:Name="LibelleZoom" Text="100 %" Width="50" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,4,8" />
+        <Button x:Name="BoutonAgrandir" Content="+" ToolTip.Tip="Agrandir (Ctrl+molette)" Margin="0,0,4,8" />
+        <Button x:Name="BoutonAjuster" Content="Ajuster à la largeur" Margin="0,0,16,8" />
+        <Button x:Name="BoutonAnnuler" Content="Annuler" ToolTip.Tip="Annuler la dernière action (Ctrl+Z)" Margin="0,0,16,8" />
+        <Button x:Name="BoutonExporter" Classes="accent" Content="Exporter la copie censurée…" ToolTip.Tip="Ctrl+S" Margin="0,0,0,8" />
+      </WrapPanel>
 
-    <Panel Background="#808080">
-      <ScrollViewer x:Name="Defilement" HorizontalScrollBarVisibility="Auto">
-        <StackPanel x:Name="Pages" Spacing="12" Margin="12" />
-      </ScrollViewer>
-      <TextBlock x:Name="Accueil" Text="Glissez un PDF ici, ou cliquez sur « Ouvrir… »." Foreground="White"
-                 FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
-    </Panel>
+      <Border x:Name="Bandeau" DockPanel.Dock="Bottom" Padding="8">
+        <SelectableTextBlock x:Name="Message" TextWrapping="Wrap" />
+      </Border>
+
+      <DockPanel DockPanel.Dock="Right" Width="270" Margin="8">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+          <Button x:Name="BoutonChercher" DockPanel.Dock="Right" Content="Chercher" Margin="4,0,0,0"
+                  ToolTip.Tip="Toutes les occurrences, en mots entiers, sans tenir compte des majuscules ni des accents" />
+          <TextBox x:Name="SaisieRecherche" Watermark="Mot à censurer" />
+        </DockPanel>
+        <Button x:Name="BoutonReperer" DockPanel.Dock="Top" Content="Repérer les données sensibles"
+                ToolTip.Tip="E-mails, téléphones, IBAN, cartes bancaires, numéros de sécurité sociale, SIREN et SIRET"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,0,4" />
+        <Button x:Name="BoutonDetecter" DockPanel.Dock="Top" Content="Détecter les noms et adresses"
+                ToolTip.Tip="Par une IA qui tourne sur cet ordinateur ; le document n'est envoyé nulle part"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,0,12" />
+        <Border x:Name="Relecture" DockPanel.Dock="Top" BorderBrush="DarkOrange" BorderThickness="2" CornerRadius="4"
+                Padding="8" Margin="0,0,0,12" IsVisible="False">
+          <StackPanel Spacing="6">
+            <TextBlock x:Name="ConsigneRelecture" TextWrapping="Wrap" />
+            <TextBlock Text="La détection peut manquer des noms ou des adresses." FontWeight="SemiBold" TextWrapping="Wrap" />
+            <Button x:Name="BoutonValider" Classes="accent" Content="Valider la relecture"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+          </StackPanel>
+        </Border>
+        <TextBlock x:Name="TitreZones" DockPanel.Dock="Top" FontWeight="Bold" Margin="0,0,0,8" />
+        <Button x:Name="BoutonSupprimer" DockPanel.Dock="Bottom" Content="Supprimer la zone"
+                ToolTip.Tip="Suppr" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,8,0,0" />
+        <UniformGrid DockPanel.Dock="Bottom" Columns="2" Margin="0,8,0,0">
+          <Button x:Name="BoutonToutAccepter" Content="Tout rétablir" ToolTip.Tip="Censurer de nouveau tous les résultats"
+                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,4,0" />
+          <Button x:Name="BoutonToutRefuser" Content="Tout refuser" ToolTip.Tip="Ne censurer aucun résultat ; les zones tracées à la main restent"
+                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="4,0,0,0" />
+        </UniformGrid>
+        <ListBox x:Name="Liste" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="local:Ligne">
+              <DockPanel>
+                <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Accepte, Mode=OneWay}" MinWidth="0" Margin="0,0,8,0"
+                          VerticalAlignment="Top" ToolTip.Tip="Coché : sera censuré. Décoché : refusé." />
+                <StackPanel>
+                  <TextBlock Text="{Binding Titre}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                  <TextBlock Text="{Binding Detail}" TextWrapping="Wrap" />
+                </StackPanel>
+              </DockPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+
+      <Panel Background="#808080">
+        <ScrollViewer x:Name="Defilement" HorizontalScrollBarVisibility="Auto">
+          <StackPanel x:Name="Pages" Spacing="12" Margin="12" />
+        </ScrollViewer>
+        <TextBlock x:Name="Accueil" Text="Glissez un PDF ici, ou cliquez sur « Ouvrir… »." Foreground="White"
+                   FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Panel>
+    </DockPanel>
   </DockPanel>
 </Window>

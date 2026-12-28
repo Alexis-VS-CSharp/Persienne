@@ -58,6 +58,10 @@ public sealed partial class FenetrePrincipale : Window
                 AnalyseEnCours = ChercherAsync();
             }
         };
+        BoutonDetecter.Click += (_, _) => AnalyseEnCours = DetecterNomsAsync();
+        BoutonInterrompre.Click += (_, _) => _annulation?.Cancel();
+        BoutonValider.Click += (_, _) => Valider();
+        ConfirmerTelechargement = DemanderTelechargement;
         BoutonToutAccepter.Click += (_, _) => AccepterTout(true);
         BoutonToutRefuser.Click += (_, _) => AccepterTout(false);
         Liste.AddHandler(Button.ClickEvent, Cocher);
@@ -164,6 +168,12 @@ public sealed partial class FenetrePrincipale : Window
             return;
         }
 
+        if (RelectureAttendue)
+        {
+            Signaler("Rien n'a été exporté : relisez la liste, puis cliquez sur « Valider la relecture ».");
+            return;
+        }
+
         var zones = _propositions.Where(p => p.Accepte).SelectMany(p => p.Zones).ToList();
         Occuper(true);
         Informer("Censure et vérification de la copie en cours…");
@@ -228,18 +238,8 @@ public sealed partial class FenetrePrincipale : Window
         Informer("Analyse du texte en cours…");
         try
         {
-            var (trouvees, sansTexte) = await Task.Run(() => (
-                document.Detecter(creer()),
-                Enumerable.Range(1, document.NombrePages)
-                    .Where(page => document.LireTexte(page).Rectangles.All(r => r is null))
-                    .ToList()));
-            var ajoutees = Ajouter(trouvees);
-            var bilan = trouvees.Count == 0 ? rien
-                : ajoutees == 0 ? $"Aucun nouveau résultat : {trouvees.Count} trouvé(s), déjà dans la liste."
-                : $"{ajoutees} résultat(s) ajouté(s) à la liste.";
-            var images = sansTexte.Count == 0 ? ""
-                : $" Page(s) sans texte : {string.Join(", ", sansTexte)} — à censurer avec l'outil Rectangle.";
-            Informer($"{bilan} Les images et les pages scannées ne sont pas analysées.{images}");
+            var (trouvees, sansTexte) = await Task.Run(() => (document.Detecter(creer()), PagesSansTexte(document)));
+            Informer(Bilan(trouvees.Count, Ajouter(trouvees), rien, sansTexte));
         }
         catch (CaviarException e)
         {
@@ -253,6 +253,20 @@ public sealed partial class FenetrePrincipale : Window
         {
             Occuper(false);
         }
+    }
+
+    private static List<int> PagesSansTexte(DocumentPdf document) => Enumerable.Range(1, document.NombrePages)
+        .Where(page => document.LireTexte(page).Rectangles.All(r => r is null))
+        .ToList();
+
+    private static string Bilan(int trouvees, int ajoutees, string rien, List<int> sansTexte)
+    {
+        var bilan = trouvees == 0 ? rien
+            : ajoutees == 0 ? $"Aucun nouveau résultat : {trouvees} trouvé(s), déjà dans la liste."
+            : $"{ajoutees} résultat(s) ajouté(s) à la liste.";
+        var images = sansTexte.Count == 0 ? ""
+            : $" Page(s) sans texte : {string.Join(", ", sansTexte)} — à censurer avec l'outil Rectangle.";
+        return $"{bilan} Les images et les pages scannées ne sont pas analysées.{images}";
     }
 
     /// <summary>La case d'une ligne : refuse la censure, ou la rétablit.</summary>
@@ -301,6 +315,7 @@ public sealed partial class FenetrePrincipale : Window
         {
             _propositions = avant;
             _nonExporte = true;
+            _relectureValidee = false;
             Actualiser();
         }
     }
@@ -328,6 +343,7 @@ public sealed partial class FenetrePrincipale : Window
         _historique.Push(_propositions);
         _propositions = propositions;
         _nonExporte = true;
+        _relectureValidee = false;
         Informer("");
         Actualiser();
     }
@@ -338,6 +354,7 @@ public sealed partial class FenetrePrincipale : Window
         _propositions = [];
         _historique.Clear();
         _nonExporte = false;
+        _relectureRequise = _relectureValidee = false;
 
         foreach (var page in VuesPages)
         {
@@ -366,12 +383,13 @@ public sealed partial class FenetrePrincipale : Window
         Liste.ItemsSource = _propositions.Select(Decrire).ToList();
         ChoisirSansDefiler(Math.Min(choisie, _propositions.Count - 1));
         var acceptees = _propositions.Count(p => p.Accepte);
+        ActualiserRelecture();
         TitreZones.Text = acceptees == _propositions.Count
             ? $"Zones à censurer ({acceptees})"
             : $"Zones à censurer ({acceptees} sur {_propositions.Count})";
         Accueil.IsVisible = _document is null;
-        BoutonExporter.IsEnabled = _document is not null && acceptees > 0;
-        SaisieRecherche.IsEnabled = BoutonChercher.IsEnabled = BoutonReperer.IsEnabled = _document is not null;
+        BoutonExporter.IsEnabled = _document is not null && acceptees > 0 && !RelectureAttendue;
+        SaisieRecherche.IsEnabled = BoutonChercher.IsEnabled = BoutonReperer.IsEnabled = BoutonDetecter.IsEnabled = _document is not null;
         BoutonToutAccepter.IsEnabled = _propositions.Any(p => p.Origine != Origine.Manuelle && !p.Accepte);
         BoutonToutRefuser.IsEnabled = _propositions.Any(p => p.Origine != Origine.Manuelle && p.Accepte);
         BoutonAnnuler.IsEnabled = _historique.Count > 0;
@@ -532,6 +550,7 @@ public sealed partial class FenetrePrincipale : Window
         e.Cancel = true;
         if (_occupe)
         {
+            _annulation?.Cancel(); // une détection ou un téléchargement s'arrête, on peut alors refermer
             return; // un export interrompu laisserait un fichier provisoire
         }
 
@@ -544,32 +563,39 @@ public sealed partial class FenetrePrincipale : Window
         }
     }
 
-    private async Task<bool> DemanderConfirmation()
+    private Task<bool> DemanderConfirmation() => Demander(
+        "Zones non exportées",
+        $"{_propositions.Count} zone(s) n'ont pas été exportées et seront perdues.",
+        "Abandonner les zones",
+        "Revenir au document");
+
+    /// <summary>Une question à deux réponses ; Entrée et Échap choisissent le refus, sans conséquence.</summary>
+    private async Task<bool> Demander(string titre, string question, string accepter, string refuser)
     {
         var dialogue = new Window
         {
-            Title = "Zones non exportées",
+            Title = titre,
             SizeToContent = SizeToContent.WidthAndHeight,
             CanResize = false,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
         };
-        var abandonner = new Button { Content = "Abandonner les zones" };
-        var garder = new Button { Content = "Revenir au document", IsDefault = true, IsCancel = true };
-        abandonner.Click += (_, _) => dialogue.Close(true);
-        garder.Click += (_, _) => dialogue.Close(false);
+        var oui = new Button { Content = accepter };
+        var non = new Button { Content = refuser, IsDefault = true, IsCancel = true };
+        oui.Click += (_, _) => dialogue.Close(true);
+        non.Click += (_, _) => dialogue.Close(false);
         dialogue.Content = new StackPanel
         {
             Margin = new Thickness(20),
             Spacing = 16,
             Children =
             {
-                new TextBlock { Text = $"{_propositions.Count} zone(s) n'ont pas été exportées et seront perdues." },
+                new TextBlock { Text = question, TextWrapping = TextWrapping.Wrap, MaxWidth = 460 },
                 new StackPanel
                 {
                     Orientation = Orientation.Horizontal,
                     HorizontalAlignment = HorizontalAlignment.Right,
                     Spacing = 8,
-                    Children = { abandonner, garder },
+                    Children = { oui, non },
                 },
             },
         };

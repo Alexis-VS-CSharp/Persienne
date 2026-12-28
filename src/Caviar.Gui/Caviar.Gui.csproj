@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../Caviar.Core/Caviar.Core.csproj" />
+    <ProjectReference Include="../Caviar.Ia/Caviar.Ia.csproj" />
   </ItemGroup>
 
   <ItemGroup>
