@@ -1,4 +1,5 @@
 using Caviar.Core.Modele;
+using Caviar.Core.Nettoyage;
 using Caviar.Core.Texte;
 using iText.Kernel.Colors;
 using iText.Kernel.Pdf;
@@ -15,16 +16,18 @@ internal static class Censeur
     {
         var sortie = new MemoryStream();
 
+        var nettoyeur = Nettoyeur.Relever(contenu, zones);
+
         // Réécriture complète : en mode ajout, l'ancien contenu resterait dans le fichier.
         using (var document = new PdfDocument(new PdfReader(new MemoryStream(contenu)), new PdfWriter(sortie)))
         {
-            Censurer(document, zones);
+            Censurer(document, zones, nettoyeur);
         }
 
         File.WriteAllBytes(chemin, sortie.ToArray());
     }
 
-    private static void Censurer(PdfDocument document, IReadOnlyCollection<Zone> zones)
+    private static void Censurer(PdfDocument document, IReadOnlyCollection<Zone> zones, Nettoyeur nettoyeur)
     {
         var images = ImagesMasquees.Masquer(document);
         var emplacements = zones
@@ -48,6 +51,7 @@ internal static class Censeur
         Atteindre(document);
         images.Restaurer(document);
         RetirerRessourcesInutilisees(document);
+        nettoyeur.Nettoyer(document);
         LibererOrphelins(document);
     }
 
@@ -117,7 +121,7 @@ internal static class Censeur
     }
 
     /// <summary>Les objets atteignables depuis la racine ; un flux encore sans référence en reçoit une.</summary>
-    private static HashSet<PdfObject> Atteindre(PdfDocument document)
+    internal static HashSet<PdfObject> Atteindre(PdfDocument document)
     {
         var atteints = new HashSet<PdfObject>(ReferenceEqualityComparer.Instance);
         var pile = new Stack<PdfObject>([document.GetTrailer()]);
