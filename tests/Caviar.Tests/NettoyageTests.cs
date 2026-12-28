@@ -1,5 +1,6 @@
 using System.Text;
 using Caviar.Core.Censure;
+using Caviar.Core.Detection;
 using Caviar.Core.Modele;
 using iText.IO.Image;
 using iText.Kernel.Geom;
@@ -211,6 +212,68 @@ public sealed partial class CensureTests
         Assert.Equal(2, liens.Count);
         Assert.NotNull(liens[0].GetAsArray(PdfName.D));
         Assert.Equal("https://exemple.fr/sain", liens[1].GetAsString(PdfName.URI).ToUnicodeString());
+    }
+
+    /// <summary>Parmi d'autres zones, y compris une autre sur la même ligne, la valeur coupée doit être reconstituée.</summary>
+    [Theory]
+    [InlineData("06 12\n34 56 78", "0612345678")]
+    [InlineData("FR76 3000\n6000 0112\n3456 7890", "FR7630006000011234567890")]
+    public void Masks_a_value_cut_across_lines_written_in_one_piece(string coupee, string entiere)
+    {
+        var lignes = coupee.Split('\n');
+        lignes[0] = "Dupont " + lignes[0];
+        var source = Creer(document =>
+        {
+            var page = document.AddNewPage(new PageSize(300, 400));
+            var canvas = new PdfCanvas(page);
+            Texte(canvas, 20, 370, "Martin");
+            Texte(canvas, 20, 350, "voisin");
+            for (var i = 0; i < lignes.Length; i++)
+            {
+                Texte(canvas, 20, 300 - (20 * i), lignes[i]);
+            }
+
+            Texte(canvas, 20, 100, "Durand");
+            document.GetOutlines(false).AddOutline($"Fiche {entiere} voisin")
+                .AddDestination(PdfExplicitDestination.CreateFit(page));
+        });
+        var document = DocumentPdf.Ouvrir(source);
+        var copie = Cible();
+
+        document.Censurer(
+            [.. Zones(document, "Martin"), .. Zones(document, "Dupont"), .. Zones(document, coupee), .. Zones(document, "Durand")],
+            copie);
+
+        using var relu = new PdfDocument(new PdfReader(copie));
+        Assert.Equal(
+            $"Fiche {new string('■', entiere.Length)} voisin",
+            Assert.Single(relu.GetOutlines(false).GetAllChildren()).GetTitle());
+    }
+
+    /// <summary>En colonnes, les deux morceaux ne se suivent que dans la lecture colonne par colonne.</summary>
+    [Fact]
+    public void Masks_a_value_cut_inside_a_column()
+    {
+        var source = Creer(document =>
+        {
+            var page = document.AddNewPage(new PageSize(600, 400));
+            var canvas = new PdfCanvas(page);
+            Texte(canvas, 20, 370, "Martin");
+            Texte(canvas, 20, 300, "Tel : 06 12");
+            Texte(canvas, 300, 300, "la ville est loin");
+            Texte(canvas, 20, 285, "34 56 78 le soir");
+            Texte(canvas, 300, 285, "et il pleut souvent");
+            document.GetOutlines(false).AddOutline("0612345678")
+                .AddDestination(PdfExplicitDestination.CreateFit(page));
+        });
+        var document = DocumentPdf.Ouvrir(source);
+        var copie = Cible();
+
+        document.Censurer(
+            [.. Zones(document, "Martin"), .. document.Detecter(new ReperageDonnees()).SelectMany(p => p.Zones)], copie);
+
+        using var relu = new PdfDocument(new PdfReader(copie));
+        Assert.Equal("■■■■■■■■■■", Assert.Single(relu.GetOutlines(false).GetAllChildren()).GetTitle());
     }
 
     /// <summary>Une zone tracée à la main peut manquer le début d'un mot : le mot entier compte.</summary>

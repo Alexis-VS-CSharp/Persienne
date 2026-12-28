@@ -35,7 +35,11 @@ internal sealed class Nettoyeur
         foreach (var page in zones.GroupBy(z => z.Page))
         {
             nettoyeur._pages.Add(page.Key);
-            nettoyeur._censure.Relever(ExtracteurTexte.Lire(document.GetPage(page.Key), page.Key), [.. page]);
+            // En colonnes, une valeur coupée ne se suit que dans la lecture par colonnes.
+            foreach (var lecture in ExtracteurTexte.Lectures(document.GetPage(page.Key), page.Key))
+            {
+                nettoyeur._censure.Relever(lecture, [.. page]);
+            }
         }
 
         // En écriture, iText sort le dictionnaire Info du fichier : ses clés se lisent ici.
