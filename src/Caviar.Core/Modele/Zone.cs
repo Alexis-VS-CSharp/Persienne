@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Caviar.Core.Modele;
 
 /// <summary>
@@ -6,8 +8,10 @@ namespace Caviar.Core.Modele;
 /// </summary>
 public readonly record struct RectanglePdf(double X, double Y, double Largeur, double Hauteur)
 {
+    [JsonIgnore]
     public double Droite => X + Largeur;
 
+    [JsonIgnore]
     public double Bas => Y + Hauteur;
 
     public RectanglePdf Union(RectanglePdf autre)
