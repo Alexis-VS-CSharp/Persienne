@@ -10,3 +10,5 @@ id_ed25519
 # Dépendances et fichiers produits
 node_modules/
 dist/
+bin/
+obj/
