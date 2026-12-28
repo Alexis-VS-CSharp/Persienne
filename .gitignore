@@ -1,0 +1,12 @@
+# Secrets : jamais dans l’historique
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Dépendances et fichiers produits
+node_modules/
+dist/
