@@ -23,4 +23,8 @@ public enum Origine
 }
 
 /// <summary>Une censure proposée : plusieurs zones quand le texte passe à la ligne.</summary>
-public sealed record Proposition(IReadOnlyList<Zone> Zones, string Texte, Categorie Categorie, Origine Origine);
+public sealed record Proposition(IReadOnlyList<Zone> Zones, string Texte, Categorie Categorie, Origine Origine)
+{
+    /// <summary>Mis à faux à la relecture pour refuser la proposition ; absent d'un plan, il vaut vrai.</summary>
+    public bool Accepte { get; init; } = true;
+}

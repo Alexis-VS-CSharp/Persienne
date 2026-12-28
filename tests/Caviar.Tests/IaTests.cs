@@ -104,7 +104,7 @@ public sealed class IaTests : IDisposable
     {
         var plan = Path.Combine(_dossier, "plan.json");
 
-        var (code, _, erreur) = await Lancer(Path.Combine(_dossier, "vide"), "detecter", Pdf([Nom]), "--ia", "--plan", plan);
+        var (code, _, erreur) = await Lancer(Path.Combine(_dossier, "vide"), "detecter", Pdf([Nom]), "--ia", "-o", plan);
 
         Assert.Equal(1, code);
         Assert.Contains("n'est pas installé", erreur);
@@ -130,7 +130,7 @@ public sealed class IaTests : IDisposable
         var source = Pdf([$"Madame {Nom} habite au {Adresse}."]);
         var plan = Path.Combine(_dossier, "plan.json");
 
-        var (code, _, erreur) = await Lancer(null, "detecter", source, "--ia", "--plan", plan);
+        var (code, _, erreur) = await Lancer(null, "detecter", source, "--ia", "-o", plan);
 
         Assert.True(code == 0, erreur);
         Assert.Equal([plan, source], Directory.GetFiles(_dossier).Order(StringComparer.Ordinal));
@@ -212,7 +212,7 @@ public sealed class IaTests : IDisposable
     }
 
     /// <summary>Lance la vraie ligne de commande, avec au besoin un autre dossier de modèles.</summary>
-    private static async Task<(int Code, string Sortie, string Erreur)> Lancer(string? modeles, params string[] arguments)
+    internal static async Task<(int Code, string Sortie, string Erreur)> Lancer(string? modeles, params string[] arguments)
     {
         var start = new ProcessStartInfo("dotnet") { RedirectStandardOutput = true, RedirectStandardError = true };
         start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, "Caviar.dll"));
