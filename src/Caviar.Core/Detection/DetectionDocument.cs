@@ -1,13 +1,33 @@
 using Caviar.Core.Censure;
 using Caviar.Core.Modele;
+using Caviar.Core.Texte;
 
 namespace Caviar.Core.Detection;
 
 public static class DetectionDocument
 {
-    /// <summary>Les propositions d'un détecteur sur toutes les pages, dans l'ordre du document.</summary>
+    /// <summary>Les propositions d'un détecteur sur toutes les pages, page après page.</summary>
     public static IReadOnlyList<Proposition> Detecter(this DocumentPdf document, IDetecteur detecteur) =>
         Enumerable.Range(1, document.NombrePages)
-            .SelectMany(page => detecteur.Detecter(document.LireTexte(page)))
+            .SelectMany(page => Reunir(detecteur, document.LireLectures(page)))
             .ToList();
+
+    /// <summary>Ce que trouve chaque lecture de la page, sans redire ce qu'une précédente couvre déjà.</summary>
+    private static List<Proposition> Reunir(IDetecteur detecteur, IReadOnlyList<TextePage> lectures)
+    {
+        var trouves = new List<Proposition>();
+        foreach (var lecture in lectures)
+        {
+            trouves.AddRange(detecteur.Detecter(lecture).Where(p => !trouves.Any(t => Couvre(t, p))).ToList());
+        }
+
+        return trouves;
+    }
+
+    private static bool Couvre(Proposition a, Proposition b) => b.Zones.All(z => a.Zones.Any(autre =>
+    {
+        var (dehors, dedans) = (autre.Rectangle, z.Rectangle);
+        return dehors.X - 0.01 <= dedans.X && dehors.Y - 0.01 <= dedans.Y
+            && dehors.Droite + 0.01 >= dedans.Droite && dehors.Bas + 0.01 >= dedans.Bas;
+    }));
 }

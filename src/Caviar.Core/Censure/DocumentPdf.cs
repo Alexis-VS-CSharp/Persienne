@@ -78,11 +78,16 @@ public sealed class DocumentPdf
         }
     }
 
-    public TextePage LireTexte(int page)
+    public TextePage LireTexte(int page) => Extraire(page, ExtracteurTexte.Lire);
+
+    /// <summary>Pour chercher : une page en colonnes se lit de deux façons (voir <see cref="ExtracteurTexte.Lectures"/>).</summary>
+    internal IReadOnlyList<TextePage> LireLectures(int page) => Extraire(page, ExtracteurTexte.Lectures);
+
+    private T Extraire<T>(int page, Func<PdfPage, int, T> lire)
     {
         VerifierPage(page);
         using var document = new PdfDocument(new PdfReader(new MemoryStream(_contenu)));
-        return ExtracteurTexte.Lire(document.GetPage(page), page);
+        return lire(document.GetPage(page), page);
     }
 
     /// <summary>
