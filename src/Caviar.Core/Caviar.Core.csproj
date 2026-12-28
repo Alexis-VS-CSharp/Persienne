@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Caviar.Gui" />
+    <InternalsVisibleTo Include="Caviar.Ia" />
     <InternalsVisibleTo Include="Caviar.Tests" />
   </ItemGroup>
 

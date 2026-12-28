@@ -167,6 +167,35 @@ public sealed class IaTests : IDisposable
     }
 
     [FaitAvecModele]
+    public void Follows_each_column_and_reports_each_value_once_per_page()
+    {
+        // Le nom et l'adresse passent à la ligne dans la colonne de gauche. Deux pages identiques :
+        // ce que la première couvre ne doit pas faire taire la seconde.
+        var colonnes = DetectionTests.DeuxColonnes(
+            0,
+            ["Le dossier a été transmis à Marie", "Dupont pour signature. Il faudra", "envoyer le courrier au 12 rue de", "la Paix, 75002 Paris, sans délai."],
+            ["La réunion annuelle a permis de", "présenter le budget et les travaux", "prévus cette année, qui ont tous", "été approuvés par les membres."]);
+        var chemin = Path.Combine(_dossier, "colonnes.pdf");
+        using (var pdf = new PdfDocument(new PdfWriter(chemin)))
+        {
+            colonnes(new PdfCanvas(pdf.AddNewPage()));
+            colonnes(new PdfCanvas(pdf.AddNewPage()));
+        }
+
+        using var detecteur = DetecteurIa.Ouvrir();
+
+        var propositions = detecteur.Detecter(DocumentPdf.Ouvrir(chemin));
+
+        foreach (var page in (int[])[1, 2])
+        {
+            var trouves = propositions.Where(p => p.Zones[0].Page == page).ToList();
+            Assert.Single(trouves, p => p.Texte == Nom && p.Categorie == Categorie.Nom && p.Zones.Count == 2);
+            Assert.Single(trouves, p => p.Texte == Adresse && p.Categorie == Categorie.Adresse && p.Zones.Count == 2);
+            Assert.Equal(trouves.Count, trouves.Select(p => string.Join(';', p.Zones)).Distinct().Count());
+        }
+    }
+
+    [FaitAvecModele]
     public void Detection_can_be_cancelled()
     {
         var document = DocumentPdf.Ouvrir(Pdf(Enumerable.Repeat(Banal, 45).ToList()));

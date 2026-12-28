@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 using Caviar.Core.Censure;
+using Caviar.Core.Detection;
 using Caviar.Core.Modele;
 using Caviar.Core.Texte;
 using Microsoft.ML.OnnxRuntime;
@@ -73,19 +74,23 @@ public sealed partial class DetecteurIa : IDetecteur, IDisposable
 
     public IEnumerable<Proposition> Detecter(TextePage page) => Detecter([page]);
 
-    /// <summary>Tout le document. La progression va de 0 à 1 ; l'annulation agit entre deux morceaux.</summary>
+    /// <summary>
+    /// Tout le document, les pages en colonnes lues de deux façons. La progression va de 0 à 1 ;
+    /// l'annulation agit entre deux morceaux.
+    /// </summary>
     public IReadOnlyList<Proposition> Detecter(
         DocumentPdf document, IProgress<double>? progres = null, CancellationToken annulation = default) =>
         Detecter(
             Enumerable.Range(1, document.NombrePages)
-                .Select(i =>
+                .SelectMany(i =>
                 {
                     annulation.ThrowIfCancellationRequested();
-                    return document.LireTexte(i);
+                    return document.LireLectures(i);
                 })
                 .ToList(),
             progres, annulation);
 
+    /// <param name="pages">Des lectures : une même page peut y figurer deux fois, sans que ses trouvailles soient redites.</param>
     public IReadOnlyList<Proposition> Detecter(
         IReadOnlyList<TextePage> pages, IProgress<double>? progres = null, CancellationToken annulation = default)
     {
@@ -130,7 +135,11 @@ public sealed partial class DetecteurIa : IDetecteur, IDisposable
                 if (zones.Count > 0)
                 {
                     var texte = page.Texte.Substring(debut, longueur).Replace('\n', ' ');
-                    propositions.Add(new Proposition(zones, texte, c.Categorie, Origine.Ia));
+                    var proposition = new Proposition(zones, texte, c.Categorie, Origine.Ia);
+                    if (!propositions.Any(p => DetectionDocument.Couvre(p, proposition)))
+                    {
+                        propositions.Add(proposition);
+                    }
                 }
             }
         }
