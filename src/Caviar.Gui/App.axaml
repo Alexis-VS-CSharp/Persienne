@@ -2,7 +2,287 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Caviar.Gui.App"
              RequestedThemeVariant="Default">
+  <Application.Resources>
+    <ResourceDictionary>
+      <!-- L'icône de Caviar, dans un carré de 30. -->
+      <StreamGeometry x:Key="Logo">M5,10a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0z M11.5,10a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0z M20.5,7.5h2a2.5,2.5 0 0 1 0,5h-2a2.5,2.5 0 0 1 0,-5z M5,19.5a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0z M14,17h8.5a2.5,2.5 0 0 1 0,5h-8.5a2.5,2.5 0 0 1 0,-5z</StreamGeometry>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Bureau" Color="#D6DCE0" />
+          <SolidColorBrush x:Key="Surface" Color="#F7F9FA" />
+          <SolidColorBrush x:Key="Panneau" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Creux" Color="#E6EBEE" />
+          <SolidColorBrush x:Key="Trait" Color="#D0D7DC" />
+          <SolidColorBrush x:Key="Bord" Color="#A9B4BC" />
+          <SolidColorBrush x:Key="BordFort" Color="#7D8B95" />
+          <SolidColorBrush x:Key="Texte" Color="#12181D" />
+          <SolidColorBrush x:Key="SurTexte" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Discret" Color="#51606A" />
+          <SolidColorBrush x:Key="Accent" Color="#0B5C73" />
+          <SolidColorBrush x:Key="SurAccent" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Choix" Color="#C85A00" />
+          <SolidColorBrush x:Key="ChoixFond" Color="#FFF0E2" />
+          <SolidColorBrush x:Key="Ambre" Color="#5E3B00" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#FFF0D2" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#E3B75F" />
+          <SolidColorBrush x:Key="Vert" Color="#0F5132" />
+          <SolidColorBrush x:Key="VertFond" Color="#DDF1E5" />
+          <SolidColorBrush x:Key="Rouge" Color="#A3261D" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="Bureau" Color="#0B0F12" />
+          <SolidColorBrush x:Key="Surface" Color="#161C21" />
+          <SolidColorBrush x:Key="Panneau" Color="#1D252B" />
+          <SolidColorBrush x:Key="Creux" Color="#0F1418" />
+          <SolidColorBrush x:Key="Trait" Color="#303B43" />
+          <SolidColorBrush x:Key="Bord" Color="#53626D" />
+          <SolidColorBrush x:Key="BordFort" Color="#7D8B95" />
+          <SolidColorBrush x:Key="Texte" Color="#EDF1F3" />
+          <SolidColorBrush x:Key="SurTexte" Color="#12181D" />
+          <SolidColorBrush x:Key="Discret" Color="#A7B4BD" />
+          <SolidColorBrush x:Key="Accent" Color="#74C7DC" />
+          <SolidColorBrush x:Key="SurAccent" Color="#06222B" />
+          <SolidColorBrush x:Key="Choix" Color="#FF9A4A" />
+          <SolidColorBrush x:Key="ChoixFond" Color="#3A2716" />
+          <SolidColorBrush x:Key="Ambre" Color="#FFD48A" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#33260F" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#6B5122" />
+          <SolidColorBrush x:Key="Vert" Color="#8ADDB0" />
+          <SolidColorBrush x:Key="VertFond" Color="#12301F" />
+          <SolidColorBrush x:Key="Rouge" Color="#FFA79E" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
   <Application.Styles>
-    <FluentTheme />
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#0B5C73" />
+        <ColorPaletteResources x:Key="Dark" Accent="#74C7DC" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{DynamicResource Surface}" />
+      <Setter Property="Foreground" Value="{DynamicResource Texte}" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="TextBlock.precision">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{DynamicResource Discret}" />
+    </Style>
+
+    <!-- Icônes au trait, de la couleur du texte qui les entoure. -->
+    <Style Selector="Path.icone">
+      <Setter Property="Width" Value="16" />
+      <Setter Property="Height" Value="16" />
+      <Setter Property="StrokeThickness" Value="1.5" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Stroke" Value="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource Self}}" />
+    </Style>
+
+    <Style Selector="Button">
+      <Setter Property="Background" Value="{DynamicResource Panneau}" />
+      <Setter Property="Foreground" Value="{DynamicResource Texte}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Bord}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}"
+                            Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Button:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Creux}" />
+    </Style>
+    <Style Selector="Button:pressed">
+      <Setter Property="Background" Value="{DynamicResource Trait}" />
+    </Style>
+    <Style Selector="Button:disabled">
+      <Setter Property="Opacity" Value="0.4" />
+    </Style>
+
+    <Style Selector="Button.fort">
+      <Setter Property="Background" Value="{DynamicResource Accent}" />
+      <Setter Property="Foreground" Value="{DynamicResource SurAccent}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.fort:pointerover">
+      <Setter Property="Opacity" Value="0.9" />
+    </Style>
+    <Style Selector="Button.fort:disabled">
+      <Setter Property="Background" Value="{DynamicResource Creux}" />
+      <Setter Property="Foreground" Value="{DynamicResource Discret}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Bord}" />
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Button.danger">
+      <Setter Property="Foreground" Value="{DynamicResource Rouge}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.ambre">
+      <Setter Property="Background" Value="{DynamicResource Ambre}" />
+      <Setter Property="Foreground" Value="{DynamicResource AmbreFond}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.ambre:pointerover">
+      <Setter Property="Opacity" Value="0.9" />
+    </Style>
+    <Style Selector="Button.icone">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Width" Value="32" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="Button.icone:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Creux}" />
+    </Style>
+
+    <!-- Choix exclusif : des segments posés dans un creux. -->
+    <Style Selector="Border.segments">
+      <Setter Property="Background" Value="{DynamicResource Creux}" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="2" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.segments RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource Discret}" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="Fond" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+            <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Border.segments RadioButton:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource Texte}" />
+    </Style>
+    <Style Selector="Border.segments RadioButton:checked">
+      <Setter Property="Foreground" Value="{DynamicResource Texte}" />
+      <Setter Property="Background" Value="{DynamicResource Panneau}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border.segments RadioButton:checked /template/ Border#Fond">
+      <Setter Property="BoxShadow" Value="0 1 2 0 #400A141C" />
+    </Style>
+
+    <Style Selector="TextBox">
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Background" Value="{DynamicResource Panneau}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Bord}" />
+    </Style>
+    <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="{DynamicResource Panneau}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BordFort}" />
+    </Style>
+    <Style Selector="TextBox:disabled /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="{DynamicResource Creux}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Trait}" />
+    </Style>
+    <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="{DynamicResource Panneau}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+    </Style>
+
+    <!-- La case dit « noirci » : elle est de l'encre des zones, pas de l'accent. -->
+    <Style Selector="CheckBox:checked /template/ Border#NormalRectangle">
+      <Setter Property="Background" Value="{DynamicResource Texte}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Texte}" />
+    </Style>
+    <Style Selector="CheckBox:checked /template/ Path#CheckGlyph">
+      <Setter Property="Fill" Value="{DynamicResource SurTexte}" />
+    </Style>
+
+    <Style Selector="ListBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="ListBoxItem">
+      <Setter Property="Padding" Value="0" />
+      <!-- Sans le nom « PART_ContentPresenter », que Fluent colore à la sélection. -->
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Border.ligne">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="7" />
+    </Style>
+    <Style Selector="Border.ligne:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Creux}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected Border.ligne">
+      <Setter Property="Background" Value="{DynamicResource ChoixFond}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Choix}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected Border.page">
+      <Setter Property="Background" Value="{DynamicResource Creux}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+    </Style>
+    <Style Selector="ListBoxItem Button.supprimer">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="ListBoxItem:selected Button.supprimer">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="TextBlock.extrait">
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="TextBlock.extrait.refuse">
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="Foreground" Value="{DynamicResource Discret}" />
+    </Style>
+
+    <!-- Le bandeau du bas : neutre, succès ou erreur. -->
+    <Style Selector="Border#Bandeau">
+      <Setter Property="Background" Value="{DynamicResource Surface}" />
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource Texte}" />
+    </Style>
+    <Style Selector="Border#Bandeau.succes">
+      <Setter Property="Background" Value="{DynamicResource VertFond}" />
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource Vert}" />
+    </Style>
+    <Style Selector="Border#Bandeau.erreur">
+      <Setter Property="Background" Value="{DynamicResource Rouge}" />
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource Panneau}" />
+    </Style>
   </Application.Styles>
 </Application>

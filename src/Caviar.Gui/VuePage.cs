@@ -19,11 +19,13 @@ internal sealed class VuePage : Control
     /// <summary>En deçà, en pixels, le geste est un clic et non un tracé.</summary>
     private const double GesteMinimal = 3;
 
-    private static readonly IBrush Fond = new SolidColorBrush(Colors.Black, 0.45);
-    private static readonly IPen Bord = new Pen(Brushes.Crimson, 1);
-    private static readonly IPen BordChoisi = new Pen(Brushes.Orange, 3);
-    private static readonly IPen BordRefuse = new Pen(Brushes.DimGray, 1, DashStyle.Dash);
-    private static readonly IPen BordRefuseChoisi = new Pen(Brushes.Orange, 3, DashStyle.Dash);
+    // Une page est blanche dans les deux thèmes : ces couleurs ne changent pas avec eux.
+    internal static readonly IBrush Encre = new SolidColorBrush(Color.Parse("#12181D"));
+    private static readonly IBrush Fond = new SolidColorBrush(Color.Parse("#12181D"), 0.3);
+    private static readonly IPen Bord = new Pen(Encre, 1.5);
+    private static readonly IPen BordRefuse = new Pen(new SolidColorBrush(Color.Parse("#6A7780")), 1.5, new DashStyle([3, 2], 0));
+    private static readonly IPen BordChoisi = new Pen(new SolidColorBrush(Color.Parse("#C85A00")), 3);
+    private static readonly BoxShadows Ombre = BoxShadows.Parse("0 1 3 0 #470A141C");
 
     private readonly FenetrePrincipale _fenetre;
     private readonly byte[] _contenu;
@@ -72,6 +74,9 @@ internal sealed class VuePage : Control
     public Task RenduEnCours { get; private set; } = Task.CompletedTask;
 
     public bool ImagePrete => _image is not null;
+
+    /// <summary>Vrai pour une image ou un scan, une fois la page lue ; faux tant qu'on ne sait pas.</summary>
+    public bool SansTexte => _texte.IsValueCreated && _erreurTexte is null && _texte.Value[0].Rectangles.All(r => r is null);
 
     protected override Size MeasureOverride(Size availableSize) =>
         new(_taille.Largeur * _fenetre.Echelle, _taille.Hauteur * _fenetre.Echelle);
@@ -122,7 +127,7 @@ internal sealed class VuePage : Control
             var image = await Task.Run(() =>
             {
                 _ = _texte.Value; // lu d'avance, pour que la première sélection ne fasse pas attendre
-                return Dessiner(largeur, hauteur);
+                return Dessiner(_contenu, Numero, largeur, hauteur);
             });
             if (largeur != _largeurRendue)
             {
@@ -133,6 +138,7 @@ internal sealed class VuePage : Control
             _image?.Dispose();
             _image = image;
             InvalidateVisual();
+            _fenetre.ActualiserPage(); // on sait maintenant si la page a du texte
         }
         catch (Exception e)
         {
@@ -140,11 +146,11 @@ internal sealed class VuePage : Control
         }
     }
 
-    private Bitmap Dessiner(int largeur, int hauteur)
+    internal static Bitmap Dessiner(byte[] contenu, int numero, int largeur, int hauteur)
     {
 #pragma warning disable CA1416 // PDFium est fourni pour Linux et Windows, les deux systèmes visés.
         using var page = PDFtoImage.Conversion.ToImage(
-            _contenu, Numero - 1, options: new PDFtoImage.RenderOptions(Width: largeur, Height: hauteur));
+            contenu, numero - 1, options: new PDFtoImage.RenderOptions(Width: largeur, Height: hauteur));
 #pragma warning restore CA1416
         return new Bitmap(
             page.ColorType == SKColorType.Rgba8888 ? PixelFormat.Rgba8888 : PixelFormat.Bgra8888,
@@ -154,7 +160,7 @@ internal sealed class VuePage : Control
     public override void Render(DrawingContext context)
     {
         var cadre = new Rect(Bounds.Size);
-        context.FillRectangle(Brushes.White, cadre); // rend aussi la page cliquable avant que l'image soit prête
+        context.DrawRectangle(Brushes.White, null, cadre, 0, 0, Ombre); // rend aussi la page cliquable avant que l'image soit prête
         if (_image is not null)
         {
             context.DrawImage(_image, cadre);
@@ -166,14 +172,13 @@ internal sealed class VuePage : Control
             foreach (var zone in propositions[i].Zones.Where(z => z.Page == Numero))
             {
                 // Refusée : le texte reste lisible, seul un pointillé dit où elle était.
-                var (fond, bord) = (propositions[i].Accepte, i == _fenetre.Choisie) switch
+                var cadreZone = Affiche(zone.Rectangle);
+                var (fond, bord) = propositions[i].Accepte ? (Fond, Bord) : (null, BordRefuse);
+                context.DrawRectangle(fond, bord, cadreZone.Deflate(0.75));
+                if (i == _fenetre.Choisie)
                 {
-                    (true, false) => (Fond, Bord),
-                    (true, true) => (Fond, BordChoisi),
-                    (false, false) => (null, BordRefuse),
-                    (false, true) => (null, BordRefuseChoisi),
-                };
-                context.DrawRectangle(fond, bord, Affiche(zone.Rectangle));
+                    context.DrawRectangle(BordChoisi, cadreZone.Inflate(2.5)); // autour, sans cacher le bord
+                }
             }
         }
 
@@ -181,7 +186,7 @@ internal sealed class VuePage : Control
         {
             foreach (var zone in trace.Zones)
             {
-                context.DrawRectangle(Fond, Bord, Affiche(zone.Rectangle));
+                context.DrawRectangle(Fond, Bord, Affiche(zone.Rectangle).Deflate(0.75));
             }
         }
     }

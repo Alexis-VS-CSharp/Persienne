@@ -88,6 +88,7 @@ public sealed partial class FenetrePrincipale
     {
         Informer(etape);
         Progression.IsVisible = true;
+        HorsLigne.IsVisible = false;
         Avancement.Value = 0;
         Avancement.IsIndeterminate = true; // jusqu'à la première nouvelle : connexion, chargement du modèle
         return new Progress<double>(part =>
@@ -98,11 +99,11 @@ public sealed partial class FenetrePrincipale
     }
 
     private Task<bool> DemanderTelechargement() => Demander(
-        "Télécharger le modèle d'IA",
+        "Télécharger le modèle de détection ?",
         $"La détection des noms et adresses a besoin d'un modèle d'IA d'environ {ModeleIa.Taille / 1_000_000} Mo, "
         + "à télécharger une seule fois depuis huggingface.co. Vos documents ne sont jamais envoyés : "
         + "la détection se fait entièrement sur cet ordinateur.",
-        "Télécharger",
+        $"Télécharger ({ModeleIa.Taille / 1_000_000} Mo)",
         "Pas maintenant");
 
     private void Valider()
@@ -110,15 +111,5 @@ public sealed partial class FenetrePrincipale
         _relectureValidee = true;
         Informer("Relecture validée : vous pouvez exporter la copie censurée.");
         Actualiser();
-    }
-
-    private void ActualiserRelecture()
-    {
-        Relecture.IsVisible = _relectureRequise;
-        BoutonValider.IsEnabled = RelectureAttendue;
-        ConsigneRelecture.Text = RelectureAttendue
-            ? "Relisez avant d'exporter : les lignes cochées seront censurées. "
-              + "Ajoutez ce qui manque (sélection, rectangle, recherche)."
-            : "Relecture validée. Tout changement de la liste demandera une nouvelle validation.";
     }
 }
