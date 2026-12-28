@@ -43,11 +43,16 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
+  # La version ARM64 se construit aussi sur la machine x64 ; elle s'essaie sur ARM64 (essai-windows).
   windows:
     needs: version
     runs-on: windows-2025
+    strategy:
+      matrix:
+        arch: [x64, arm64]
     env:
       VERSION: ${{ needs.version.outputs.version }}
+      ARCH: ${{ matrix.arch }}
     defaults:
       run:
         shell: bash
@@ -58,15 +63,15 @@ jobs:
           global-json-file: global.json
 
       - name: Construire l'application
-        run: dotnet publish src/Caviar.Gui -c Release -r win-x64 --self-contained -p:Version="$VERSION" -o dist/windows
+        run: dotnet publish src/Caviar.Gui -c Release -r "win-$ARCH" --self-contained -p:Version="$VERSION" -o dist/windows
 
       # onnxruntime.dll exige le runtime Visual C++, absent d'un Windows neuf et que .NET n'embarque pas.
       - name: Joindre le runtime Visual C++
         run: |
           vswhere='/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe'
-          trouve=$("$vswhere" -latest -find 'VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT\msvcp140.dll' | tr -d '\r' | sort -V | tail -n 1)
+          trouve=$("$vswhere" -latest -find 'VC\Redist\MSVC\*\'"$ARCH"'\Microsoft.VC*.CRT\msvcp140.dll' | tr -d '\r' | sort -V | tail -n 1)
           if [ -z "$trouve" ]; then
-            echo "::error::Runtime Visual C++ x64 introuvable sur ce runner."
+            echo "::error::Runtime Visual C++ $ARCH introuvable sur ce runner."
             exit 1
           fi
           crt=$(dirname "$(cygpath -u "$trouve")")
@@ -77,21 +82,65 @@ jobs:
           mv dist/windows/Caviar.Gui.exe dist/windows/Caviar.exe
           rm -f dist/windows/*.pdb dist/windows/*.lib
           cp LICENSE dist/windows/
-          for fichier in Caviar.exe LICENSE onnxruntime.dll pdfium.dll libSkiaSharp.dll \
-              msvcp140.dll msvcp140_1.dll vcruntime140.dll vcruntime140_1.dll; do
+          requis=(Caviar.exe LICENSE onnxruntime.dll pdfium.dll libSkiaSharp.dll msvcp140.dll msvcp140_1.dll vcruntime140.dll)
+          # Propre au x64 : le runtime ARM64 n'a pas à le fournir.
+          if [ "$ARCH" = x64 ]; then requis+=(vcruntime140_1.dll); fi
+          for fichier in "${requis[@]}"; do
             if [ ! -f "dist/windows/$fichier" ]; then
               echo "::error::$fichier manque dans la version Windows."
               exit 1
             fi
           done
           cd dist/windows
-          7z a -tzip ../Caviar-windows-x64.zip .
+          7z a -tzip "../Caviar-windows-$ARCH.zip" .
+
+      # Le runner windows-2025 fournit Inno Setup 6 ; à défaut, une version et une empreinte fixées.
+      - name: Fabriquer l'installeur
+        run: |
+          export MSYS_NO_PATHCONV=1
+          iscc='/c/Program Files (x86)/Inno Setup 6/ISCC.exe'
+          if [ ! -f "$iscc" ]; then
+            curl -sSfL --retry 3 -o innosetup.exe https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe
+            echo "a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c *innosetup.exe" | sha256sum -c -
+            ./innosetup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ALLUSERS
+          fi
+          "$iscc" /Qp "/DVersion=$VERSION" "/DNumero=${VERSION%%-*}" "/DArch=$ARCH" \
+            "/DDossier=$(cygpath -w "$PWD/dist/windows")" "/O$(cygpath -w "$PWD/dist")" \
+            "/FCaviar-windows-$ARCH-setup" packaging/windows/caviar.iss
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: paquets-windows
-          path: dist/Caviar-windows-x64.zip
+          name: paquets-windows-${{ matrix.arch }}
+          path: dist/Caviar-windows-*
           if-no-files-found: error
+          compression-level: 0
+
+  essai-windows:
+    needs: windows
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: windows-2025
+          - arch: arm64
+            runner: windows-11-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: paquets-windows-${{ matrix.arch }}
+          path: dist
+
+      - name: Installer, démarrer et désinstaller
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: packaging/windows/essayer.sh "dist/Caviar-windows-$ARCH-setup.exe"
 
   linux:
     needs: version
@@ -151,7 +200,7 @@ jobs:
         run: packaging/linux/essayer.sh "$FORMAT" "$IMAGE" dist/paquets
 
   publication:
-    needs: [version, windows, linux, essai-linux]
+    needs: [version, windows, essai-windows, linux, essai-linux]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -169,7 +218,8 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
         run: |
           cat > notes.md <<FIN
-          - Windows (x64) : téléchargez Caviar-windows-x64.zip, décompressez-le, puis ouvrez Caviar.exe.
+          - Windows (processeur Intel ou AMD) : Caviar-windows-x64-setup.exe (installeur) ; sans installer, Caviar-windows-x64.zip, à décompresser avant d'ouvrir Caviar.exe.
+          - Windows (processeur ARM) : Caviar-windows-arm64-setup.exe (installeur) ; sans installer, Caviar-windows-arm64.zip.
           - Debian et Ubuntu (x64) : Caviar-linux-x64.deb, puis « sudo apt install ./Caviar-linux-x64.deb ».
           - Fedora (x64) : Caviar-linux-x64.rpm, puis « sudo dnf install ./Caviar-linux-x64.rpm » (paquet non signé : « rpm -i » le refuse sur les Fedora récentes).
           - Autres distributions Linux (x64) : Caviar-linux-x64.AppImage, à rendre exécutable puis à ouvrir.
@@ -180,6 +230,9 @@ jobs:
           FIN
           gh release create "v$VERSION" \
             dist/Caviar-windows-x64.zip \
+            dist/Caviar-windows-x64-setup.exe \
+            dist/Caviar-windows-arm64.zip \
+            dist/Caviar-windows-arm64-setup.exe \
             dist/Caviar-linux-x64.deb \
             dist/Caviar-linux-x64.rpm \
             dist/Caviar-linux-x64.AppImage \
