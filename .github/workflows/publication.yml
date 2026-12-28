@@ -1,0 +1,86 @@
+name: Publication
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Numéro de version, sans « v »
+        required: true
+        default: 1.0.0
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Lire le numéro de version
+        env:
+          SAISIE: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then version="${GITHUB_REF_NAME#v}"; else version="$SAISIE"; fi
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Version « $version » refusée : attendu trois nombres, par exemple 1.0.0."
+            exit 1
+          fi
+          # Lancée à la main sur une étiquette existante, la publication porterait sur un autre commit que le zip.
+          if [ "$GITHUB_EVENT_NAME" != push ]; then
+            existante=$(git ls-remote --tags origin "refs/tags/v$version")
+            if [ -n "$existante" ]; then
+              echo "::error::L'étiquette v$version existe déjà : choisissez un autre numéro de version."
+              exit 1
+            fi
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Construire l'application
+        run: dotnet publish src/Caviar.Gui -c Release -r win-x64 --self-contained -p:Version="$VERSION" -o dist/windows
+
+      # onnxruntime.dll exige le runtime Visual C++, absent d'un Windows neuf et que .NET n'embarque pas.
+      - name: Joindre le runtime Visual C++
+        run: |
+          vswhere='/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe'
+          trouve=$("$vswhere" -latest -find 'VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT\msvcp140.dll' | tr -d '\r' | sort -V | tail -n 1)
+          if [ -z "$trouve" ]; then
+            echo "::error::Runtime Visual C++ x64 introuvable sur ce runner."
+            exit 1
+          fi
+          crt=$(dirname "$(cygpath -u "$trouve")")
+          cp "$crt"/msvcp140*.dll "$crt"/vcruntime140*.dll dist/windows/
+
+      - name: Préparer et vérifier le contenu
+        run: |
+          mv dist/windows/Caviar.Gui.exe dist/windows/Caviar.exe
+          rm -f dist/windows/*.pdb dist/windows/*.lib
+          cp LICENSE dist/windows/
+          for fichier in Caviar.exe LICENSE onnxruntime.dll pdfium.dll libSkiaSharp.dll \
+              msvcp140.dll msvcp140_1.dll vcruntime140.dll vcruntime140_1.dll; do
+            if [ ! -f "dist/windows/$fichier" ]; then
+              echo "::error::$fichier manque dans la version Windows."
+              exit 1
+            fi
+          done
+          cd dist/windows
+          7z a -tzip ../Caviar-windows-x64.zip .
+
+      - name: Créer la publication
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "v$VERSION" dist/Caviar-windows-x64.zip \
+            --target "$GITHUB_SHA" \
+            --title "Caviar $VERSION" \
+            --notes "Version Windows (x64) : téléchargez Caviar-windows-x64.zip, décompressez-le, puis ouvrez Caviar.exe.
+
+          Caviar est distribué sous licence AGPL v3. Code source de cette version : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA"
