@@ -67,6 +67,19 @@ public sealed class AnalyseTests : BancDeFenetre
         fenetre.Liste.ContainerFromIndex(indice)!.GetVisualDescendants().OfType<CheckBox>().Single();
 
     [AvaloniaFact]
+    public async Task Zone_list_starts_right_under_the_filters_after_results_are_added()
+    {
+        var fenetre = await Ouvrir(Pages(["Contact : jean.dupont@exemple.fr", "Tel. 06 12 34 56 78", "IBAN FR76 3000 6000 0112 3456 7890 189"]));
+        Glisser(fenetre, 20, 354, 120, 354); // la ligne qui porte « Page 1 » est plus haute que les suivantes
+
+        await Reperer(fenetre);
+
+        Assert.Equal(4, Panneau(fenetre).Count);
+        var premiere = fenetre.Liste.ContainerFromIndex(0)!;
+        Assert.Equal(0, premiere.TranslatePoint(default, fenetre.Liste)!.Value.Y);
+    }
+
+    [AvaloniaFact]
     public async Task Refused_occurrence_is_the_only_one_left_in_the_exported_copy()
     {
         var fenetre = await Ouvrir(Pages(["Hélène arrive", "Marcel reste"], ["chez HELENE ce soir"], ["merci helene"]));

@@ -462,6 +462,8 @@ public sealed partial class FenetrePrincipale : Window
         var choisie = Choisie;
         _miseAJour = true;
         Liste.ItemsSource = Lignes();
+        // Choisir ou montrer une ligne avant la mise en page la place d'après une hauteur estimée : un vide reste en tête.
+        Liste.UpdateLayout();
         ChoisirSansDefiler(Math.Min(choisie, _propositions.Count - 1));
         var acceptees = _propositions.Count(p => p.Accepte);
         Relecture.IsVisible = RelectureAttendue;
