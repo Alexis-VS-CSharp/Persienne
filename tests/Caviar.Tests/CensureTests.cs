@@ -5,6 +5,7 @@ using Caviar.Core.Modele;
 using iText.Forms;
 using iText.Forms.Fields;
 using iText.IO.Image;
+using iText.Kernel.Colors;
 using iText.Kernel.Font;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
@@ -157,7 +158,7 @@ public sealed partial class CensureTests : IDisposable
         }
 
         var noir = Assert.Single(noirs);
-        Assert.Equal((11f, 101f, 58f, 28f), (noir.GetX(), noir.GetY(), noir.GetWidth(), noir.GetHeight()));
+        Assert.Equal((10.5f, 100.5f, 59f, 29f), (noir.GetX(), noir.GetY(), noir.GetWidth(), noir.GetHeight()));
     }
 
     [Fact]
@@ -224,7 +225,7 @@ public sealed partial class CensureTests : IDisposable
         document.Censurer([zone], copie);
 
         var noir = Assert.Single(Rendu(copie, 1).Noirs);
-        Assert.Equal((nx, ny, nl, nh), (noir.GetX(), noir.GetY(), noir.GetWidth(), noir.GetHeight()));
+        Assert.Equal((nx - 0.5f, ny - 0.5f, nl + 1, nh + 1), (noir.GetX(), noir.GetY(), noir.GetWidth(), noir.GetHeight()));
         var apres = DocumentPdf.Ouvrir(copie).LireTexte(1).Texte;
         Assert.DoesNotContain("SECRET", apres);
         Assert.Contains("voisin", apres);
@@ -420,6 +421,28 @@ public sealed partial class CensureTests : IDisposable
         Assert.Throws<CaviarException>(() => valide.Censurer([], ailleurs));
         valide.Censurer([], Cible()); // rien à censurer : une copie tout de même
         Assert.True(File.Exists(Cible()));
+    }
+
+    /// <summary>Un fond coloré est découpé exactement à la zone : un carré plus petit laisse un liseré blanc.</summary>
+    [Fact]
+    public void Black_box_covers_the_hole_cut_in_a_colored_background()
+    {
+        var source = Creer(document =>
+        {
+            var canvas = new PdfCanvas(document.AddNewPage(new PageSize(600, 800)));
+            canvas.SetFillColor(new DeviceRgb(10, 15, 20)).Rectangle(0, 600, 600, 200).Fill();
+        });
+        var copie = Cible();
+
+        // Des coordonnées hors de la grille au demi-point, comme en donne un tracé à la souris.
+        DocumentPdf.Ouvrir(source).Censurer([new Zone(1, new RectanglePdf(40.9, 20.8, 100.13, 10.77))], copie);
+
+        var carre = Assert.Single(Rendu(copie, 1).Noirs);
+        // Il déborde un peu du trou : deux bords confondus laissent encore un filet clair à l'écran.
+        Assert.True(carre.GetLeft() <= 40.9f - 0.4f, $"gauche : {carre.GetLeft()}");
+        Assert.True(carre.GetRight() >= 141.03f + 0.4f, $"droite : {carre.GetRight()}");
+        Assert.True(carre.GetBottom() <= 768.43f - 0.4f, $"bas : {carre.GetBottom()}");
+        Assert.True(carre.GetTop() >= 779.2f + 0.4f, $"haut : {carre.GetTop()}");
     }
 
     private string Cible() => Path.Combine(_dossier, "copie.pdf");

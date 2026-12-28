@@ -2,7 +2,9 @@ using Caviar.Core.Modele;
 using Caviar.Core.Nettoyage;
 using Caviar.Core.Texte;
 using iText.Kernel.Colors;
+using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
+using iText.Kernel.Pdf.Canvas;
 using iText.Kernel.Pdf.Canvas.Parser;
 using iText.Kernel.Pdf.Canvas.Parser.Data;
 using iText.Kernel.Pdf.Canvas.Parser.Listener;
@@ -30,10 +32,11 @@ internal static class Censeur
     private static void Censurer(PdfDocument document, IReadOnlyCollection<Zone> zones, Nettoyeur nettoyeur)
     {
         var images = ImagesMasquees.Masquer(document);
-        var emplacements = zones
-            .Select(z => new PdfCleanUpLocation(
-                z.Page, new GeometriePage(document.GetPage(z.Page)).VersPdf(z.Rectangle), ColorConstants.BLACK))
+        var carres = zones
+            .Select(z => (z.Page, Cadre: new GeometriePage(document.GetPage(z.Page)).VersPdf(z.Rectangle)))
             .ToList();
+        // Sans couleur : pdfSweep arrondit son carré au demi-point, plus petit que le trou qu'il découpe.
+        var emplacements = carres.Select(c => new PdfCleanUpLocation(c.Page, c.Cadre, null)).ToList();
         try
         {
             PdfCleaner.CleanUp(document, emplacements, new CleanUpProperties());
@@ -46,6 +49,7 @@ internal static class Censeur
         }
 
         var rx = document.GetPage(1).GetResources().GetPdfObject().GetAsDictionary(PdfName.XObject);
+        Noircir(document, carres);
         // pdfSweep laisse parfois l'image retouchée hors de la table des objets : on l'y inscrit d'abord,
         // sans quoi elle n'est ni restaurée ni écrite.
         Atteindre(document);
@@ -53,6 +57,28 @@ internal static class Censeur
         RetirerRessourcesInutilisees(document);
         nettoyeur.Nettoyer(document);
         LibererOrphelins(document);
+    }
+
+    private static void Noircir(PdfDocument document, List<(int Page, Rectangle Cadre)> carres)
+    {
+        // Le débord cache le filet clair que les visionneuses dessinent quand le carré et le trou ont le même bord.
+        const float debord = 0.5f;
+        foreach (var page in carres.GroupBy(c => c.Page))
+        {
+            var cible = document.GetPage(page.Key);
+            // Le contenu d'origine est isolé : sa transformation ou sa transparence ne doit pas toucher les carrés.
+            // « q » et « Q » écrits bruts : iText refuse de les répartir entre deux canevas.
+            cible.NewContentStreamBefore().SetData("q\n"u8.ToArray());
+            var apres = cible.NewContentStreamAfter();
+            apres.GetOutputStream().WriteString("Q\n");
+            var canvas = new PdfCanvas(apres, cible.GetResources(), document).SetFillColor(ColorConstants.BLACK);
+            foreach (var (_, r) in page)
+            {
+                canvas.Rectangle(r.GetX() - debord, r.GetY() - debord, r.GetWidth() + (2 * debord), r.GetHeight() + (2 * debord));
+            }
+
+            canvas.Fill();
+        }
     }
 
     private static bool ButeSurGdi(Exception? e) =>
