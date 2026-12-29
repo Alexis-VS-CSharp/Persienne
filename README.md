@@ -199,6 +199,11 @@ fonctionne hors ligne.
 Sous la page, une barre flottante permet de changer de page et de taille d'affichage. À gauche,
 les miniatures mènent à chaque page et montrent en noir ce qui sera censuré.
 
+En haut à droite, le bouton rond **Thème** change les couleurs de la fenêtre : **Clair** ou
+**Sombre**, et six jeux de couleurs (**Bleu volet**, celui de départ, **Olivier**, **Glycine**,
+**Rouge basque**, **Ardoise** et **Contraste élevé**). Votre choix est retenu au prochain
+lancement. Les pages du document restent blanches.
+
 Caviar n'enregistre pas votre travail en cours : la liste des zones est perdue à la fermeture.
 S'il reste des zones non exportées, il vous demande avant (**Abandonner les zones** ou
 **Revenir au document**).

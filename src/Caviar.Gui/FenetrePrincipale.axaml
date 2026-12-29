@@ -108,7 +108,7 @@
               </Button.Flyout>
             </Button>
             <DockPanel x:Name="OutilsDocument">
-              <Border Classes="segments" Margin="0,0,10,0">
+              <Border Classes="segments barre" Margin="0,0,10,0">
                 <StackPanel Orientation="Horizontal" Spacing="2">
                   <RadioButton x:Name="OutilTexte" GroupName="outil" IsChecked="True" ToolTip.Tip="Marquer du texte à la souris"
                                AutomationProperties.Name="Texte">

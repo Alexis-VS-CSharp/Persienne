@@ -496,10 +496,6 @@
       <Setter Property="BorderBrush" Value="{DynamicResource SurBarreBloqueBord}" />
       <Setter Property="Opacity" Value="1" />
     </Style>
-    <Style Selector="Border#BarreOutils Border.segments">
-      <Setter Property="Background" Value="{DynamicResource BarreCreux}" />
-    </Style>
-
     <!-- Choix exclusif : des segments posés dans un creux. -->
     <Style Selector="Border.segments">
       <Setter Property="Background" Value="{DynamicResource Creux}" />
@@ -538,13 +534,18 @@
       <Setter Property="BoxShadow" Value="0 1 2 0 #400A141C" />
     </Style>
 
-    <Style Selector="Border#BarreOutils Border.segments RadioButton">
+    <!-- Les segments de la barre d'outils. Par classe et non par « Border#BarreOutils », qui atteindrait aussi le
+         menu des thèmes ; après les segments ordinaires, car en Avalonia le dernier style l'emporte. -->
+    <Style Selector="Border.segments.barre">
+      <Setter Property="Background" Value="{DynamicResource BarreCreux}" />
+    </Style>
+    <Style Selector="Border.segments.barre RadioButton">
       <Setter Property="Foreground" Value="{DynamicResource SurBarreDoux}" />
     </Style>
-    <Style Selector="Border#BarreOutils Border.segments RadioButton:pointerover">
+    <Style Selector="Border.segments.barre RadioButton:pointerover">
       <Setter Property="Foreground" Value="{DynamicResource SurBarre}" />
     </Style>
-    <Style Selector="Border#BarreOutils Border.segments RadioButton:checked">
+    <Style Selector="Border.segments.barre RadioButton:checked">
       <Setter Property="Foreground" Value="{DynamicResource SurActif}" />
       <Setter Property="Background" Value="{DynamicResource BarreActif}" />
     </Style>
