@@ -1,0 +1,2 @@
+# Git pour Windows convertirait sinon les fins de ligne, et bash refuserait les scripts.
+*.sh text eol=lf

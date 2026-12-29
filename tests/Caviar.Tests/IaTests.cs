@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Net;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
 using Caviar.Core.Censure;
@@ -115,11 +116,20 @@ public sealed class IaTests : IDisposable
     [Fact]
     public void Engine_failure_message_only_speaks_of_the_current_system()
     {
-        var windows = DetecteurIa.MoteurAbsent(windows: true);
+        var windows = DetecteurIa.MoteurAbsent(windows: true, Architecture.X64);
         Assert.Contains("Visual C++", windows);
+        Assert.Contains("(x64)", windows);
+        Assert.Contains("https://aka.ms/vs/17/release/vc_redist.x64.exe", windows);
+        Assert.DoesNotContain("arm64", windows, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("Linux", windows);
         Assert.DoesNotContain("Alpine", windows);
-        Assert.Contains("libonnxruntime.so", DetecteurIa.MoteurAbsent(windows: false));
+
+        var arm = DetecteurIa.MoteurAbsent(windows: true, Architecture.Arm64);
+        Assert.Contains("(ARM64)", arm);
+        Assert.Contains("https://aka.ms/vs/17/release/vc_redist.arm64.exe", arm);
+        Assert.DoesNotContain("x64", arm);
+
+        Assert.Contains("libonnxruntime.so", DetecteurIa.MoteurAbsent(windows: false, Architecture.X64));
     }
 
     [Fact]

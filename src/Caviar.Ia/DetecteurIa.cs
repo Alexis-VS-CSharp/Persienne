@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using Caviar.Core.Censure;
@@ -55,7 +56,7 @@ public sealed partial class DetecteurIa : IDetecteur, IDisposable
         }
         catch (Exception e) when (e is TypeInitializationException or DllNotFoundException)
         {
-            throw new CaviarException(MoteurAbsent(OperatingSystem.IsWindows()), e);
+            throw new CaviarException(MoteurAbsent(OperatingSystem.IsWindows(), RuntimeInformation.ProcessArchitecture), e);
         }
 
         try
@@ -73,11 +74,18 @@ public sealed partial class DetecteurIa : IDetecteur, IDisposable
         }
     }
 
-    internal static string MoteurAbsent(bool windows) =>
-        "Le moteur d'IA (ONNX Runtime) ne se charge pas sur ce système. " + (windows
-            ? "Il manque peut-être un composant de Windows : installez « Microsoft Visual C++ Redistributable » (x64), depuis https://aka.ms/vs/17/release/vc_redist.x64.exe, puis relancez Caviar."
+    internal static string MoteurAbsent(bool windows, Architecture architecture)
+    {
+        if (!windows)
+        {
             // La bibliothèque fournie par Microsoft exige glibc : Alpine (musl) doit fournir la sienne.
-            : "Sous Linux avec musl (Alpine), la bibliothèque « libonnxruntime.so » 1.30 de la distribution doit être trouvable.");
+            return "Le moteur d'IA (ONNX Runtime) ne se charge pas sur ce système. Sous Linux avec musl (Alpine), la bibliothèque « libonnxruntime.so » 1.30 de la distribution doit être trouvable.";
+        }
+
+        // Le runtime à installer est celui du processus : un Caviar x64 en émulation sur ARM veut le x64.
+        var (nom, fichier) = architecture == Architecture.Arm64 ? ("ARM64", "arm64") : ("x64", "x64");
+        return $"Le moteur d'IA (ONNX Runtime) ne se charge pas sur ce système. Il manque peut-être un composant de Windows : installez « Microsoft Visual C++ Redistributable » ({nom}), depuis https://aka.ms/vs/17/release/vc_redist.{fichier}.exe, puis relancez Caviar.";
+    }
 
     public IEnumerable<Proposition> Detecter(TextePage page) => Detecter([page]);
 
