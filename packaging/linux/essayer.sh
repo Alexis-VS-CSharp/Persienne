@@ -73,7 +73,15 @@ conteneur=$(docker run -d --ipc=host -e DISPLAY -e DEBIAN_FRONTEND=noninteractiv
   -v /tmp/.X11-unix:/tmp/.X11-unix -v "$paquets:/paquets:ro" "$image" bash -euc "$script")
 en_marche() { [ "$(docker inspect -f '{{.State.Running}}' "$conteneur")" = true ]; }
 # La classe de fenêtre est celle que déclare caviar.desktop (StartupWMClass).
-fenetre() { xdotool search --all --onlyvisible --name '^Caviar$' --class '^Caviar\.Gui$' >/dev/null 2>&1; }
+# xdotool search n'accepte qu'un motif : la classe d'abord, puis le titre de chaque fenêtre trouvée.
+# Ses erreurs restent visibles dans le journal : les masquer ferait passer une commande fautive pour une fenêtre absente.
+fenetre() {
+  local id
+  for id in $(xdotool search --onlyvisible --class '^Caviar\.Gui$'); do
+    [ "$(xdotool getwindowname "$id")" = Caviar ] && return 0
+  done
+  return 1
+}
 
 # Dix minutes : l'installation des dépendances est comprise.
 for _ in $(seq 600); do
