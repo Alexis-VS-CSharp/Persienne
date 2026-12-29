@@ -79,6 +79,7 @@ public sealed partial class FenetrePrincipale
         {
             _annulation = null;
             Progression.IsVisible = false;
+            Bandeau.Classes.Set("occupe", false);
             Occuper(false);
         }
     }
@@ -88,6 +89,7 @@ public sealed partial class FenetrePrincipale
     {
         Informer(etape);
         Progression.IsVisible = true;
+        Bandeau.Classes.Set("occupe", true);
         HorsLigne.IsVisible = false;
         Avancement.Value = 0;
         Avancement.IsIndeterminate = true; // jusqu'à la première nouvelle : connexion, chargement du modèle
@@ -101,8 +103,8 @@ public sealed partial class FenetrePrincipale
     private Task<bool> DemanderTelechargement() => Demander(
         "Télécharger le modèle de détection ?",
         $"La détection des noms et adresses a besoin d'un modèle d'IA d'environ {ModeleIa.Taille / 1_000_000} Mo, "
-        + "à télécharger une seule fois depuis huggingface.co. Vos documents ne sont jamais envoyés : "
-        + "la détection se fait entièrement sur cet ordinateur.",
+        + "à télécharger une seule fois depuis huggingface.co.\n\n"
+        + "Vos documents ne sont jamais envoyés : la détection se fait entièrement sur cet ordinateur.",
         $"Télécharger ({ModeleIa.Taille / 1_000_000} Mo)",
         "Pas maintenant");
 
