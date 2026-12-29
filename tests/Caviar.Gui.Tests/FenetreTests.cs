@@ -264,6 +264,16 @@ public sealed class FenetreTests : BancDeFenetre
     }
 
     [AvaloniaFact]
+    public async Task Home_screen_offers_drag_and_drop_only_where_it_works()
+    {
+        var fenetre = await Ouvrir(Scan());
+
+        // Avalonia 11.3 ne reçoit pas les fichiers déposés sous X11.
+        var attendu = OperatingSystem.IsLinux() ? "Ouvrez un PDF" : "Glissez un PDF ici";
+        Assert.Equal(attendu, fenetre.FindControl<TextBlock>("TitreAccueil")!.Text);
+    }
+
+    [AvaloniaFact]
     public async Task Dropped_file_is_opened()
     {
         var fenetre = await Ouvrir(Scan());

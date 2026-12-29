@@ -181,7 +181,9 @@
               <Border Width="132" Height="164" Background="White" BorderBrush="#AEB9C1" BorderThickness="1" CornerRadius="5" Margin="0,0,0,10">
                 <Path Fill="#12181D" Data="M19,32a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M33,32a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M47,32a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M61,32a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M75,32a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M19,56a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M33,56a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M52,51h52a5,5 0 0 1 0,10h-52a5,5 0 0 1 0,-10z M19,80a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M33,80a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M47,80a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M61,80a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M75,80a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M89,80a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M24,99h38a5,5 0 0 1 0,10h-38a5,5 0 0 1 0,-10z M71,104a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M85,104a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M19,128a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M38,123h42a5,5 0 0 1 0,10h-42a5,5 0 0 1 0,-10z" />
               </Border>
-              <TextBlock Text="Glissez un PDF ici" FontSize="26" FontWeight="SemiBold" HorizontalAlignment="Center" />
+              <!-- Avalonia 11.3 ne reçoit pas les fichiers déposés sous X11 : ne pas y proposer le glisser-déposer. -->
+              <TextBlock x:Name="TitreAccueil" Text="{OnPlatform 'Glissez un PDF ici', Linux='Ouvrez un PDF'}" FontSize="26"
+                         FontWeight="SemiBold" HorizontalAlignment="Center" />
               <TextBlock Text="Le document reste sur cet ordinateur et l'original n'est jamais modifié." FontSize="15" LineHeight="22"
                          Foreground="{DynamicResource Discret}" MaxWidth="430" TextWrapping="Wrap" TextAlignment="Center" />
               <Button x:Name="BoutonOuvrirAccueil" Classes="fort" Content="Ouvrir un PDF…" FontSize="14" Height="42" Padding="20,0"

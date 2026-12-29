@@ -89,8 +89,8 @@ Alpine, ne conviennent pas.
 Les paquets ne sont pas signés, et il n'y a pas de dépôt en ligne : votre gestionnaire de mises
 à jour ne proposera jamais de nouvelle version de Caviar.
 
-**Une limite propre à Linux : on ne peut pas glisser un PDF dans la fenêtre**, même si l'écran
-d'accueil affiche « Glissez un PDF ici ». Utilisez le bouton **Ouvrir un PDF…** ou
+**Une limite propre à Linux : on ne peut pas glisser un PDF dans la fenêtre.** L'écran
+d'accueil y affiche « Ouvrez un PDF » : utilisez le bouton **Ouvrir un PDF…** ou
 **Ouvrir…**.
 
 ### Debian et Ubuntu (.deb)
