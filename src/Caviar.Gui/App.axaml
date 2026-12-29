@@ -1,55 +1,356 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Caviar.Gui"
              x:Class="Caviar.Gui.App"
-             RequestedThemeVariant="Default">
+             RequestedThemeVariant="Light">
   <Application.Resources>
     <ResourceDictionary>
-      <!-- L'icône de Caviar, dans un carré de 30. -->
-      <StreamGeometry x:Key="Logo">M5,10a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0z M11.5,10a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0z M20.5,7.5h2a2.5,2.5 0 0 1 0,5h-2a2.5,2.5 0 0 1 0,-5z M5,19.5a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0z M14,17h8.5a2.5,2.5 0 0 1 0,5h-8.5a2.5,2.5 0 0 1 0,-5z</StreamGeometry>
+      <!-- Le logo : quatre lames et un point de lumière, dans un carré de 64. -->
+      <StreamGeometry x:Key="Lames">M10.5,27.4C22.54,27.4 22.97,18.6 32,18.6S41.46,27.4 53.5,27.4 M10.5,36.6C22.54,36.6 22.97,45.4 32,45.4S41.46,36.6 53.5,36.6 M10.5,17.2C22.54,17.2 22.97,10.6 32,10.6S41.46,17.2 53.5,17.2 M10.5,46.8C22.54,46.8 22.97,53.4 32,53.4S41.46,46.8 53.5,46.8</StreamGeometry>
+      <!-- Ce qui est posé sur la barre d'outils ou sur la lumière, pareil dans tous les thèmes. -->
+      <SolidColorBrush x:Key="SurBarre" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="SurBarreDoux" Color="#E6ECFB" />
+      <SolidColorBrush x:Key="SurBarreBord" Color="#73FFFFFF" />
+      <SolidColorBrush x:Key="SurBarreSurvol" Color="#1FFFFFFF" />
+      <SolidColorBrush x:Key="SurBarreBloque" Color="#DCE4F8" />
+      <SolidColorBrush x:Key="SurBarreBloqueBord" Color="#59FFFFFF" />
+      <SolidColorBrush x:Key="SurSoleil" Color="#2A1C00" />
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="Bureau" Color="#D6DCE0" />
-          <SolidColorBrush x:Key="Surface" Color="#F7F9FA" />
+          <SolidColorBrush x:Key="Bureau" Color="#D9DEE9" />
+          <SolidColorBrush x:Key="Surface" Color="#F5F7FB" />
           <SolidColorBrush x:Key="Panneau" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="Creux" Color="#E6EBEE" />
-          <SolidColorBrush x:Key="Trait" Color="#D0D7DC" />
-          <SolidColorBrush x:Key="Bord" Color="#A9B4BC" />
-          <SolidColorBrush x:Key="BordFort" Color="#7D8B95" />
-          <SolidColorBrush x:Key="Texte" Color="#12181D" />
-          <SolidColorBrush x:Key="SurTexte" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="Discret" Color="#51606A" />
-          <SolidColorBrush x:Key="Accent" Color="#0B5C73" />
+          <SolidColorBrush x:Key="Creux" Color="#E5E9F2" />
+          <SolidColorBrush x:Key="Trait" Color="#CFD6E4" />
+          <SolidColorBrush x:Key="Bord" Color="#A6B0C5" />
+          <SolidColorBrush x:Key="BordFort" Color="#76829C" />
+          <SolidColorBrush x:Key="Texte" Color="#141A2B" />
+          <SolidColorBrush x:Key="Discret" Color="#515C75" />
+          <SolidColorBrush x:Key="Accent" Color="#2B4BA0" />
           <SolidColorBrush x:Key="SurAccent" Color="#FFFFFF" />
           <SolidColorBrush x:Key="Choix" Color="#C85A00" />
           <SolidColorBrush x:Key="ChoixFond" Color="#FFF0E2" />
-          <SolidColorBrush x:Key="Ambre" Color="#5E3B00" />
-          <SolidColorBrush x:Key="AmbreFond" Color="#FFF0D2" />
-          <SolidColorBrush x:Key="AmbreTrait" Color="#E3B75F" />
+          <SolidColorBrush x:Key="Ambre" Color="#573A00" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#FFF1CF" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#E8BD5C" />
           <SolidColorBrush x:Key="Vert" Color="#0F5132" />
           <SolidColorBrush x:Key="VertFond" Color="#DDF1E5" />
           <SolidColorBrush x:Key="Rouge" Color="#A3261D" />
+          <SolidColorBrush x:Key="Coche" Color="#141A2B" />
+          <SolidColorBrush x:Key="Barre" Color="#2B4BA0" />
+          <SolidColorBrush x:Key="BarreLigne" Color="#2B4BA0" />
+          <SolidColorBrush x:Key="BarreCreux" Color="#203A80" />
+          <SolidColorBrush x:Key="BarreActif" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="SurActif" Color="#1E3678" />
+          <SolidColorBrush x:Key="Soleil" Color="#FFC74D" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-          <SolidColorBrush x:Key="Bureau" Color="#0B0F12" />
-          <SolidColorBrush x:Key="Surface" Color="#161C21" />
-          <SolidColorBrush x:Key="Panneau" Color="#1D252B" />
-          <SolidColorBrush x:Key="Creux" Color="#0F1418" />
-          <SolidColorBrush x:Key="Trait" Color="#303B43" />
-          <SolidColorBrush x:Key="Bord" Color="#53626D" />
-          <SolidColorBrush x:Key="BordFort" Color="#7D8B95" />
-          <SolidColorBrush x:Key="Texte" Color="#EDF1F3" />
-          <SolidColorBrush x:Key="SurTexte" Color="#12181D" />
-          <SolidColorBrush x:Key="Discret" Color="#A7B4BD" />
-          <SolidColorBrush x:Key="Accent" Color="#74C7DC" />
-          <SolidColorBrush x:Key="SurAccent" Color="#06222B" />
+          <SolidColorBrush x:Key="Bureau" Color="#0B0E16" />
+          <SolidColorBrush x:Key="Surface" Color="#141926" />
+          <SolidColorBrush x:Key="Panneau" Color="#1B2131" />
+          <SolidColorBrush x:Key="Creux" Color="#0F1420" />
+          <SolidColorBrush x:Key="Trait" Color="#2E374C" />
+          <SolidColorBrush x:Key="Bord" Color="#525E79" />
+          <SolidColorBrush x:Key="BordFort" Color="#7A86A1" />
+          <SolidColorBrush x:Key="Texte" Color="#ECF0F8" />
+          <SolidColorBrush x:Key="Discret" Color="#A8B2C8" />
+          <SolidColorBrush x:Key="Accent" Color="#A3BAF5" />
+          <SolidColorBrush x:Key="SurAccent" Color="#0E1A3A" />
           <SolidColorBrush x:Key="Choix" Color="#FF9A4A" />
           <SolidColorBrush x:Key="ChoixFond" Color="#3A2716" />
-          <SolidColorBrush x:Key="Ambre" Color="#FFD48A" />
-          <SolidColorBrush x:Key="AmbreFond" Color="#33260F" />
-          <SolidColorBrush x:Key="AmbreTrait" Color="#6B5122" />
+          <SolidColorBrush x:Key="Ambre" Color="#FFD789" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#33270F" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#6B5324" />
           <SolidColorBrush x:Key="Vert" Color="#8ADDB0" />
           <SolidColorBrush x:Key="VertFond" Color="#12301F" />
           <SolidColorBrush x:Key="Rouge" Color="#FFA79E" />
+          <SolidColorBrush x:Key="Coche" Color="#ECF0F8" />
+          <SolidColorBrush x:Key="Barre" Color="#1B2F68" />
+          <SolidColorBrush x:Key="BarreLigne" Color="#1B2F68" />
+          <SolidColorBrush x:Key="BarreCreux" Color="#122148" />
+          <SolidColorBrush x:Key="BarreActif" Color="#DCE5FC" />
+          <SolidColorBrush x:Key="SurActif" Color="#122148" />
+          <SolidColorBrush x:Key="Soleil" Color="#FFC74D" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static local:Themes.OlivierClair}">
+          <SolidColorBrush x:Key="Bureau" Color="#DBE0D7" />
+          <SolidColorBrush x:Key="Surface" Color="#F7F8F5" />
+          <SolidColorBrush x:Key="Panneau" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Creux" Color="#E7EBE3" />
+          <SolidColorBrush x:Key="Trait" Color="#D4DACF" />
+          <SolidColorBrush x:Key="Bord" Color="#AAB3A3" />
+          <SolidColorBrush x:Key="BordFort" Color="#7A8471" />
+          <SolidColorBrush x:Key="Texte" Color="#161D0F" />
+          <SolidColorBrush x:Key="Discret" Color="#545F4B" />
+          <SolidColorBrush x:Key="Accent" Color="#465C32" />
+          <SolidColorBrush x:Key="SurAccent" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Choix" Color="#C85A00" />
+          <SolidColorBrush x:Key="ChoixFond" Color="#FFF0E2" />
+          <SolidColorBrush x:Key="Ambre" Color="#573A00" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#FFF1CF" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#E8BD5C" />
+          <SolidColorBrush x:Key="Vert" Color="#0F5132" />
+          <SolidColorBrush x:Key="VertFond" Color="#DDF1E5" />
+          <SolidColorBrush x:Key="Rouge" Color="#A3261D" />
+          <SolidColorBrush x:Key="Coche" Color="#161D0F" />
+          <SolidColorBrush x:Key="Barre" Color="#465C32" />
+          <SolidColorBrush x:Key="BarreLigne" Color="#465C32" />
+          <SolidColorBrush x:Key="BarreCreux" Color="#344425" />
+          <SolidColorBrush x:Key="BarreActif" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="SurActif" Color="#374827" />
+          <SolidColorBrush x:Key="Soleil" Color="#F3E27A" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static local:Themes.OlivierSombre}">
+          <SolidColorBrush x:Key="Bureau" Color="#0C1009" />
+          <SolidColorBrush x:Key="Surface" Color="#161B12" />
+          <SolidColorBrush x:Key="Panneau" Color="#1F2519" />
+          <SolidColorBrush x:Key="Creux" Color="#10140C" />
+          <SolidColorBrush x:Key="Trait" Color="#333B2C" />
+          <SolidColorBrush x:Key="Bord" Color="#57624E" />
+          <SolidColorBrush x:Key="BordFort" Color="#7F8B75" />
+          <SolidColorBrush x:Key="Texte" Color="#EEF2EB" />
+          <SolidColorBrush x:Key="Discret" Color="#AFB8A7" />
+          <SolidColorBrush x:Key="Accent" Color="#B9D3A0" />
+          <SolidColorBrush x:Key="SurAccent" Color="#1A2610" />
+          <SolidColorBrush x:Key="Choix" Color="#FF9A4A" />
+          <SolidColorBrush x:Key="ChoixFond" Color="#3A2716" />
+          <SolidColorBrush x:Key="Ambre" Color="#FFD789" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#33270F" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#6B5324" />
+          <SolidColorBrush x:Key="Vert" Color="#8ADDB0" />
+          <SolidColorBrush x:Key="VertFond" Color="#12301F" />
+          <SolidColorBrush x:Key="Rouge" Color="#FFA79E" />
+          <SolidColorBrush x:Key="Coche" Color="#EEF2EB" />
+          <SolidColorBrush x:Key="Barre" Color="#2F4122" />
+          <SolidColorBrush x:Key="BarreLigne" Color="#2F4122" />
+          <SolidColorBrush x:Key="BarreCreux" Color="#202C17" />
+          <SolidColorBrush x:Key="BarreActif" Color="#E1ECD8" />
+          <SolidColorBrush x:Key="SurActif" Color="#202C17" />
+          <SolidColorBrush x:Key="Soleil" Color="#F3E27A" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static local:Themes.GlycineClair}">
+          <SolidColorBrush x:Key="Bureau" Color="#E0DCE5" />
+          <SolidColorBrush x:Key="Surface" Color="#F8F7FA" />
+          <SolidColorBrush x:Key="Panneau" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Creux" Color="#EBE8F0" />
+          <SolidColorBrush x:Key="Trait" Color="#DAD5E0" />
+          <SolidColorBrush x:Key="Bord" Color="#B3ACBC" />
+          <SolidColorBrush x:Key="BordFort" Color="#847C8F" />
+          <SolidColorBrush x:Key="Texte" Color="#1E1725" />
+          <SolidColorBrush x:Key="Discret" Color="#5F566A" />
+          <SolidColorBrush x:Key="Accent" Color="#5E4191" />
+          <SolidColorBrush x:Key="SurAccent" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Choix" Color="#C85A00" />
+          <SolidColorBrush x:Key="ChoixFond" Color="#FFF0E2" />
+          <SolidColorBrush x:Key="Ambre" Color="#573A00" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#FFF1CF" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#E8BD5C" />
+          <SolidColorBrush x:Key="Vert" Color="#0F5132" />
+          <SolidColorBrush x:Key="VertFond" Color="#DDF1E5" />
+          <SolidColorBrush x:Key="Rouge" Color="#A3261D" />
+          <SolidColorBrush x:Key="Coche" Color="#1E1725" />
+          <SolidColorBrush x:Key="Barre" Color="#5E4191" />
+          <SolidColorBrush x:Key="BarreLigne" Color="#5E4191" />
+          <SolidColorBrush x:Key="BarreCreux" Color="#46306B" />
+          <SolidColorBrush x:Key="BarreActif" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="SurActif" Color="#493371" />
+          <SolidColorBrush x:Key="Soleil" Color="#FFC4A8" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static local:Themes.GlycineSombre}">
+          <SolidColorBrush x:Key="Bureau" Color="#100D13" />
+          <SolidColorBrush x:Key="Surface" Color="#1C1721" />
+          <SolidColorBrush x:Key="Panneau" Color="#25202C" />
+          <SolidColorBrush x:Key="Creux" Color="#141119" />
+          <SolidColorBrush x:Key="Trait" Color="#3B3444" />
+          <SolidColorBrush x:Key="Bord" Color="#62596D" />
+          <SolidColorBrush x:Key="BordFort" Color="#8B8197" />
+          <SolidColorBrush x:Key="Texte" Color="#F2EFF6" />
+          <SolidColorBrush x:Key="Discret" Color="#B8B1C1" />
+          <SolidColorBrush x:Key="Accent" Color="#CDB8F4" />
+          <SolidColorBrush x:Key="SurAccent" Color="#231540" />
+          <SolidColorBrush x:Key="Choix" Color="#FF9A4A" />
+          <SolidColorBrush x:Key="ChoixFond" Color="#3A2716" />
+          <SolidColorBrush x:Key="Ambre" Color="#FFD789" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#33270F" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#6B5324" />
+          <SolidColorBrush x:Key="Vert" Color="#8ADDB0" />
+          <SolidColorBrush x:Key="VertFond" Color="#12301F" />
+          <SolidColorBrush x:Key="Rouge" Color="#FFA79E" />
+          <SolidColorBrush x:Key="Coche" Color="#F2EFF6" />
+          <SolidColorBrush x:Key="Barre" Color="#3D2A63" />
+          <SolidColorBrush x:Key="BarreLigne" Color="#3D2A63" />
+          <SolidColorBrush x:Key="BarreCreux" Color="#291D43" />
+          <SolidColorBrush x:Key="BarreActif" Color="#ECE3F8" />
+          <SolidColorBrush x:Key="SurActif" Color="#291D43" />
+          <SolidColorBrush x:Key="Soleil" Color="#FFC4A8" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static local:Themes.BasqueClair}">
+          <SolidColorBrush x:Key="Bureau" Color="#E5DCD9" />
+          <SolidColorBrush x:Key="Surface" Color="#FAF7F6" />
+          <SolidColorBrush x:Key="Panneau" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Creux" Color="#EFE8E5" />
+          <SolidColorBrush x:Key="Trait" Color="#DFD5D1" />
+          <SolidColorBrush x:Key="Bord" Color="#BBACA6" />
+          <SolidColorBrush x:Key="BordFort" Color="#8E7C76" />
+          <SolidColorBrush x:Key="Texte" Color="#241713" />
+          <SolidColorBrush x:Key="Discret" Color="#69564F" />
+          <SolidColorBrush x:Key="Accent" Color="#3B3431" />
+          <SolidColorBrush x:Key="SurAccent" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Choix" Color="#C85A00" />
+          <SolidColorBrush x:Key="ChoixFond" Color="#FFF0E2" />
+          <SolidColorBrush x:Key="Ambre" Color="#573A00" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#FFF1CF" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#E8BD5C" />
+          <SolidColorBrush x:Key="Vert" Color="#0F5132" />
+          <SolidColorBrush x:Key="VertFond" Color="#DDF1E5" />
+          <SolidColorBrush x:Key="Rouge" Color="#A3261D" />
+          <SolidColorBrush x:Key="Coche" Color="#241713" />
+          <SolidColorBrush x:Key="Barre" Color="#8F2430" />
+          <SolidColorBrush x:Key="BarreLigne" Color="#8F2430" />
+          <SolidColorBrush x:Key="BarreCreux" Color="#6A1B24" />
+          <SolidColorBrush x:Key="BarreActif" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="SurActif" Color="#701C25" />
+          <SolidColorBrush x:Key="Soleil" Color="#FFDF94" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static local:Themes.BasqueSombre}">
+          <SolidColorBrush x:Key="Bureau" Color="#130D0B" />
+          <SolidColorBrush x:Key="Surface" Color="#201714" />
+          <SolidColorBrush x:Key="Panneau" Color="#2B201C" />
+          <SolidColorBrush x:Key="Creux" Color="#18110E" />
+          <SolidColorBrush x:Key="Trait" Color="#43342F" />
+          <SolidColorBrush x:Key="Bord" Color="#6C5952" />
+          <SolidColorBrush x:Key="BordFort" Color="#95817A" />
+          <SolidColorBrush x:Key="Texte" Color="#F5EEEC" />
+          <SolidColorBrush x:Key="Discret" Color="#C0B0AB" />
+          <SolidColorBrush x:Key="Accent" Color="#EBD9C6" />
+          <SolidColorBrush x:Key="SurAccent" Color="#2A1D18" />
+          <SolidColorBrush x:Key="Choix" Color="#FF9A4A" />
+          <SolidColorBrush x:Key="ChoixFond" Color="#3A2716" />
+          <SolidColorBrush x:Key="Ambre" Color="#FFD789" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#33270F" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#6B5324" />
+          <SolidColorBrush x:Key="Vert" Color="#8ADDB0" />
+          <SolidColorBrush x:Key="VertFond" Color="#12301F" />
+          <SolidColorBrush x:Key="Rouge" Color="#FFA79E" />
+          <SolidColorBrush x:Key="Coche" Color="#F5EEEC" />
+          <SolidColorBrush x:Key="Barre" Color="#5E1822" />
+          <SolidColorBrush x:Key="BarreLigne" Color="#5E1822" />
+          <SolidColorBrush x:Key="BarreCreux" Color="#401017" />
+          <SolidColorBrush x:Key="BarreActif" Color="#FCE0E0" />
+          <SolidColorBrush x:Key="SurActif" Color="#401017" />
+          <SolidColorBrush x:Key="Soleil" Color="#FFDF94" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static local:Themes.ArdoiseClair}">
+          <SolidColorBrush x:Key="Bureau" Color="#DBDFE1" />
+          <SolidColorBrush x:Key="Surface" Color="#F6F8F9" />
+          <SolidColorBrush x:Key="Panneau" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Creux" Color="#E7EAEC" />
+          <SolidColorBrush x:Key="Trait" Color="#D3D8DC" />
+          <SolidColorBrush x:Key="Bord" Color="#AAB1B6" />
+          <SolidColorBrush x:Key="BordFort" Color="#798188" />
+          <SolidColorBrush x:Key="Texte" Color="#151B20" />
+          <SolidColorBrush x:Key="Discret" Color="#535C63" />
+          <SolidColorBrush x:Key="Accent" Color="#3B4652" />
+          <SolidColorBrush x:Key="SurAccent" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Choix" Color="#C85A00" />
+          <SolidColorBrush x:Key="ChoixFond" Color="#FFF0E2" />
+          <SolidColorBrush x:Key="Ambre" Color="#573A00" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#FFF1CF" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#E8BD5C" />
+          <SolidColorBrush x:Key="Vert" Color="#0F5132" />
+          <SolidColorBrush x:Key="VertFond" Color="#DDF1E5" />
+          <SolidColorBrush x:Key="Rouge" Color="#A3261D" />
+          <SolidColorBrush x:Key="Coche" Color="#151B20" />
+          <SolidColorBrush x:Key="Barre" Color="#3B4652" />
+          <SolidColorBrush x:Key="BarreLigne" Color="#3B4652" />
+          <SolidColorBrush x:Key="BarreCreux" Color="#2C343D" />
+          <SolidColorBrush x:Key="BarreActif" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="SurActif" Color="#2E3740" />
+          <SolidColorBrush x:Key="Soleil" Color="#93D9E8" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static local:Themes.ArdoiseSombre}">
+          <SolidColorBrush x:Key="Bureau" Color="#0C0F11" />
+          <SolidColorBrush x:Key="Surface" Color="#161A1D" />
+          <SolidColorBrush x:Key="Panneau" Color="#1E2428" />
+          <SolidColorBrush x:Key="Creux" Color="#101316" />
+          <SolidColorBrush x:Key="Trait" Color="#32393E" />
+          <SolidColorBrush x:Key="Bord" Color="#565F66" />
+          <SolidColorBrush x:Key="BordFort" Color="#7E888F" />
+          <SolidColorBrush x:Key="Texte" Color="#EDF1F3" />
+          <SolidColorBrush x:Key="Discret" Color="#AEB5BB" />
+          <SolidColorBrush x:Key="Accent" Color="#A5CBD9" />
+          <SolidColorBrush x:Key="SurAccent" Color="#10222A" />
+          <SolidColorBrush x:Key="Choix" Color="#FF9A4A" />
+          <SolidColorBrush x:Key="ChoixFond" Color="#3A2716" />
+          <SolidColorBrush x:Key="Ambre" Color="#FFD789" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#33270F" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#6B5324" />
+          <SolidColorBrush x:Key="Vert" Color="#8ADDB0" />
+          <SolidColorBrush x:Key="VertFond" Color="#12301F" />
+          <SolidColorBrush x:Key="Rouge" Color="#FFA79E" />
+          <SolidColorBrush x:Key="Coche" Color="#EDF1F3" />
+          <SolidColorBrush x:Key="Barre" Color="#2A333D" />
+          <SolidColorBrush x:Key="BarreLigne" Color="#2A333D" />
+          <SolidColorBrush x:Key="BarreCreux" Color="#1D2329" />
+          <SolidColorBrush x:Key="BarreActif" Color="#D3EDF6" />
+          <SolidColorBrush x:Key="SurActif" Color="#1D2329" />
+          <SolidColorBrush x:Key="Soleil" Color="#93D9E8" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static local:Themes.ContrasteClair}">
+          <SolidColorBrush x:Key="Bureau" Color="#E6E6E6" />
+          <SolidColorBrush x:Key="Surface" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Panneau" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Creux" Color="#EDEDED" />
+          <SolidColorBrush x:Key="Trait" Color="#000000" />
+          <SolidColorBrush x:Key="Bord" Color="#000000" />
+          <SolidColorBrush x:Key="BordFort" Color="#000000" />
+          <SolidColorBrush x:Key="Texte" Color="#000000" />
+          <SolidColorBrush x:Key="Discret" Color="#2B2B2B" />
+          <SolidColorBrush x:Key="Accent" Color="#0030B8" />
+          <SolidColorBrush x:Key="SurAccent" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Choix" Color="#B34700" />
+          <SolidColorBrush x:Key="ChoixFond" Color="#FFF0E2" />
+          <SolidColorBrush x:Key="Ambre" Color="#3D2800" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#FFF1CF" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#000000" />
+          <SolidColorBrush x:Key="Vert" Color="#003D20" />
+          <SolidColorBrush x:Key="VertFond" Color="#DDF1E5" />
+          <SolidColorBrush x:Key="Rouge" Color="#9B0000" />
+          <SolidColorBrush x:Key="Coche" Color="#000000" />
+          <SolidColorBrush x:Key="Barre" Color="#000000" />
+          <SolidColorBrush x:Key="BarreLigne" Color="#000000" />
+          <SolidColorBrush x:Key="BarreCreux" Color="#2B2B2B" />
+          <SolidColorBrush x:Key="BarreActif" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="SurActif" Color="#000000" />
+          <SolidColorBrush x:Key="Soleil" Color="#FFE600" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static local:Themes.ContrasteSombre}">
+          <SolidColorBrush x:Key="Bureau" Color="#000000" />
+          <SolidColorBrush x:Key="Surface" Color="#000000" />
+          <SolidColorBrush x:Key="Panneau" Color="#000000" />
+          <SolidColorBrush x:Key="Creux" Color="#1F1F1F" />
+          <SolidColorBrush x:Key="Trait" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Bord" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="BordFort" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Texte" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Discret" Color="#E0E0E0" />
+          <SolidColorBrush x:Key="Accent" Color="#FFE600" />
+          <SolidColorBrush x:Key="SurAccent" Color="#000000" />
+          <SolidColorBrush x:Key="Choix" Color="#FFA04D" />
+          <SolidColorBrush x:Key="ChoixFond" Color="#2B1800" />
+          <SolidColorBrush x:Key="Ambre" Color="#FFD789" />
+          <SolidColorBrush x:Key="AmbreFond" Color="#2B2000" />
+          <SolidColorBrush x:Key="AmbreTrait" Color="#FFD789" />
+          <SolidColorBrush x:Key="Vert" Color="#8ADDB0" />
+          <SolidColorBrush x:Key="VertFond" Color="#12301F" />
+          <SolidColorBrush x:Key="Rouge" Color="#FFA79E" />
+          <SolidColorBrush x:Key="Coche" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Barre" Color="#000000" />
+          <SolidColorBrush x:Key="BarreLigne" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="BarreCreux" Color="#1F1F1F" />
+          <SolidColorBrush x:Key="BarreActif" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="SurActif" Color="#000000" />
+          <SolidColorBrush x:Key="Soleil" Color="#FFE600" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
@@ -57,9 +358,10 @@
 
   <Application.Styles>
     <FluentTheme>
+      <!-- Ces palettes ne connaissent que clair et sombre : ce qui suit le thème choisi est recoloré plus bas. -->
       <FluentTheme.Palettes>
-        <ColorPaletteResources x:Key="Light" Accent="#0B5C73" />
-        <ColorPaletteResources x:Key="Dark" Accent="#74C7DC" />
+        <ColorPaletteResources x:Key="Light" Accent="#2B4BA0" />
+        <ColorPaletteResources x:Key="Dark" Accent="#A3BAF5" />
       </FluentTheme.Palettes>
     </FluentTheme>
 
@@ -117,6 +419,11 @@
       <Setter Property="Opacity" Value="0.4" />
     </Style>
 
+    <Style Selector="Button.etroit">
+      <Setter Property="Padding" Value="8,0" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+
     <Style Selector="Button.fort">
       <Setter Property="Background" Value="{DynamicResource Accent}" />
       <Setter Property="Foreground" Value="{DynamicResource SurAccent}" />
@@ -154,6 +461,43 @@
     </Style>
     <Style Selector="Button.icone:pointerover">
       <Setter Property="Background" Value="{DynamicResource Creux}" />
+    </Style>
+
+    <!-- La barre d'outils, de la couleur du thème. -->
+    <Style Selector="Border#BarreOutils Button">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource SurBarre}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SurBarreBord}" />
+    </Style>
+    <Style Selector="Border#BarreOutils Button:pointerover">
+      <Setter Property="Background" Value="{DynamicResource SurBarreSurvol}" />
+    </Style>
+    <Style Selector="Border#BarreOutils Button:pressed">
+      <Setter Property="Background" Value="{DynamicResource BarreCreux}" />
+    </Style>
+    <Style Selector="Border#BarreOutils Button.icone">
+      <Setter Property="Width" Value="34" />
+      <Setter Property="Height" Value="34" />
+    </Style>
+    <Style Selector="Border#BarreOutils Button#BoutonExporter">
+      <Setter Property="Height" Value="38" />
+      <Setter Property="Padding" Value="14,0" />
+      <Setter Property="Background" Value="{DynamicResource Soleil}" />
+      <Setter Property="Foreground" Value="{DynamicResource SurSoleil}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border#BarreOutils Button#BoutonExporter:pointerover">
+      <Setter Property="Opacity" Value="0.9" />
+    </Style>
+    <Style Selector="Border#BarreOutils Button#BoutonExporter:disabled">
+      <Setter Property="Background" Value="{DynamicResource BarreCreux}" />
+      <Setter Property="Foreground" Value="{DynamicResource SurBarreBloque}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SurBarreBloqueBord}" />
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Border#BarreOutils Border.segments">
+      <Setter Property="Background" Value="{DynamicResource BarreCreux}" />
     </Style>
 
     <!-- Choix exclusif : des segments posés dans un creux. -->
@@ -194,6 +538,83 @@
       <Setter Property="BoxShadow" Value="0 1 2 0 #400A141C" />
     </Style>
 
+    <Style Selector="Border#BarreOutils Border.segments RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource SurBarreDoux}" />
+    </Style>
+    <Style Selector="Border#BarreOutils Border.segments RadioButton:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource SurBarre}" />
+    </Style>
+    <Style Selector="Border#BarreOutils Border.segments RadioButton:checked">
+      <Setter Property="Foreground" Value="{DynamicResource SurActif}" />
+      <Setter Property="Background" Value="{DynamicResource BarreActif}" />
+    </Style>
+
+    <!-- Le menu des thèmes : la luminosité, puis une ligne par jeu de couleurs. -->
+    <Style Selector="FlyoutPresenter.theme">
+      <Setter Property="Width" Value="248" />
+      <Setter Property="MaxWidth" Value="248" />
+      <Setter Property="Padding" Value="12" />
+      <Setter Property="CornerRadius" Value="11" />
+      <Setter Property="Background" Value="{DynamicResource Panneau}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Trait}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Foreground" Value="{DynamicResource Texte}" />
+    </Style>
+    <Style Selector="RadioButton.theme">
+      <Setter Property="Height" Value="38" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="8,0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Texte}" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+            <DockPanel>
+              <Path x:Name="Coche" DockPanel.Dock="Right" Classes="icone" Data="M3,8.5L6.3,11.8L13,4.8" StrokeThickness="1.8" IsVisible="False" />
+              <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+            </DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="RadioButton.theme:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Creux}" />
+    </Style>
+    <Style Selector="RadioButton.theme:checked">
+      <Setter Property="Background" Value="{DynamicResource Creux}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="RadioButton.theme:checked /template/ Path#Coche">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <!-- Un jeu de couleurs en petit : la barre d'outils, puis la lumière. -->
+    <Style Selector="TemplatedControl.pastille">
+      <Setter Property="Width" Value="34" />
+      <Setter Property="Height" Value="20" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border CornerRadius="5" ClipToBounds="True">
+            <Panel>
+              <Grid ColumnDefinitions="3*,2*">
+                <Border Background="{DynamicResource Barre}" />
+                <Border Grid.Column="1" Background="{DynamicResource Soleil}" />
+              </Grid>
+              <Border BorderBrush="#B3788291" BorderThickness="1" CornerRadius="5" />
+            </Panel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="ProgressBar">
+      <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+      <Setter Property="Background" Value="{DynamicResource Creux}" />
+    </Style>
+
     <Style Selector="TextBox">
       <Setter Property="MinHeight" Value="36" />
       <Setter Property="Padding" Value="10,8" />
@@ -202,6 +623,8 @@
       <Setter Property="VerticalContentAlignment" Value="Center" />
       <Setter Property="Background" Value="{DynamicResource Panneau}" />
       <Setter Property="BorderBrush" Value="{DynamicResource Bord}" />
+      <Setter Property="SelectionBrush" Value="{DynamicResource Accent}" />
+      <Setter Property="SelectionForegroundBrush" Value="{DynamicResource SurAccent}" />
     </Style>
     <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
       <Setter Property="Background" Value="{DynamicResource Panneau}" />
@@ -217,12 +640,16 @@
     </Style>
 
     <!-- La case dit « noirci » : elle est de l'encre des zones, pas de l'accent. -->
+    <Style Selector="CheckBox /template/ Border#NormalRectangle">
+      <Setter Property="Width" Value="18" />
+      <Setter Property="Height" Value="18" />
+    </Style>
     <Style Selector="CheckBox:checked /template/ Border#NormalRectangle">
-      <Setter Property="Background" Value="{DynamicResource Texte}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource Texte}" />
+      <Setter Property="Background" Value="{DynamicResource Coche}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Coche}" />
     </Style>
     <Style Selector="CheckBox:checked /template/ Path#CheckGlyph">
-      <Setter Property="Fill" Value="{DynamicResource SurTexte}" />
+      <Setter Property="Fill" Value="{DynamicResource Panneau}" />
     </Style>
 
     <Style Selector="ListBox">
@@ -271,7 +698,10 @@
       <Setter Property="Foreground" Value="{DynamicResource Discret}" />
     </Style>
 
-    <!-- Le bandeau du bas : neutre, succès ou erreur. -->
+    <!-- Le bandeau du bas : neutre, succès ou erreur ; plus haut pendant un long travail. -->
+    <Style Selector="Border#Bandeau.occupe">
+      <Setter Property="MinHeight" Value="52" />
+    </Style>
     <Style Selector="Border#Bandeau">
       <Setter Property="Background" Value="{DynamicResource Surface}" />
       <Setter Property="TextElement.Foreground" Value="{DynamicResource Texte}" />

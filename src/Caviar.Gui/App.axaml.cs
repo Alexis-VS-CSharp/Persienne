@@ -12,6 +12,7 @@ public sealed class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime bureau)
         {
+            RequestedThemeVariant = Themes.Lire();
             bureau.MainWindow = new FenetrePrincipale();
         }
 

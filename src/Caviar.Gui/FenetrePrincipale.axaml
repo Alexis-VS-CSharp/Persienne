@@ -7,31 +7,105 @@
   <Panel>
     <DockPanel>
       <!-- Hors de « Racine », désactivée pendant un travail : « Interrompre » doit rester cliquable. -->
-      <Border x:Name="Bandeau" DockPanel.Dock="Bottom" MinHeight="34" Padding="14,6"
+      <Border x:Name="Bandeau" DockPanel.Dock="Bottom" MinHeight="34" Padding="14,4"
               BorderBrush="{DynamicResource Trait}" BorderThickness="0,1,0,0">
-        <DockPanel>
-          <DockPanel x:Name="Progression" DockPanel.Dock="Right" Width="380" Margin="14,2,0,2" IsVisible="False">
-            <Button x:Name="BoutonInterrompre" DockPanel.Dock="Right" Content="Interrompre" Height="34" Margin="14,0,0,0" />
-            <ProgressBar x:Name="Avancement" Maximum="1" MinWidth="0" Height="8" CornerRadius="4" VerticalAlignment="Center"
+        <DockPanel TextElement.FontSize="12.5">
+          <TextBlock x:Name="HorsLigne" DockPanel.Dock="Right" Text="Rien n'est envoyé en ligne" Margin="14,0,0,0" VerticalAlignment="Center" />
+          <SelectableTextBlock x:Name="Message" DockPanel.Dock="Left" Text="Aucun document ouvert" TextWrapping="Wrap" FontWeight="Medium"
+                               VerticalAlignment="Center" />
+          <DockPanel x:Name="Progression" Margin="14,0,0,0" IsVisible="False">
+            <Button x:Name="BoutonInterrompre" DockPanel.Dock="Right" Content="Interrompre" Height="34" Padding="14,0" Margin="14,0,0,0"
+                    FontWeight="SemiBold" />
+            <ProgressBar x:Name="Avancement" Maximum="1" MinWidth="60" Height="8" CornerRadius="4" VerticalAlignment="Center"
                          AutomationProperties.Name="Progression" />
           </DockPanel>
-          <TextBlock x:Name="HorsLigne" DockPanel.Dock="Right" Text="Rien n'est envoyé en ligne" Margin="14,0,0,0" VerticalAlignment="Center" />
-          <SelectableTextBlock x:Name="Message" TextWrapping="Wrap" FontWeight="Medium" VerticalAlignment="Center" />
         </DockPanel>
       </Border>
 
       <DockPanel x:Name="Racine">
-        <Border DockPanel.Dock="Top" Height="56" Padding="12,0" Background="{DynamicResource Surface}"
-                BorderBrush="{DynamicResource Trait}" BorderThickness="0,0,0,1">
+        <Border x:Name="BarreOutils" DockPanel.Dock="Top" Height="56" Padding="12,0" Background="{DynamicResource Barre}"
+                TextElement.Foreground="{DynamicResource SurBarre}" BorderBrush="{DynamicResource BarreLigne}" BorderThickness="0,0,0,1">
           <DockPanel>
-            <Border Width="30" Height="30" CornerRadius="7" Background="{DynamicResource Texte}" Margin="0,0,10,0">
-              <Path Data="{StaticResource Logo}" Fill="{DynamicResource SurTexte}" />
-            </Border>
+            <Panel Margin="0,0,10,0" VerticalAlignment="Center" AutomationProperties.Name="Caviar">
+              <Viewbox Width="38" Height="38">
+                <Canvas Width="64" Height="64">
+                  <Path Data="{StaticResource Lames}" Stroke="{DynamicResource SurBarre}" StrokeThickness="4.8" StrokeLineCap="Round" />
+                  <Ellipse Canvas.Left="25.8" Canvas.Top="25.8" Width="12.4" Height="12.4" Fill="{DynamicResource Soleil}" />
+                </Canvas>
+              </Viewbox>
+            </Panel>
             <Button x:Name="BoutonOuvrir" ToolTip.Tip="Ouvrir un PDF (Ctrl+O)" VerticalAlignment="Center" Margin="0,0,10,0">
               <StackPanel Orientation="Horizontal" Spacing="7">
                 <Path Classes="icone" Data="M1.8,12.5v-9h4l1.5,2h6.9v7z" />
                 <TextBlock Text="Ouvrir…" VerticalAlignment="Center" />
               </StackPanel>
+            </Button>
+            <Button x:Name="BoutonTheme" DockPanel.Dock="Right" Classes="icone" Margin="10,0,0,0" VerticalAlignment="Center"
+                    ToolTip.Tip="Thème" AutomationProperties.Name="Choisir un thème">
+              <Panel Width="18" Height="18">
+                <Ellipse Width="15.6" Height="15.6" Stroke="{DynamicResource SurBarre}" StrokeThickness="1.6" />
+                <Path Data="M9,2a7,7 0 0 1 0,14z" Fill="{DynamicResource SurBarre}" />
+              </Panel>
+              <Button.Flyout>
+                <Flyout Placement="BottomEdgeAlignedRight" FlyoutPresenterClasses="theme">
+                  <StackPanel Spacing="2">
+                    <Border Classes="segments" Margin="0,0,0,8" AutomationProperties.Name="Luminosité">
+                      <Grid ColumnDefinitions="*,*">
+                        <RadioButton x:Name="ModeClair" GroupName="luminosite" Content="Clair" Height="30" />
+                        <RadioButton x:Name="ModeSombre" Grid.Column="1" GroupName="luminosite" Content="Sombre" Height="30" />
+                      </Grid>
+                    </Border>
+                    <RadioButton x:Name="ThemeBleu" Classes="theme" GroupName="couleurs" AutomationProperties.Name="Bleu volet">
+                      <StackPanel Orientation="Horizontal" Spacing="10">
+                        <ThemeVariantScope x:Name="PastilleBleu">
+                          <TemplatedControl Classes="pastille" />
+                        </ThemeVariantScope>
+                        <TextBlock Text="Bleu volet" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="ThemeOlivier" Classes="theme" GroupName="couleurs" AutomationProperties.Name="Olivier">
+                      <StackPanel Orientation="Horizontal" Spacing="10">
+                        <ThemeVariantScope x:Name="PastilleOlivier">
+                          <TemplatedControl Classes="pastille" />
+                        </ThemeVariantScope>
+                        <TextBlock Text="Olivier" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="ThemeGlycine" Classes="theme" GroupName="couleurs" AutomationProperties.Name="Glycine">
+                      <StackPanel Orientation="Horizontal" Spacing="10">
+                        <ThemeVariantScope x:Name="PastilleGlycine">
+                          <TemplatedControl Classes="pastille" />
+                        </ThemeVariantScope>
+                        <TextBlock Text="Glycine" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="ThemeBasque" Classes="theme" GroupName="couleurs" AutomationProperties.Name="Rouge basque">
+                      <StackPanel Orientation="Horizontal" Spacing="10">
+                        <ThemeVariantScope x:Name="PastilleBasque">
+                          <TemplatedControl Classes="pastille" />
+                        </ThemeVariantScope>
+                        <TextBlock Text="Rouge basque" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="ThemeArdoise" Classes="theme" GroupName="couleurs" AutomationProperties.Name="Ardoise">
+                      <StackPanel Orientation="Horizontal" Spacing="10">
+                        <ThemeVariantScope x:Name="PastilleArdoise">
+                          <TemplatedControl Classes="pastille" />
+                        </ThemeVariantScope>
+                        <TextBlock Text="Ardoise" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="ThemeContraste" Classes="theme" GroupName="couleurs" AutomationProperties.Name="Contraste élevé">
+                      <StackPanel Orientation="Horizontal" Spacing="10">
+                        <ThemeVariantScope x:Name="PastilleContraste">
+                          <TemplatedControl Classes="pastille" />
+                        </ThemeVariantScope>
+                        <TextBlock Text="Contraste élevé" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </RadioButton>
+                  </StackPanel>
+                </Flyout>
+              </Button.Flyout>
             </Button>
             <DockPanel x:Name="OutilsDocument">
               <Border Classes="segments" Margin="0,0,10,0">
@@ -58,13 +132,13 @@
               <Button x:Name="BoutonRetablir" Classes="icone" ToolTip.Tip="Rétablir (Ctrl+Y)" AutomationProperties.Name="Rétablir" Margin="2,0,0,0">
                 <Path Classes="icone" Width="18" Height="18" Data="M12,3.5L15.2,6.7L12,9.9M15,6.7H7.8a4,4 0 0 0 0,8H11" />
               </Button>
-              <Button x:Name="BoutonExporter" Classes="fort" DockPanel.Dock="Right" Height="38" ToolTip.Tip="Exporter la copie censurée (Ctrl+S)">
+              <Button x:Name="BoutonExporter" DockPanel.Dock="Right" ToolTip.Tip="Exporter la copie censurée (Ctrl+S)">
                 <StackPanel Orientation="Horizontal" Spacing="7">
                   <Path x:Name="Cadenas" Classes="icone" Data="M4.5,7h7a1.5,1.5 0 0 1 1.5,1.5v4a1.5,1.5 0 0 1 -1.5,1.5h-7a1.5,1.5 0 0 1 -1.5,-1.5v-4a1.5,1.5 0 0 1 1.5,-1.5zM5.2,7V5a2.8,2.8 0 0 1 5.6,0v2" />
                   <TextBlock x:Name="LibelleExport" VerticalAlignment="Center" />
                 </StackPanel>
               </Button>
-              <TextBlock x:Name="NomDocument" Foreground="{DynamicResource Discret}" TextAlignment="Center"
+              <TextBlock x:Name="NomDocument" Foreground="{DynamicResource SurBarreDoux}" TextAlignment="Center"
                          TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="10,0" />
             </DockPanel>
           </DockPanel>
@@ -124,7 +198,7 @@
                 </Border>
                 <StackPanel DockPanel.Dock="Top" Margin="14,12,14,4" Spacing="8">
                   <DockPanel>
-                    <TextBlock x:Name="Compte" DockPanel.Dock="Right" Foreground="{DynamicResource Discret}" VerticalAlignment="Bottom" />
+                    <TextBlock x:Name="Compte" DockPanel.Dock="Right" FontFeatures="+tnum" Foreground="{DynamicResource Discret}" VerticalAlignment="Bottom" />
                     <TextBlock Text="Zones à censurer" FontSize="15" FontWeight="SemiBold" />
                   </DockPanel>
                   <Border Classes="segments">
@@ -178,9 +252,14 @@
           <Panel x:Name="Accueil" Margin="28">
             <Rectangle Stroke="{DynamicResource BordFort}" StrokeThickness="2" StrokeDashArray="3,3" RadiusX="14" RadiusY="14" />
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
-              <Border Width="132" Height="164" Background="White" BorderBrush="#AEB9C1" BorderThickness="1" CornerRadius="5" Margin="0,0,0,10">
-                <Path Fill="#12181D" Data="M19,32a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M33,32a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M47,32a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M61,32a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M75,32a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M19,56a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M33,56a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M52,51h52a5,5 0 0 1 0,10h-52a5,5 0 0 1 0,-10z M19,80a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M33,80a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M47,80a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M61,80a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M75,80a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M89,80a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M24,99h38a5,5 0 0 1 0,10h-38a5,5 0 0 1 0,-10z M71,104a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M85,104a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M19,128a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M38,123h42a5,5 0 0 1 0,10h-42a5,5 0 0 1 0,-10z" />
-              </Border>
+              <Panel HorizontalAlignment="Center">
+                <Viewbox Width="176" Height="176">
+                <Canvas Width="64" Height="64">
+                  <Path Data="{StaticResource Lames}" Stroke="{DynamicResource Accent}" StrokeThickness="4.8" StrokeLineCap="Round" />
+                  <Ellipse Canvas.Left="25.8" Canvas.Top="25.8" Width="12.4" Height="12.4" Fill="{DynamicResource Texte}" />
+                </Canvas>
+              </Viewbox>
+              </Panel>
               <!-- Avalonia 11.3 ne reçoit pas les fichiers déposés sous X11 : ne pas y proposer le glisser-déposer. -->
               <TextBlock x:Name="TitreAccueil" Text="{OnPlatform 'Glissez un PDF ici', Linux='Ouvrez un PDF'}" FontSize="26"
                          FontWeight="SemiBold" HorizontalAlignment="Center" />
@@ -209,7 +288,7 @@
                   <Button x:Name="BoutonPagePrecedente" Classes="icone" ToolTip.Tip="Page précédente" AutomationProperties.Name="Page précédente">
                     <Path Classes="icone" Data="M4,10L8,6L12,10" />
                   </Button>
-                  <TextBlock x:Name="LibellePage" VerticalAlignment="Center" Margin="4,0" />
+                  <TextBlock x:Name="LibellePage" FontFeatures="+tnum" VerticalAlignment="Center" Margin="4,0" />
                   <Button x:Name="BoutonPageSuivante" Classes="icone" ToolTip.Tip="Page suivante" AutomationProperties.Name="Page suivante">
                     <Path Classes="icone" Data="M4,6L8,10L12,6" />
                   </Button>
@@ -217,7 +296,7 @@
                   <Button x:Name="BoutonReduire" Classes="icone" ToolTip.Tip="Réduire (Ctrl+molette)" AutomationProperties.Name="Zoom arrière">
                     <Path Classes="icone" Data="M3.5,8h9" />
                   </Button>
-                  <TextBlock x:Name="LibelleZoom" Text="100 %" MinWidth="44" TextAlignment="Center" VerticalAlignment="Center" />
+                  <TextBlock x:Name="LibelleZoom" FontFeatures="+tnum" Text="100 %" MinWidth="44" TextAlignment="Center" VerticalAlignment="Center" />
                   <Button x:Name="BoutonAgrandir" Classes="icone" ToolTip.Tip="Agrandir (Ctrl+molette)" AutomationProperties.Name="Zoom avant">
                     <Path Classes="icone" Data="M3.5,8h9M8,3.5v9" />
                   </Button>

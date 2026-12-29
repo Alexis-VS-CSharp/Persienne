@@ -39,11 +39,13 @@ public sealed partial class FenetrePrincipale : Window
     private bool _miseAJour;
     private bool _occupe;
     private bool _fermetureConfirmee;
+    private bool _enFermeture; // la question posée est celle de la fermeture, et non d'un autre document
     private double _zoom = 1;
 
     public FenetrePrincipale()
     {
         InitializeComponent();
+        PreparerChoixDuTheme();
         ConfirmerPerte = DemanderConfirmation;
 
         BoutonOuvrir.Click += async (_, _) => await ChoisirDocument();
@@ -476,7 +478,9 @@ public sealed partial class FenetrePrincipale : Window
         Accueil.IsVisible = !ouvert;
         OutilsDocument.IsVisible = Lecture.IsVisible = Panneau.IsVisible = ouvert;
         Volet.IsVisible = ouvert && !_etroite;
-        Panneau.Width = _etroite ? 272 : 326;
+        Panneau.Width = _etroite ? 272 : 316;
+        BoutonReperer.Classes.Set("etroit", _etroite);
+        BoutonDetecter.Classes.Set("etroit", _etroite);
         MentionIa.IsVisible = NomDocument.IsVisible = !_etroite;
         LibelleExport.Text = _etroite ? "Exporter…" : "Exporter la copie censurée…";
         HorsLigne.IsVisible = !_etroite && !Progression.IsVisible;
@@ -578,6 +582,7 @@ public sealed partial class FenetrePrincipale : Window
     {
         _occupe = occupe;
         Racine.IsEnabled = !occupe;
+        Pages.Opacity = occupe ? 0.7 : 1;
         HorsLigne.IsVisible = !_etroite && !Progression.IsVisible;
     }
 
@@ -683,7 +688,9 @@ public sealed partial class FenetrePrincipale : Window
         }
 
         Occuper(true);
+        _enFermeture = true;
         _fermetureConfirmee = await ConfirmerPerte();
+        _enFermeture = false;
         Occuper(false);
         if (_fermetureConfirmee)
         {
@@ -692,7 +699,7 @@ public sealed partial class FenetrePrincipale : Window
     }
 
     private Task<bool> DemanderConfirmation() => Demander(
-        "Abandonner les zones ?",
+        _enFermeture ? "Fermer sans exporter ?" : "Abandonner les zones ?",
         $"{_propositions.Count} zone(s) marquée(s) dans « {Path.GetFileName(_chemin)} » n'ont pas été exportées. Elles seront perdues.",
         "Abandonner les zones",
         "Revenir au document",

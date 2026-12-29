@@ -78,6 +78,6 @@ internal sealed class Vignette : Control
                 r.X * _echelle, r.Y * _echelle, Math.Max(2, r.Largeur * _echelle), Math.Max(2, r.Hauteur * _echelle)));
         }
 
-        context.DrawRectangle(Bord, cadre.Deflate(0.5));
+        context.DrawRectangle(null, Bord, cadre.Deflate(0.5), 2, 2);
     }
 }

@@ -20,9 +20,9 @@ internal sealed class VuePage : Control
     private const double GesteMinimal = 3;
 
     // Une page est blanche dans les deux thèmes : ces couleurs ne changent pas avec eux.
-    internal static readonly IBrush Encre = new SolidColorBrush(Color.Parse("#12181D"));
-    private static readonly IBrush Fond = new SolidColorBrush(Color.Parse("#12181D"), 0.3);
-    private static readonly IPen Bord = new Pen(Encre, 1.5);
+    internal static readonly IBrush Encre = new SolidColorBrush(Color.Parse("#101524"));
+    private static readonly IBrush Fond = new SolidColorBrush(Color.Parse("#101524"), 0.24);
+    private const double Lame = 2.5; // le bord haut et bas d'une zone à censurer
     private static readonly IPen BordRefuse = new Pen(new SolidColorBrush(Color.Parse("#6A7780")), 1.5, new DashStyle([3, 2], 0));
     private static readonly IPen BordChoisi = new Pen(new SolidColorBrush(Color.Parse("#C85A00")), 3);
     private static readonly BoxShadows Ombre = BoxShadows.Parse("0 1 3 0 #470A141C");
@@ -173,8 +173,14 @@ internal sealed class VuePage : Control
             {
                 // Refusée : le texte reste lisible, seul un pointillé dit où elle était.
                 var cadreZone = Affiche(zone.Rectangle);
-                var (fond, bord) = propositions[i].Accepte ? (Fond, Bord) : (null, BordRefuse);
-                context.DrawRectangle(fond, bord, cadreZone.Deflate(0.75));
+                if (propositions[i].Accepte)
+                {
+                    Noircir(context, cadreZone);
+                }
+                else
+                {
+                    context.DrawRectangle(null, BordRefuse, cadreZone.Deflate(0.75), 1, 1);
+                }
                 if (i == _fenetre.Choisie)
                 {
                     context.DrawRectangle(BordChoisi, cadreZone.Inflate(2.5)); // autour, sans cacher le bord
@@ -186,9 +192,17 @@ internal sealed class VuePage : Control
         {
             foreach (var zone in trace.Zones)
             {
-                context.DrawRectangle(Fond, Bord, Affiche(zone.Rectangle).Deflate(0.75));
+                Noircir(context, Affiche(zone.Rectangle));
             }
         }
+    }
+
+    /// <summary>Une zone qui sera censurée : un voile, et deux lames noires qui laissent lire entre elles.</summary>
+    private static void Noircir(DrawingContext context, Rect zone)
+    {
+        context.FillRectangle(Fond, zone);
+        context.FillRectangle(Encre, new Rect(zone.X, zone.Y, zone.Width, Lame));
+        context.FillRectangle(Encre, new Rect(zone.X, zone.Bottom - Lame, zone.Width, Lame));
     }
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
