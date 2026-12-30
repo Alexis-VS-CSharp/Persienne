@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text.RegularExpressions;
 using Xunit;
 
 namespace Persienne.Tests;
@@ -26,7 +27,44 @@ public sealed class EssaiLinuxTests : IDisposable
     [InlineData("Caviar", 1)]
     public async Task The_trial_succeeds_only_when_the_Persienne_window_is_open(string titre, int attendu)
     {
-        Outil("docker", """case $1 in run) echo conteneur ;; inspect) echo true ;; esac""");
+        var (code, journal) = await Essayer(titre, "deb");
+
+        Assert.True(code == attendu, journal);
+        // Un échec doit montrer ce que le serveur X voyait, sinon le journal de GitHub n'apprend rien.
+        Assert.Equal(attendu != 0, journal.Contains($"arbre des fenêtres : {titre}"));
+    }
+
+    // Sans architecture, c'est le x64 : le faux docker garde la commande qu'il aurait exécutée dans le conteneur.
+    [TheorieSousLinux]
+    [InlineData("deb", null, "Persienne-linux-x64.deb")]
+    [InlineData("rpm", "x64", "Persienne-linux-x64.rpm")]
+    [InlineData("deb", "arm64", "Persienne-linux-arm64.deb")]
+    [InlineData("rpm", "arm64", "Persienne-linux-arm64.rpm")]
+    [InlineData("appimage", "arm64", "Persienne-linux-arm64.AppImage")]
+    public async Task The_trial_installs_the_package_of_the_requested_architecture(string format, string? architecture, string paquet)
+    {
+        var (code, journal) = await Essayer("Persienne", format, architecture);
+
+        Assert.True(code == 0, journal);
+        var commande = File.ReadAllText(Path.Combine(_dossier, "commande"));
+        Assert.Contains($"/paquets/{paquet}", commande);
+        Assert.All(Regex.Matches(commande, @"Persienne-linux-[\w.]+"), nom => Assert.Equal(paquet, nom.Value));
+    }
+
+    [TheorieSousLinux]
+    [InlineData("armhf")]
+    [InlineData("")]
+    public async Task The_trial_refuses_an_unknown_architecture(string architecture)
+    {
+        var (code, journal) = await Essayer("Persienne", "deb", architecture);
+
+        Assert.True(code == 2, journal);
+        Assert.Contains($"« {architecture} » inconnue", journal);
+    }
+
+    private async Task<(int Code, string Journal)> Essayer(string titre, string format, string? architecture = null)
+    {
+        Outil("docker", """case $1 in run) printf '%s\n' "$@" > "$(dirname "$0")/commande"; echo conteneur ;; inspect) echo true ;; esac""");
         Outil("Xvfb", "");
         Outil("sleep", "");
         Outil("xwininfo", "echo \"arbre des fenêtres : $TITRE\"");
@@ -52,7 +90,8 @@ public sealed class EssaiLinuxTests : IDisposable
         }
 
         var lancement = new ProcessStartInfo("bash") { RedirectStandardOutput = true, RedirectStandardError = true };
-        foreach (var argument in new[] { Path.Combine(racine.FullName, "packaging/linux/essayer.sh"), "deb", "image", _dossier })
+        string[] arguments = [Path.Combine(racine.FullName, "packaging/linux/essayer.sh"), format, "image", _dossier];
+        foreach (var argument in architecture is null ? arguments : [.. arguments, architecture])
         {
             lancement.ArgumentList.Add(argument);
         }
@@ -65,10 +104,7 @@ public sealed class EssaiLinuxTests : IDisposable
         var erreur = processus.StandardError.ReadToEndAsync();
         await processus.WaitForExitAsync().WaitAsync(TimeSpan.FromMinutes(1));
 
-        var journal = await sortie + await erreur;
-        Assert.True(processus.ExitCode == attendu, journal);
-        // Un échec doit montrer ce que le serveur X voyait, sinon le journal de GitHub n'apprend rien.
-        Assert.Equal(attendu != 0, journal.Contains($"arbre des fenêtres : {titre}"));
+        return (processus.ExitCode, await sortie + await erreur);
     }
 
     private void Outil(string nom, string script)

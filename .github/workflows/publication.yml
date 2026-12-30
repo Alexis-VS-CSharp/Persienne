@@ -142,11 +142,16 @@ jobs:
           ARCH: ${{ matrix.arch }}
         run: packaging/windows/essayer.sh "dist/Persienne-windows-$ARCH-setup.exe"
 
+  # Comme sous Windows : ARM64 se construit sur la machine x64 et s'essaie sur une machine ARM64.
   linux:
     needs: version
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        arch: [x64, arm64]
     env:
       VERSION: ${{ needs.version.outputs.version }}
+      ARCH: ${{ matrix.arch }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -154,25 +159,27 @@ jobs:
           global-json-file: global.json
 
       - name: Construire l'application
-        run: dotnet publish src/Persienne.Gui -c Release -r linux-x64 --self-contained -p:Version="$VERSION" -o dist/linux
+        run: dotnet publish src/Persienne.Gui -c Release -r "linux-$ARCH" --self-contained -p:Version="$VERSION" -o dist/linux
 
       - name: Fabriquer les paquets
-        run: packaging/linux/construire.sh dist/linux "$VERSION" dist/paquets
+        run: packaging/linux/construire.sh dist/linux "$VERSION" dist/paquets "$ARCH"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: paquets-linux
-          path: dist/paquets/Persienne-linux-x64.*
+          name: paquets-linux-${{ matrix.arch }}
+          path: dist/paquets/Persienne-linux-${{ matrix.arch }}.*
           if-no-files-found: error
           compression-level: 0
 
   essai-linux:
     needs: linux
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     strategy:
       fail-fast: false
       matrix:
-        include:
+        arch: [x64, arm64]
+        # Chaque empreinte désigne un index multi-architecture : la même sert en x64 et en arm64.
+        essai:
           - format: deb
             image: debian:12@sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
           - format: deb
@@ -185,7 +192,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: paquets-linux
+          name: paquets-linux-${{ matrix.arch }}
           path: dist/paquets
 
       - name: Installer le serveur X virtuel
@@ -195,9 +202,10 @@ jobs:
 
       - name: Installer sur un système neuf et démarrer
         env:
-          FORMAT: ${{ matrix.format }}
-          IMAGE: ${{ matrix.image }}
-        run: packaging/linux/essayer.sh "$FORMAT" "$IMAGE" dist/paquets
+          FORMAT: ${{ matrix.essai.format }}
+          IMAGE: ${{ matrix.essai.image }}
+          ARCH: ${{ matrix.arch }}
+        run: packaging/linux/essayer.sh "$FORMAT" "$IMAGE" dist/paquets "$ARCH"
 
   publication:
     needs: [version, windows, essai-windows, linux, essai-linux]
@@ -223,8 +231,11 @@ jobs:
           - Debian et Ubuntu (x64) : Persienne-linux-x64.deb, puis « sudo apt install ./Persienne-linux-x64.deb ».
           - Fedora (x64) : Persienne-linux-x64.rpm, puis « sudo dnf install ./Persienne-linux-x64.rpm » (paquet non signé : « rpm -i » le refuse sur les Fedora récentes).
           - Autres distributions Linux (x64) : Persienne-linux-x64.AppImage, à rendre exécutable puis à ouvrir.
+          - Debian et Ubuntu (ARM64) : Persienne-linux-arm64.deb, puis « sudo apt install ./Persienne-linux-arm64.deb ».
+          - Fedora (ARM64) : Persienne-linux-arm64.rpm, puis « sudo dnf install ./Persienne-linux-arm64.rpm » (paquet non signé, lui aussi).
+          - Autres distributions Linux (ARM64) : Persienne-linux-arm64.AppImage, à rendre exécutable puis à ouvrir.
 
-          Les versions Linux demandent glibc 2.28 au minimum.
+          Les versions Linux demandent glibc 2.28 au minimum. Sous Linux, « uname -m » donne le processeur : x86_64 = x64, aarch64 = ARM64.
 
           Persienne est distribué sous licence AGPL v3. Code source de cette version : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA
           FIN
@@ -236,6 +247,9 @@ jobs:
             dist/Persienne-linux-x64.deb \
             dist/Persienne-linux-x64.rpm \
             dist/Persienne-linux-x64.AppImage \
+            dist/Persienne-linux-arm64.deb \
+            dist/Persienne-linux-arm64.rpm \
+            dist/Persienne-linux-arm64.AppImage \
             --target "$GITHUB_SHA" \
             --title "Persienne $VERSION" \
             --notes-file notes.md

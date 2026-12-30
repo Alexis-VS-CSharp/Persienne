@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Fabrique Persienne-linux-x64.deb, .rpm et .AppImage à partir d'une publication linux-x64 autonome.
-# Usage : packaging/linux/construire.sh <dossier publié> <version> [<dossier de sortie, dist par défaut>]
+# Fabrique Persienne-linux-<architecture>.deb, .rpm et .AppImage à partir d'une publication autonome.
+# Usage : packaging/linux/construire.sh <dossier publié> <version> [<dossier de sortie, dist par défaut> [x64|arm64]]
+# Les paquets arm64 se fabriquent aussi sur une machine x64 : les outils restent x86_64, l'amorce AppImage change.
 set -euo pipefail
 export LC_ALL=C
 umask 022
 
-if [ $# -lt 2 ] || [ $# -gt 3 ]; then
-  echo "Usage : $0 <dossier publié> <version> [<dossier de sortie>]" >&2
+if [ $# -lt 2 ] || [ $# -gt 4 ]; then
+  echo "Usage : $0 <dossier publié> <version> [<dossier de sortie> [x64|arm64]]" >&2
   exit 2
 fi
 ici=$(cd "$(dirname "$0")" && pwd)
@@ -17,12 +18,33 @@ if ! [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
   echo "Version « $VERSION » refusée : attendu trois nombres, par exemple 1.0.0." >&2
   exit 2
 fi
+arch=${4-x64}
+# architecture : nom Debian, que nfpm traduit pour rpm (aarch64). machine : e_machine de l'en-tête ELF.
+case $arch in
+  x64)
+    export ARCHITECTURE=amd64
+    arch_appimage=x86_64
+    machine=3e00
+    empreinte_amorce=2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d ;;
+  arm64)
+    export ARCHITECTURE=arm64
+    arch_appimage=aarch64
+    machine=b700
+    empreinte_amorce=00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444 ;;
+  *)
+    echo "Architecture « $arch » inconnue : attendu x64 ou arm64." >&2
+    exit 2 ;;
+esac
 for fichier in Persienne.Gui libonnxruntime.so libpdfium.so libSkiaSharp.so; do
   if [ ! -f "$publie/$fichier" ]; then
-    echo "$fichier manque dans « $publie » : publiez avec dotnet publish src/Persienne.Gui -c Release -r linux-x64 --self-contained." >&2
+    echo "$fichier manque dans « $publie » : publiez avec dotnet publish src/Persienne.Gui -c Release -r linux-$arch --self-contained." >&2
     exit 1
   fi
 done
+if [ "$(od -An -j18 -N2 -tx1 "$publie/Persienne.Gui" | tr -d ' ')" != "$machine" ]; then
+  echo "« $publie » n'est pas une publication $arch : publiez avec dotnet publish src/Persienne.Gui -c Release -r linux-$arch --self-contained." >&2
+  exit 1
+fi
 mkdir -p "${3:-$depot/dist}"
 sortie=$(cd "${3:-$depot/dist}" && pwd)
 
@@ -45,8 +67,8 @@ telecharger nfpm-2.49.2.tar.gz 494554fc9105c0bcea5c5e8e6cb9b4ac155ff5b22f27501c9
 telecharger appimagetool-1.9.1.AppImage ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0 \
   https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage
 # Sans ce fichier, appimagetool télécharge lui-même la dernière version de l'amorce, non vérifiée.
-telecharger runtime-20251108 2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d \
-  https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64
+telecharger "runtime-20251108-$arch_appimage" "$empreinte_amorce" \
+  "https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-$arch_appimage"
 chmod +x "$outils/appimagetool-1.9.1.AppImage"
 
 # Dans le dossier de sortie et non dans /tmp, souvent trop petit pour deux copies de l'application.
@@ -79,7 +101,7 @@ else:
 PYTHON
 
 for format in deb rpm; do
-  (cd "$travail" && ./nfpm package --config "$ici/nfpm.yaml" --packager "$format" --target "$sortie/Persienne-linux-x64.$format")
+  (cd "$travail" && ./nfpm package --config "$ici/nfpm.yaml" --packager "$format" --target "$sortie/Persienne-linux-$arch.$format")
 done
 
 appdir=$travail/Persienne.AppDir
@@ -90,5 +112,5 @@ ln -s usr/lib/persienne/Persienne.Gui "$appdir/AppRun"
 cp "$travail/persienne.desktop" "$travail/persienne.png" "$appdir/"
 ln -s persienne.png "$appdir/.DirIcon"
 # APPIMAGE_EXTRACT_AND_RUN : appimagetool est lui-même une AppImage, et FUSE manque souvent sur les serveurs.
-APPIMAGE_EXTRACT_AND_RUN=1 ARCH=x86_64 "$outils/appimagetool-1.9.1.AppImage" --no-appstream \
-  --runtime-file "$outils/runtime-20251108" "$appdir" "$sortie/Persienne-linux-x64.AppImage"
+APPIMAGE_EXTRACT_AND_RUN=1 ARCH=$arch_appimage "$outils/appimagetool-1.9.1.AppImage" --no-appstream \
+  --runtime-file "$outils/runtime-20251108-$arch_appimage" "$appdir" "$sortie/Persienne-linux-$arch.AppImage"
