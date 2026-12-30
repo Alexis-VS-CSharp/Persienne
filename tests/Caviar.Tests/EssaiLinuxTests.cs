@@ -29,6 +29,7 @@ public sealed class EssaiLinuxTests : IDisposable
         Outil("docker", """case $1 in run) echo conteneur ;; inspect) echo true ;; esac""");
         Outil("Xvfb", "");
         Outil("sleep", "");
+        Outil("xwininfo", "echo \"arbre des fenêtres : $TITRE\"");
         // Comme le vrai : les options s'arrêtent au motif, et ce qui le suit est lu comme une autre commande.
         Outil("xdotool", """
             commande=$1
@@ -64,7 +65,10 @@ public sealed class EssaiLinuxTests : IDisposable
         var erreur = processus.StandardError.ReadToEndAsync();
         await processus.WaitForExitAsync().WaitAsync(TimeSpan.FromMinutes(1));
 
-        Assert.True(processus.ExitCode == attendu, await sortie + await erreur);
+        var journal = await sortie + await erreur;
+        Assert.True(processus.ExitCode == attendu, journal);
+        // Un échec doit montrer ce que le serveur X voyait, sinon le journal de GitHub n'apprend rien.
+        Assert.Equal(attendu != 0, journal.Contains($"arbre des fenêtres : {titre}"));
     }
 
     private void Outil(string nom, string script)
