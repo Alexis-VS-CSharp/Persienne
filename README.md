@@ -7,6 +7,10 @@ jamais modifié.**
 
 ## Télécharger Persienne
 
+**Sous Windows, une voie sans avertissement se prépare : le Microsoft Store.** Elle n'est pas
+encore disponible ; voyez [Depuis le Microsoft Store](#depuis-le-microsoft-store). En attendant,
+utilisez les fichiers ci-dessous.
+
 Ouvrez la page des versions : <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
 Si la page est introuvable, connectez-vous à GitHub avec un compte qui a accès à ce dépôt. Si
 elle ne propose encore aucune version, voyez [Publier une nouvelle version](#publier-une-nouvelle-version).
@@ -34,6 +38,18 @@ Il vous faut un PC sous Windows 64 bits. Pour savoir quel processeur il a, ouvre
 
 - « processeur x64 » (aussi appelé AMD64) : prenez un fichier **x64** ;
 - « processeur ARM » (« basé sur ARM ») : prenez un fichier **arm64**.
+
+### Depuis le Microsoft Store
+
+**Une fois Persienne accepté sur le Store**, vous pourrez l'installer depuis l'application
+**Microsoft Store** de Windows (Windows 10 version 1809 au minimum) :
+
+- sans l'écran « Windows a protégé votre ordinateur », car Microsoft signe l'application ;
+- le Store choisira la version adaptée à votre processeur et mettra Persienne à jour ;
+- désinstaller cette version pourra **supprimer aussi le modèle d'IA** téléchargé, qu'il faudrait
+  alors télécharger de nouveau après une réinstallation (ce comportement n'a pas été vérifié).
+
+Les consignes qui suivent concernent les fichiers téléchargés depuis GitHub.
 
 ### Avec l'installeur (conseillé)
 
@@ -289,6 +305,17 @@ une fois pour que la toute première version existe.**
 Avant de publier, GitHub installe et démarre les installeurs Windows et les paquets Linux
 (Debian 12, Ubuntu 26.04, Fedora 45, et l'AppImage sur Ubuntu 24.04), ces derniers en x64 sur
 une machine x64 et en arm64 sur une machine ARM64. Si un essai échoue, rien n'est publié.
+
+La même exécution fabrique le paquet du Microsoft Store, **store-windows**, qui n'apparaît pas
+sur la page des versions : il se télécharge au bas de la page de l'exécution, puis s'envoie à la
+main au Store. Il est essayé à part (**essai-store**). **Son échec ne bloque pas la version
+GitHub** : vérifiez cet essai avant tout envoi. La marche à suivre est dans le
+[guide du Microsoft Store](GUIDE-STORE.md).
+
+## Confidentialité
+
+Persienne traite vos documents sur votre ordinateur. Le détail est dans la
+[politique de confidentialité](CONFIDENTIALITE.md).
 
 ## Licence
 
