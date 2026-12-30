@@ -10,7 +10,7 @@ public sealed class TheorieSousLinuxAttribute : TheoryAttribute
     {
         if (!OperatingSystem.IsLinux())
         {
-            Skip = "Script propre au job Linux de la publication.";
+            Skip = "Ces essais de script, avec de faux outils, ne tournent que sous Linux.";
         }
     }
 }
