@@ -13,6 +13,37 @@ Les libellés exacts de Partner Center (le site où l'on gère ses applications,
 peuvent différer. Microsoft annonce l'inscription gratuite des particuliers dans « près de
 200 pays » sans les citer sur cette page : la France n'y est donc pas confirmée.
 
+## Vous venez de lancer « Publication » : où en est le Store ?
+
+**Rien n'a été envoyé à Microsoft.** « Publication » fabrique seulement le fichier que vous
+enverrez vous-même.
+
+### Vérifier le paquet
+
+Sur GitHub, ouvrez **Actions**, **Publication**, puis votre dernière exécution.
+
+1. La case **store** doit avoir une coche verte : le paquet est fabriqué.
+2. Les deux essais **essai-store** (x64 et arm64) aussi : le paquet s'installe, ouvre Persienne
+   et se désinstalle sur une machine Windows de GitHub.
+3. En bas de la page, **store-windows** figure dans **Artifacts**.
+4. Cherchez « **Paquet d'essai** » dans les avertissements (**Annotations**). **Si vous n'avez
+   pas encore fait l'étape 4 ci-dessous, ce message est normal**, mais ce fichier-là ne peut pas
+   être envoyé : il faudra relancer « Publication ».
+
+Ces coches ne disent pas que Microsoft acceptera l'application : lui seul le décide, après
+l'envoi.
+
+### L'envoyer
+
+1. [Rendre le dépôt public](#1-rendre-le-dépôt-public) (lisez d'abord l'avertissement).
+2. [Créer votre compte développeur](#2-créer-le-compte-développeur--particulier-).
+3. [Réserver le nom](#3-réserver-le-nom--persienne-).
+4. [Copier l'identité dans GitHub](#4-copier-lidentité-de-lapplication-dans-github).
+5. [Relancer « Publication »](#5-fabriquer-le-paquet-et-le-télécharger) avec un **nouveau**
+   numéro (si vous aviez pris `1.0.0`, prenez `1.0.1`), puis télécharger le paquet.
+6. [Remplir la soumission](#6-remplir-la-soumission) et cliquer sur **Submit to the Store**.
+7. Une fois accepté, [installer depuis le Store pour vérifier](#7-après-lacceptation).
+
 ## 1. Rendre le dépôt public
 
 **Avant de cliquer, sachez ceci :** deux commits de l'historique portent vos adresses e-mail
