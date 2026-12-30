@@ -1,17 +1,25 @@
 #!/usr/bin/env bash
 # Installe un paquet sur un système neuf (conteneur Docker) et vérifie que la fenêtre de Persienne s'ouvre.
-# Usage : packaging/linux/essayer.sh deb|rpm|appimage <image Docker> <dossier des paquets>
+# Usage : packaging/linux/essayer.sh deb|rpm|appimage <image Docker> <dossier des paquets> [x64|arm64]
+# L'architecture, x64 par défaut, doit être celle de la machine : rien n'est émulé.
 # Demande docker, Xvfb, xdotool et xwininfo. Le serveur X virtuel tourne hors du conteneur : rien d'autre que le
 # paquet et ses dépendances n'y est installé, ce qui éprouve la liste qu'il déclare.
 set -euo pipefail
 
-if [ $# -ne 3 ]; then
-  echo "Usage : $0 deb|rpm|appimage <image Docker> <dossier des paquets>" >&2
+if [ $# -lt 3 ] || [ $# -gt 4 ]; then
+  echo "Usage : $0 deb|rpm|appimage <image Docker> <dossier des paquets> [x64|arm64]" >&2
   exit 2
 fi
 format=$1
 image=$2
 paquets=$(cd "$3" && pwd)
+arch=${4-x64}
+case $arch in
+  x64 | arm64) paquet=Persienne-linux-$arch ;;
+  *)
+    echo "Architecture « $arch » inconnue : attendu x64 ou arm64." >&2
+    exit 2 ;;
+esac
 
 # Exécuté dans le conteneur : les bibliothèques chargées à l'exécution doivent être présentes,
 # « Ouvrir… » et le téléchargement du modèle ne les demandant qu'après le démarrage.
@@ -31,10 +39,10 @@ exec persienne'
 case $format in
   deb)
     script="apt-get update -qq
-apt-get install -y -qq --no-install-recommends /paquets/Persienne-linux-x64.deb
+apt-get install -y -qq --no-install-recommends /paquets/$paquet.deb
 $controle_installe" ;;
   rpm)
-    script="dnf install -y -q --setopt=install_weak_deps=False /paquets/Persienne-linux-x64.rpm
+    script="dnf install -y -q --setopt=install_weak_deps=False /paquets/$paquet.rpm
 $controle_installe" ;;
   appimage)
     # Une AppImage ne déclare rien : on n'installe que ce que tout bureau Debian ou Ubuntu possède déjà.
@@ -43,10 +51,10 @@ $controle_installe" ;;
 apt-get install -y -qq --no-install-recommends ca-certificates libfontconfig1 libgl1 libice6 libsm6 libicu74 libssl3t64 \
   libx11-6 libxcursor1 libxext6 libxfixes3 libxi6 libxrandr2
 $controle
-cp /paquets/Persienne-linux-x64.AppImage /opt/
-chmod 755 /opt/Persienne-linux-x64.AppImage
+cp /paquets/$paquet.AppImage /opt/
+chmod 755 /opt/$paquet.AppImage
 # Un conteneur n'a pas FUSE : l'AppImage se décompresse au lieu de se monter.
-APPIMAGE_EXTRACT_AND_RUN=1 exec /opt/Persienne-linux-x64.AppImage" ;;
+APPIMAGE_EXTRACT_AND_RUN=1 exec /opt/$paquet.AppImage" ;;
   *)
     echo "Format « $format » inconnu : attendu deb, rpm ou appimage." >&2
     exit 2 ;;

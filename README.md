@@ -20,6 +20,9 @@ Sous la version la plus récente, cliquez sur **un seul** fichier, celui de votr
 | Linux, Debian ou Ubuntu (x64) | **Persienne-linux-x64.deb** |
 | Linux, Fedora (x64) | **Persienne-linux-x64.rpm** |
 | Autre distribution Linux (x64) | **Persienne-linux-x64.AppImage** |
+| Linux, Debian ou Ubuntu (ARM64) | **Persienne-linux-arm64.deb** |
+| Linux, Fedora (ARM64) | **Persienne-linux-arm64.rpm** |
+| Autre distribution Linux (ARM64) | **Persienne-linux-arm64.AppImage** |
 
 Aucun de ces fichiers n'est signé (Persienne n'a pas de certificat d'éditeur).
 
@@ -81,10 +84,17 @@ Entrée, puis supprimez le dossier `Persienne`.
 
 ## Installer sur Linux
 
-Il vous faut un PC à processeur x64 (Intel ou AMD ; les processeurs ARM ne sont pas pris en
-charge sous Linux), avec un bureau graphique et la bibliothèque système glibc en version 2.28
-au minimum (la commande `ldd --version` affiche la vôtre). Les distributions sans glibc, comme
-Alpine, ne conviennent pas.
+Il vous faut un ordinateur à processeur x64 (Intel ou AMD) ou ARM 64 bits (ARM64), avec un
+bureau graphique et la bibliothèque système glibc en version 2.28 au minimum (la commande
+`ldd --version` affiche la vôtre). Les distributions sans glibc, comme Alpine, ne conviennent
+pas.
+
+Pour savoir quel processeur vous avez, ouvrez un terminal et lancez `uname -m` :
+
+- `x86_64` : prenez un fichier **x64** ;
+- `aarch64` : prenez un fichier **arm64**.
+
+Les processeurs ARM 32 bits (réponse `armv7l`, par exemple) ne sont pas pris en charge.
 
 Les paquets ne sont pas signés, et il n'y a pas de dépôt en ligne : votre gestionnaire de mises
 à jour ne proposera jamais de nouvelle version de Persienne.
@@ -98,8 +108,11 @@ d'accueil y affiche « Ouvrez un PDF » : utilisez le bouton **Ouvrir un PDF…*
 Ouvrez un terminal dans le dossier où se trouve le fichier téléchargé, puis lancez :
 
 ```sh
-sudo apt install ./Persienne-linux-x64.deb
+sudo apt install ./Persienne-linux-x64.deb      # processeur x64
+sudo apt install ./Persienne-linux-arm64.deb    # processeur ARM64
 ```
+
+Lancez seulement la ligne qui correspond à votre processeur.
 
 Ouvrez ensuite **Persienne** depuis le menu des applications.
 
@@ -111,8 +124,11 @@ Ouvrez ensuite **Persienne** depuis le menu des applications.
 Ouvrez un terminal dans le dossier où se trouve le fichier téléchargé, puis lancez :
 
 ```sh
-sudo dnf install ./Persienne-linux-x64.rpm
+sudo dnf install ./Persienne-linux-x64.rpm      # processeur x64
+sudo dnf install ./Persienne-linux-arm64.rpm    # processeur ARM64
 ```
+
+Lancez seulement la ligne qui correspond à votre processeur.
 
 Utilisez bien `dnf` : les Fedora récentes refusent ce paquet non signé avec `rpm -i`. Ouvrez
 ensuite **Persienne** depuis le menu des applications.
@@ -124,18 +140,22 @@ ensuite **Persienne** depuis le menu des applications.
 
 L'AppImage est un seul fichier, qui ne s'installe pas.
 
-1. Rangez **Persienne-linux-x64.AppImage** où vous voulez.
+1. Rangez **Persienne-linux-x64.AppImage** (ou **Persienne-linux-arm64.AppImage**) où vous
+   voulez.
 2. Rendez-le exécutable : clic droit, **Propriétés**, puis l'option qui autorise à l'exécuter
    comme un programme (son nom varie selon le bureau). Ou, dans un terminal ouvert dans son
-   dossier : `chmod +x Persienne-linux-x64.AppImage`
-3. Double-cliquez dessus, ou lancez `./Persienne-linux-x64.AppImage`.
+   dossier : `chmod +x Persienne-linux-x64.AppImage`, ou
+   `chmod +x Persienne-linux-arm64.AppImage`
+3. Double-cliquez dessus, ou lancez `./Persienne-linux-x64.AppImage`, ou
+   `./Persienne-linux-arm64.AppImage`.
 
 L'AppImage n'installe pas ce qui manque au système. Elle a besoin :
 
 - des bibliothèques qu'un bureau Debian ou Ubuntu possède d'ordinaire (affichage X11, OpenGL,
   fontconfig, ICU, OpenSSL, certificats) ;
 - de FUSE (la commande `fusermount` ou `fusermount3`). Sans lui, lancez
-  `./Persienne-linux-x64.AppImage --appimage-extract-and-run`.
+  `./Persienne-linux-x64.AppImage --appimage-extract-and-run`, ou
+  `./Persienne-linux-arm64.AppImage --appimage-extract-and-run`.
 
 Elle n'ajoute rien au menu des applications.
 
@@ -259,14 +279,16 @@ une fois pour que la toute première version existe.**
 3. Cliquez sur **Run workflow**, indiquez un numéro de version jamais utilisé (par exemple
    `1.0.0`), puis confirmez avec le bouton **Run workflow**.
 4. Quand l'exécution est terminée (coche verte), la version apparaît sur la page des versions,
-   avec ses sept fichiers :
+   avec ses dix fichiers :
    - **Persienne-windows-x64-setup.exe** et **Persienne-windows-x64.zip** ;
    - **Persienne-windows-arm64-setup.exe** et **Persienne-windows-arm64.zip** ;
-   - **Persienne-linux-x64.deb**, **Persienne-linux-x64.rpm** et **Persienne-linux-x64.AppImage**.
+   - **Persienne-linux-x64.deb**, **Persienne-linux-x64.rpm** et **Persienne-linux-x64.AppImage** ;
+   - **Persienne-linux-arm64.deb**, **Persienne-linux-arm64.rpm** et
+     **Persienne-linux-arm64.AppImage**.
 
 Avant de publier, GitHub installe et démarre les installeurs Windows et les paquets Linux
-(Debian 12, Ubuntu 26.04, Fedora 45, et l'AppImage sur Ubuntu 24.04). Si un essai échoue, rien
-n'est publié.
+(Debian 12, Ubuntu 26.04, Fedora 45, et l'AppImage sur Ubuntu 24.04), ces derniers en x64 sur
+une machine x64 et en arm64 sur une machine ARM64. Si un essai échoue, rien n'est publié.
 
 ## Licence
 

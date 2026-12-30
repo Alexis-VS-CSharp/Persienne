@@ -1,6 +1,6 @@
 # Paquets .deb et .rpm de Persienne. Lancé par construire.sh depuis son dossier de travail.
 name: persienne
-arch: amd64
+arch: ${ARCHITECTURE}
 platform: linux
 # Un suffixe (1.0.0-beta) est écrit 1.0.0~beta, classé avant 1.0.0 par apt et dnf.
 version: ${VERSION}
