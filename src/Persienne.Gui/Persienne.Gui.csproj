@@ -15,8 +15,9 @@
     <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24" />
     <!-- Rendu PDFium. Rester en 5.x : la 6.x passe à SkiaSharp 4, qu'Avalonia 11.3 ne prend pas en charge. -->
     <PackageReference Include="PDFtoImage" Version="5.2.1" />
-    <!-- Avalonia livre la bibliothèque native de SkiaSharp 2.88, incompatible avec la 3.x qu'exige PDFtoImage. -->
-    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="3.119.2" />
+    <!-- Avalonia livre la bibliothèque native de SkiaSharp 2.88, incompatible avec la 3.x qu'exige PDFtoImage.
+         Pas en dessous de 3.119.4 : en 3.119.2, la native ARM64 appelle libuuid sans la déclarer et ne démarre pas. -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="3.119.4" />
   </ItemGroup>
 
   <ItemGroup>
