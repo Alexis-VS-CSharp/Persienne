@@ -20,6 +20,6 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
-      - run: dotnet restore Caviar.slnx
-      - run: dotnet build Caviar.slnx --configuration Release --no-restore
-      - run: dotnet test Caviar.slnx --configuration Release --no-build
+      - run: dotnet restore Persienne.slnx
+      - run: dotnet build Persienne.slnx --configuration Release --no-restore
+      - run: dotnet test Persienne.slnx --configuration Release --no-build

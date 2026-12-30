@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Persienne
+Comment=Censurer des PDF, hors ligne
+Exec=persienne
+Icon=persienne
+Terminal=false
+Categories=Office;
+StartupWMClass=Persienne.Gui

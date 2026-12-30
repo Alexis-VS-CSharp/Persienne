@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Persienne.Core/Persienne.Core.csproj" />
+    <Project Path="src/Persienne.Gui/Persienne.Gui.csproj" />
+    <Project Path="src/Persienne.Ia/Persienne.Ia.csproj" />
+    <Project Path="src/Persienne/Persienne.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Persienne.Gui.Tests/Persienne.Gui.Tests.csproj" />
+    <Project Path="tests/Persienne.Tests/Persienne.Tests.csproj" />
+  </Folder>
+</Solution>

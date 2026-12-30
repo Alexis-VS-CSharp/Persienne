@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fabrique Caviar-linux-x64.deb, .rpm et .AppImage à partir d'une publication linux-x64 autonome.
+# Fabrique Persienne-linux-x64.deb, .rpm et .AppImage à partir d'une publication linux-x64 autonome.
 # Usage : packaging/linux/construire.sh <dossier publié> <version> [<dossier de sortie, dist par défaut>]
 set -euo pipefail
 export LC_ALL=C
@@ -17,9 +17,9 @@ if ! [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
   echo "Version « $VERSION » refusée : attendu trois nombres, par exemple 1.0.0." >&2
   exit 2
 fi
-for fichier in Caviar.Gui libonnxruntime.so libpdfium.so libSkiaSharp.so; do
+for fichier in Persienne.Gui libonnxruntime.so libpdfium.so libSkiaSharp.so; do
   if [ ! -f "$publie/$fichier" ]; then
-    echo "$fichier manque dans « $publie » : publiez avec dotnet publish src/Caviar.Gui -c Release -r linux-x64 --self-contained." >&2
+    echo "$fichier manque dans « $publie » : publiez avec dotnet publish src/Persienne.Gui -c Release -r linux-x64 --self-contained." >&2
     exit 1
   fi
 done
@@ -27,7 +27,7 @@ mkdir -p "${3:-$depot/dist}"
 sortie=$(cd "${3:-$depot/dist}" && pwd)
 
 # Outils d'empaquetage, épinglés par version et empreinte.
-outils=${CAVIAR_OUTILS:-${XDG_CACHE_HOME:-$HOME/.cache}/caviar-outils}
+outils=${PERSIENNE_OUTILS:-${XDG_CACHE_HOME:-$HOME/.cache}/persienne-outils}
 mkdir -p "$outils"
 telecharger() { # <fichier> <empreinte sha256> <url>
   if [ ! -f "$outils/$1" ] || [ "$(sha256sum < "$outils/$1" | cut -d' ' -f1)" != "$2" ]; then
@@ -61,11 +61,11 @@ cp "$depot/LICENSE" "$application/"
 # La publication laisse des fichiers en 744, illisibles ou presque pour un autre utilisateur que root.
 find "$application" -type d -exec chmod 755 {} +
 find "$application" -type f -exec chmod 644 {} +
-chmod 755 "$application/Caviar.Gui" "$application/createdump"
+chmod 755 "$application/Persienne.Gui" "$application/createdump"
 
-cp "$ici/caviar.desktop" "$travail/"
+cp "$ici/persienne.desktop" "$travail/"
 # L'icône .ico contient déjà des PNG : on en sort celui de 256 px (noté 0 dans l'en-tête).
-python3 -I - "$depot/src/Caviar.Gui/Caviar.ico" "$travail/caviar.png" <<'PYTHON'
+python3 -I - "$depot/src/Persienne.Gui/Persienne.ico" "$travail/persienne.png" <<'PYTHON'
 import struct, sys
 ico = open(sys.argv[1], "rb").read()
 for i in range(struct.unpack_from("<H", ico, 4)[0]):
@@ -79,16 +79,16 @@ else:
 PYTHON
 
 for format in deb rpm; do
-  (cd "$travail" && ./nfpm package --config "$ici/nfpm.yaml" --packager "$format" --target "$sortie/Caviar-linux-x64.$format")
+  (cd "$travail" && ./nfpm package --config "$ici/nfpm.yaml" --packager "$format" --target "$sortie/Persienne-linux-x64.$format")
 done
 
-appdir=$travail/Caviar.AppDir
+appdir=$travail/Persienne.AppDir
 mkdir -p "$appdir/usr/lib" "$appdir/usr/bin"
-cp -R "$application" "$appdir/usr/lib/caviar"
-ln -s ../lib/caviar/Caviar.Gui "$appdir/usr/bin/caviar"
-ln -s usr/lib/caviar/Caviar.Gui "$appdir/AppRun"
-cp "$travail/caviar.desktop" "$travail/caviar.png" "$appdir/"
-ln -s caviar.png "$appdir/.DirIcon"
+cp -R "$application" "$appdir/usr/lib/persienne"
+ln -s ../lib/persienne/Persienne.Gui "$appdir/usr/bin/persienne"
+ln -s usr/lib/persienne/Persienne.Gui "$appdir/AppRun"
+cp "$travail/persienne.desktop" "$travail/persienne.png" "$appdir/"
+ln -s persienne.png "$appdir/.DirIcon"
 # APPIMAGE_EXTRACT_AND_RUN : appimagetool est lui-même une AppImage, et FUSE manque souvent sur les serveurs.
 APPIMAGE_EXTRACT_AND_RUN=1 ARCH=x86_64 "$outils/appimagetool-1.9.1.AppImage" --no-appstream \
-  --runtime-file "$outils/runtime-20251108" "$appdir" "$sortie/Caviar-linux-x64.AppImage"
+  --runtime-file "$outils/runtime-20251108" "$appdir" "$sortie/Persienne-linux-x64.AppImage"

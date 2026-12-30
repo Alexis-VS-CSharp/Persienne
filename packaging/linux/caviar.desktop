@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Caviar
-Comment=Censurer des PDF, hors ligne
-Exec=caviar
-Icon=caviar
-Terminal=false
-Categories=Office;
-StartupWMClass=Caviar.Gui

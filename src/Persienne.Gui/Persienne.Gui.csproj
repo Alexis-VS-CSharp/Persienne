@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>Persienne.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24" />
+    <!-- Rendu PDFium. Rester en 5.x : la 6.x passe à SkiaSharp 4, qu'Avalonia 11.3 ne prend pas en charge. -->
+    <PackageReference Include="PDFtoImage" Version="5.2.1" />
+    <!-- Avalonia livre la bibliothèque native de SkiaSharp 2.88, incompatible avec la 3.x qu'exige PDFtoImage. -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="3.119.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Persienne.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Persienne.Core/Persienne.Core.csproj" />
+    <ProjectReference Include="../Persienne.Ia/Persienne.Ia.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Persienne.Gui.Tests" />
+  </ItemGroup>
+
+</Project>
