@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installe un paquet sur un système neuf (conteneur Docker) et vérifie que la fenêtre de Caviar s'ouvre.
+# Installe un paquet sur un système neuf (conteneur Docker) et vérifie que la fenêtre de Persienne s'ouvre.
 # Usage : packaging/linux/essayer.sh deb|rpm|appimage <image Docker> <dossier des paquets>
 # Demande docker, Xvfb, xdotool et xwininfo. Le serveur X virtuel tourne hors du conteneur : rien d'autre que le
 # paquet et ses dépendances n'y est installé, ce qui éprouve la liste qu'il déclare.
@@ -22,19 +22,19 @@ for bibliotheque in libX11.so libICE.so libSM.so libXext.so libXi.so libXrandr.s
 done'
 # liblttng-ust ne sert qu'au traçage de .NET, facultatif et dans une version que les distributions n'ont plus.
 controle_installe="$controle"'
-if ldd /usr/lib/caviar/Caviar.Gui /usr/lib/caviar/*.so | grep "not found" | grep -v liblttng-ust; then
+if ldd /usr/lib/persienne/Persienne.Gui /usr/lib/persienne/*.so | grep "not found" | grep -v liblttng-ust; then
   echo "Bibliothèques introuvables après installation (ci-dessus)." >&2
   exit 1
 fi
-exec caviar'
+exec persienne'
 
 case $format in
   deb)
     script="apt-get update -qq
-apt-get install -y -qq --no-install-recommends /paquets/Caviar-linux-x64.deb
+apt-get install -y -qq --no-install-recommends /paquets/Persienne-linux-x64.deb
 $controle_installe" ;;
   rpm)
-    script="dnf install -y -q --setopt=install_weak_deps=False /paquets/Caviar-linux-x64.rpm
+    script="dnf install -y -q --setopt=install_weak_deps=False /paquets/Persienne-linux-x64.rpm
 $controle_installe" ;;
   appimage)
     # Une AppImage ne déclare rien : on n'installe que ce que tout bureau Debian ou Ubuntu possède déjà.
@@ -43,10 +43,10 @@ $controle_installe" ;;
 apt-get install -y -qq --no-install-recommends ca-certificates libfontconfig1 libgl1 libice6 libsm6 libicu74 libssl3t64 \
   libx11-6 libxcursor1 libxext6 libxfixes3 libxi6 libxrandr2
 $controle
-cp /paquets/Caviar-linux-x64.AppImage /opt/
-chmod 755 /opt/Caviar-linux-x64.AppImage
+cp /paquets/Persienne-linux-x64.AppImage /opt/
+chmod 755 /opt/Persienne-linux-x64.AppImage
 # Un conteneur n'a pas FUSE : l'AppImage se décompresse au lieu de se monter.
-APPIMAGE_EXTRACT_AND_RUN=1 exec /opt/Caviar-linux-x64.AppImage" ;;
+APPIMAGE_EXTRACT_AND_RUN=1 exec /opt/Persienne-linux-x64.AppImage" ;;
   *)
     echo "Format « $format » inconnu : attendu deb, rpm ou appimage." >&2
     exit 2 ;;
@@ -72,13 +72,13 @@ done
 conteneur=$(docker run -d --ipc=host -e DISPLAY -e DEBIAN_FRONTEND=noninteractive \
   -v /tmp/.X11-unix:/tmp/.X11-unix -v "$paquets:/paquets:ro" "$image" bash -euc "$script")
 en_marche() { [ "$(docker inspect -f '{{.State.Running}}' "$conteneur")" = true ]; }
-# La classe de fenêtre est celle que déclare caviar.desktop (StartupWMClass).
+# La classe de fenêtre est celle que déclare persienne.desktop (StartupWMClass).
 # xdotool search n'accepte qu'un motif : la classe d'abord, puis le titre de chaque fenêtre trouvée.
 # Ses erreurs restent visibles dans le journal : les masquer ferait passer une commande fautive pour une fenêtre absente.
 fenetre() {
   local id
-  for id in $(xdotool search --onlyvisible --class '^Caviar\.Gui$'); do
-    [ "$(xdotool getwindowname "$id")" = Caviar ] && return 0
+  for id in $(xdotool search --onlyvisible --class '^Persienne\.Gui$'); do
+    [ "$(xdotool getwindowname "$id")" = Persienne ] && return 0
   done
   return 1
 }
@@ -99,7 +99,7 @@ for _ in $(seq 600); do
     break
   fi
   if ! en_marche; then
-    echo "::error::$format sur $image : l'installation ou Caviar s'est arrêté avant l'ouverture de la fenêtre."
+    echo "::error::$format sur $image : l'installation ou Persienne s'est arrêté avant l'ouverture de la fenêtre."
     diagnostic
     exit 1
   fi
@@ -108,8 +108,8 @@ done
 # Une application qui plante juste après avoir ouvert sa fenêtre ne doit pas passer.
 sleep 10
 if ! fenetre || ! en_marche; then
-  echo "::error::$format sur $image : la fenêtre de Caviar ne s'est pas ouverte, ou s'est refermée."
+  echo "::error::$format sur $image : la fenêtre de Persienne ne s'est pas ouverte, ou s'est refermée."
   diagnostic
   exit 1
 fi
-echo "$format sur $image : Caviar démarre."
+echo "$format sur $image : Persienne démarre."

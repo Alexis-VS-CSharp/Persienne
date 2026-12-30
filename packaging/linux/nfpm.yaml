@@ -1,5 +1,5 @@
-# Paquets .deb et .rpm de Caviar. Lancé par construire.sh depuis son dossier de travail.
-name: caviar
+# Paquets .deb et .rpm de Persienne. Lancé par construire.sh depuis son dossier de travail.
+name: persienne
 arch: amd64
 platform: linux
 # Un suffixe (1.0.0-beta) est écrit 1.0.0~beta, classé avant 1.0.0 par apt et dnf.
@@ -8,20 +8,20 @@ section: text
 priority: optional
 maintainer: Alexis-VS-CSharp <Alexis-VS-CSharp@users.noreply.github.com>
 description: Censure de PDF, hors ligne
-homepage: https://github.com/Alexis-VS-CSharp/caviar
+homepage: https://github.com/Alexis-VS-CSharp/Persienne
 license: AGPL-3.0
 
 contents:
   - src: ./application/
-    dst: /usr/lib/caviar
+    dst: /usr/lib/persienne
     type: tree
-  - src: /usr/lib/caviar/Caviar.Gui
-    dst: /usr/bin/caviar
+  - src: /usr/lib/persienne/Persienne.Gui
+    dst: /usr/bin/persienne
     type: symlink
-  - src: ./caviar.desktop
-    dst: /usr/share/applications/caviar.desktop
-  - src: ./caviar.png
-    dst: /usr/share/icons/hicolor/256x256/apps/caviar.png
+  - src: ./persienne.desktop
+    dst: /usr/share/applications/persienne.desktop
+  - src: ./persienne.png
+    dst: /usr/share/icons/hicolor/256x256/apps/persienne.png
 
 # Le runtime .NET et Avalonia chargent ces bibliothèques à l'exécution : aucun outil ne les devine.
 # GTK ne sert qu'à la fenêtre « Ouvrir… » des bureaux sans portail XDG, d'où « recommends ».
