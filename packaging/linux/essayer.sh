@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installe un paquet sur un système neuf (conteneur Docker) et vérifie que la fenêtre de Caviar s'ouvre.
 # Usage : packaging/linux/essayer.sh deb|rpm|appimage <image Docker> <dossier des paquets>
-# Demande docker, Xvfb et xdotool. Le serveur X virtuel tourne hors du conteneur : rien d'autre que le
+# Demande docker, Xvfb, xdotool et xwininfo. Le serveur X virtuel tourne hors du conteneur : rien d'autre que le
 # paquet et ses dépendances n'y est installé, ce qui éprouve la liste qu'il déclare.
 set -euo pipefail
 
@@ -83,13 +83,24 @@ fenetre() {
   return 1
 }
 
+# Ce que le serveur X et docker voient au moment d'un échec : sans cela, une fenêtre absente, mal nommée
+# ou refermée donnent le même journal.
+diagnostic() {
+  echo "Fenêtre détectée avant l'échec : $vue"
+  docker inspect -f 'Conteneur : {{.State.Status}}, code de sortie {{.State.ExitCode}}' "$conteneur" || true
+  xwininfo -root -tree || true
+}
+
 # Dix minutes : l'installation des dépendances est comprise.
+vue=non
 for _ in $(seq 600); do
   if fenetre; then
+    vue=oui
     break
   fi
   if ! en_marche; then
     echo "::error::$format sur $image : l'installation ou Caviar s'est arrêté avant l'ouverture de la fenêtre."
+    diagnostic
     exit 1
   fi
   sleep 1
@@ -98,6 +109,7 @@ done
 sleep 10
 if ! fenetre || ! en_marche; then
   echo "::error::$format sur $image : la fenêtre de Caviar ne s'est pas ouverte, ou s'est refermée."
+  diagnostic
   exit 1
 fi
 echo "$format sur $image : Caviar démarre."
