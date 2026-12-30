@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 # Un job de construction par système dépose ses fichiers en artefacts « paquets-* » ;
-# seul « publication » les publie, une fois tous les jobs réussis.
+# seul « publication » les publie, une fois tous les jobs réussis, ceux du Microsoft Store mis à part.
 jobs:
   version:
     runs-on: ubuntu-24.04
@@ -141,6 +141,66 @@ jobs:
         env:
           ARCH: ${{ matrix.arch }}
         run: packaging/windows/essayer.sh "dist/Persienne-windows-$ARCH-setup.exe"
+
+  # Le paquet à envoyer à la main au Microsoft Store. Son artefact n'est pas un « paquets-* » : non signé,
+  # il ne s'installe pas par double-clic. « publication » n'attend pas ces deux jobs : le Store ne la bloque pas.
+  store:
+    needs: [version, windows]
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: paquets-windows-*
+          merge-multiple: true
+          path: dist
+
+      - name: Fabriquer le paquet du Store
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          STORE_IDENTITE: ${{ vars.STORE_IDENTITE }}
+          STORE_EDITEUR: ${{ vars.STORE_EDITEUR }}
+          STORE_EDITEUR_AFFICHE: ${{ vars.STORE_EDITEUR_AFFICHE }}
+          STORE_NOM: ${{ vars.STORE_NOM }}
+        run: |
+          for arch in x64 arm64; do
+            7z x -y -o"dist/store/$arch" "dist/Persienne-windows-$arch.zip" > /dev/null
+          done
+          packaging/windows/store/construire.sh dist/store/x64 dist/store/arm64 "$VERSION" dist/store
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: store-windows
+          path: dist/store/Persienne-windows-store.msixbundle
+          if-no-files-found: error
+          compression-level: 0
+
+  essai-store:
+    needs: store
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: windows-2025
+          - arch: arm64
+            runner: windows-11-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: store-windows
+          path: dist
+
+      # Windows PowerShell 5.1 : le module Appx fonctionne mal sous PowerShell 7.
+      - name: Installer, démarrer et désinstaller
+        shell: powershell
+        run: ./packaging/windows/store/essayer.ps1 dist/Persienne-windows-store.msixbundle
 
   # Comme sous Windows : ARM64 se construit sur la machine x64 et s'essaie sur une machine ARM64.
   linux:
