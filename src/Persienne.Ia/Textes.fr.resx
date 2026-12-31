@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LancerCommande" xml:space="preserve">
+    <value>lancez « {0} »</value>
+  </data>
+  <data name="ModeleAbsent" xml:space="preserve">
+    <value>Le modèle d'IA n'est pas installé. Pour le télécharger (environ {0} Mo, une seule fois), {1}.</value>
+  </data>
+  <data name="ModeleNeSeChargePas" xml:space="preserve">
+    <value>Le modèle d'IA de « {0} » ne se charge pas ({1}). Supprimez ce dossier, puis {2}.</value>
+  </data>
+  <data name="MoteurAbsentLinux" xml:space="preserve">
+    <value>Le moteur d'IA (ONNX Runtime) ne se charge pas sur ce système. Sous Linux avec musl (Alpine), la bibliothèque « libonnxruntime.so » 1.30 de la distribution doit être trouvable.</value>
+  </data>
+  <data name="MoteurAbsentWindows" xml:space="preserve">
+    <value>Le moteur d'IA (ONNX Runtime) ne se charge pas sur ce système. Il manque peut-être un composant de Windows : installez « Microsoft Visual C++ Redistributable » ({0}), depuis https://aka.ms/vs/17/release/vc_redist.{1}.exe, puis relancez Persienne.</value>
+  </data>
+  <data name="TelechargementRejete" xml:space="preserve">
+    <value>Téléchargement rejeté : « {0} » n'a pas l'empreinte SHA-256 attendue ({1} au lieu de {2}). Rien n'a été installé ; réessayez.</value>
+  </data>
+  <data name="InstallationImpossible" xml:space="preserve">
+    <value>Le modèle n'a pas pu être installé dans « {0} » : {1}</value>
+  </data>
+</root>

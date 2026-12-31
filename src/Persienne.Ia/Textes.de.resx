@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LancerCommande" xml:space="preserve">
+    <value>führen Sie „{0}“ aus</value>
+  </data>
+  <data name="ModeleAbsent" xml:space="preserve">
+    <value>Das KI-Modell ist nicht installiert. Um es herunterzuladen (etwa {0} MB, nur einmal), {1}.</value>
+  </data>
+  <data name="ModeleNeSeChargePas" xml:space="preserve">
+    <value>Das KI-Modell in „{0}“ lässt sich nicht laden ({1}). Löschen Sie diesen Ordner und dann {2}.</value>
+  </data>
+  <data name="MoteurAbsentLinux" xml:space="preserve">
+    <value>Die KI-Engine (ONNX Runtime) lässt sich auf diesem System nicht laden. Unter Linux mit musl (Alpine) muss die Bibliothek „libonnxruntime.so“ 1.30 der Distribution auffindbar sein.</value>
+  </data>
+  <data name="MoteurAbsentWindows" xml:space="preserve">
+    <value>Die KI-Engine (ONNX Runtime) lässt sich auf diesem System nicht laden. Möglicherweise fehlt eine Windows-Komponente: Installieren Sie „Microsoft Visual C++ Redistributable“ ({0}) von https://aka.ms/vs/17/release/vc_redist.{1}.exe und starten Sie Persienne dann neu.</value>
+  </data>
+  <data name="TelechargementRejete" xml:space="preserve">
+    <value>Download abgelehnt: „{0}“ hat nicht den erwarteten SHA-256-Fingerabdruck ({1} statt {2}). Es wurde nichts installiert; versuchen Sie es erneut.</value>
+  </data>
+  <data name="InstallationImpossible" xml:space="preserve">
+    <value>Das Modell konnte nicht in „{0}“ installiert werden: {1}</value>
+  </data>
+</root>

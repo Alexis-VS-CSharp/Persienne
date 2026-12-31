@@ -1,4 +1,5 @@
 using System.Globalization;
+using Persienne.Core;
 using Persienne.Core.Censure;
 using Persienne.Core.Detection;
 using Persienne.Core.Modele;
@@ -30,6 +31,8 @@ const string aide = """
     « censurer » n'a pas d'option --ia : les propositions de l'IA passent toujours par le plan,
     que vous relisez avant « censurer --plan ».
     """;
+
+Langue.Appliquer();
 
 try
 {

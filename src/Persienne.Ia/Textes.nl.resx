@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LancerCommande" xml:space="preserve">
+    <value>voer “{0}” uit</value>
+  </data>
+  <data name="ModeleAbsent" xml:space="preserve">
+    <value>Het AI-model is niet geïnstalleerd. Om het te downloaden (ongeveer {0} MB, eenmalig), {1}.</value>
+  </data>
+  <data name="ModeleNeSeChargePas" xml:space="preserve">
+    <value>Het AI-model in “{0}” kan niet worden geladen ({1}). Verwijder deze map en dan {2}.</value>
+  </data>
+  <data name="MoteurAbsentLinux" xml:space="preserve">
+    <value>De AI-engine (ONNX Runtime) kan op dit systeem niet worden geladen. Op Linux met musl (Alpine) moet de bibliotheek “libonnxruntime.so” 1.30 van de distributie vindbaar zijn.</value>
+  </data>
+  <data name="MoteurAbsentWindows" xml:space="preserve">
+    <value>De AI-engine (ONNX Runtime) kan op dit systeem niet worden geladen. Mogelijk ontbreekt er een onderdeel van Windows: installeer “Microsoft Visual C++ Redistributable” ({0}) via https://aka.ms/vs/17/release/vc_redist.{1}.exe en start Persienne daarna opnieuw.</value>
+  </data>
+  <data name="TelechargementRejete" xml:space="preserve">
+    <value>Download geweigerd: “{0}” heeft niet de verwachte SHA-256-vingerafdruk ({1} in plaats van {2}). Er is niets geïnstalleerd; probeer het opnieuw.</value>
+  </data>
+  <data name="InstallationImpossible" xml:space="preserve">
+    <value>Het model kon niet in “{0}” worden geïnstalleerd: {1}</value>
+  </data>
+</root>

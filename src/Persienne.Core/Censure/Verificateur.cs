@@ -25,7 +25,7 @@ internal static class Verificateur
             var glyphes = ExtracteurTexte.Glyphes(pdf).Where(g => !string.IsNullOrWhiteSpace(g.Texte));
             if (glyphes.Any(g => page.Any(z => Touche(g.Coins, z.Rectangle))))
             {
-                throw Echec($"du texte subsiste page {page.Key}");
+                throw new PersienneException(Textes.Formater("VerificationTexte", page.Key));
             }
 
             var geometrie = new GeometriePage(pdf);
@@ -33,9 +33,6 @@ internal static class Verificateur
             new PdfCanvasProcessor(images).ProcessPageContent(pdf);
         }
     }
-
-    private static PersienneException Echec(string quoi) =>
-        new($"La vérification a échoué : {quoi} sous une zone censurée. Aucune copie n'a été écrite.");
 
     /// <summary>Axes séparateurs : le contour d'un caractère penché est moins large que son cadre droit.</summary>
     private static bool Touche((double X, double Y)[] coins, RectanglePdf r)
@@ -121,7 +118,7 @@ internal static class Verificateur
                         {
                             if ((donnees[(j * ligne) + (bit / 8)] & (0x80 >> (bit % 8))) != 0)
                             {
-                                throw Echec($"des pixels d'image subsistent page {page}");
+                                throw new PersienneException(Textes.Formater("VerificationPixels", page));
                             }
                         }
                     }

@@ -39,10 +39,9 @@ public sealed class DocumentPdf
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            throw new PersienneException($"Impossible de lire « {chemin} » : vérifiez que le fichier existe et que vous y avez accès.", e);
+            throw new PersienneException(Textes.Formater("LectureImpossible", chemin), e);
         }
 
-        const string protege = "est protégé par un mot de passe. Enregistrez-en une copie sans protection, puis réessayez.";
         try
         {
             using (var lecture = new PdfReader(new MemoryStream(octets)))
@@ -51,12 +50,12 @@ public sealed class DocumentPdf
                 // Y compris la seule protection des droits, sans mot de passe à l'ouverture.
                 if (lecture.IsEncrypted())
                 {
-                    throw new PersienneException($"« {chemin} » {protege}");
+                    throw new PersienneException(Textes.Formater("FichierProtege", chemin));
                 }
 
                 if (essai.GetNumberOfPages() == 0)
                 {
-                    throw new PersienneException($"« {chemin} » est illisible : il ne contient aucune page.");
+                    throw new PersienneException(Textes.Formater("AucunePage", chemin));
                 }
             }
 
@@ -70,11 +69,11 @@ public sealed class DocumentPdf
         }
         catch (BadPasswordException e)
         {
-            throw new PersienneException($"« {chemin} » {protege}", e);
+            throw new PersienneException(Textes.Formater("FichierProtege", chemin), e);
         }
         catch (Exception e) when (e is not PersienneException)
         {
-            throw new PersienneException($"« {chemin} » est illisible : ce n'est pas un PDF valide, ou il est abîmé ({e.Message}).", e);
+            throw new PersienneException(Textes.Formater("PdfInvalide", chemin, e.Message), e);
         }
     }
 
@@ -108,7 +107,7 @@ public sealed class DocumentPdf
         var cible = Path.GetFullPath(destination);
         if (EstLaSource(cible))
         {
-            throw new PersienneException($"« {destination} » est le fichier d'origine, qui n'est jamais modifié. Choisissez un autre nom pour la copie.");
+            throw new PersienneException(Textes.Formater("FichierOrigine", destination));
         }
 
         // Fichier provisoire à côté de la cible : la copie n'y apparaît qu'une fois vérifiée.
@@ -121,7 +120,7 @@ public sealed class DocumentPdf
         }
         catch (Exception e) when (e is not PersienneException)
         {
-            throw new PersienneException($"La censure a échoué, aucune copie n'a été écrite : {e.Message}", e);
+            throw new PersienneException(Textes.Formater("CensureEchouee", e.Message), e);
         }
         finally
         {
@@ -158,7 +157,7 @@ public sealed class DocumentPdf
     {
         if (page < 1 || page > NombrePages)
         {
-            throw new PersienneException($"La page {page} n'existe pas : le document a {NombrePages} page(s).");
+            throw new PersienneException(Textes.Formater("PageInexistante", page, NombrePages));
         }
     }
 
@@ -171,7 +170,7 @@ public sealed class DocumentPdf
         if (!(r.Largeur > 0 && r.Hauteur > 0 && r.X < largeur && r.Y < hauteur && r.Droite > 0 && r.Bas > 0))
         {
             throw new PersienneException(
-                $"Zone invalide page {zone.Page} ({r.X} ; {r.Y} ; {r.Largeur} × {r.Hauteur}) : elle doit avoir une taille positive et toucher la page ({largeur} × {hauteur} points).");
+                Textes.Formater("ZoneInvalide", zone.Page, r.X, r.Y, r.Largeur, r.Hauteur, largeur, hauteur));
         }
     }
 }

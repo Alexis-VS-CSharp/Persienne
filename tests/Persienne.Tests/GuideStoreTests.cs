@@ -29,7 +29,9 @@ public sealed class GuideStoreTests
     public void The_public_documents_carry_no_email_address(string document) =>
         Assert.DoesNotMatch(@"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+", Lire(document));
 
-    private static string Lire(params string[] chemin)
+    private static string Lire(params string[] chemin) => File.ReadAllText(Path.Combine([Racine(), .. chemin]));
+
+    internal static string Racine()
     {
         var racine = new DirectoryInfo(AppContext.BaseDirectory);
         while (!File.Exists(Path.Combine(racine.FullName, "Persienne.slnx")))
@@ -37,6 +39,6 @@ public sealed class GuideStoreTests
             racine = racine.Parent ?? throw new InvalidOperationException("Persienne.slnx introuvable au-dessus des tests.");
         }
 
-        return File.ReadAllText(Path.Combine([racine.FullName, .. chemin]));
+        return racine.FullName;
     }
 }

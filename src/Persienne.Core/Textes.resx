@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PetiteImagePartielle" xml:space="preserve">
+    <value>A small image embedded directly in the page is only partly covered: enlarge the area so that it covers the whole image. No copy was written.</value>
+  </data>
+  <data name="LectureImpossible" xml:space="preserve">
+    <value>Cannot read “{0}”: check that the file exists and that you have access to it.</value>
+  </data>
+  <data name="FichierProtege" xml:space="preserve">
+    <value>“{0}” is password-protected. Save a copy without protection, then try again.</value>
+  </data>
+  <data name="AucunePage" xml:space="preserve">
+    <value>“{0}” cannot be read: it contains no pages.</value>
+  </data>
+  <data name="PdfInvalide" xml:space="preserve">
+    <value>“{0}” cannot be read: it is not a valid PDF, or it is damaged ({1}).</value>
+  </data>
+  <data name="FichierOrigine" xml:space="preserve">
+    <value>“{0}” is the original file, which is never modified. Choose another name for the copy.</value>
+  </data>
+  <data name="CensureEchouee" xml:space="preserve">
+    <value>Redaction failed, no copy was written: {0}</value>
+  </data>
+  <data name="PageInexistante" xml:space="preserve">
+    <value>Page {0} does not exist: the document has {1} page(s).</value>
+  </data>
+  <data name="ZoneInvalide" xml:space="preserve">
+    <value>Invalid area on page {0} ({1} ; {2} ; {3} × {4}): it must have a positive size and touch the page ({5} × {6} points).</value>
+  </data>
+  <data name="FormatImageInconnu" xml:space="preserve">
+    <value>An image in {0} format lies under an area: Persienne cannot erase its pixels.</value>
+  </data>
+  <data name="ImageAbimee" xml:space="preserve">
+    <value>An image is damaged ({0} bytes instead of {1}): it cannot be redacted.</value>
+  </data>
+  <data name="EspaceCouleursInconnu" xml:space="preserve">
+    <value>An image uses an unknown colour space ({0}): it cannot be redacted.</value>
+  </data>
+  <data name="JpegTailleInattendue" xml:space="preserve">
+    <value>A JPEG image does not have the declared size: it cannot be redacted.</value>
+  </data>
+  <data name="TropDImages" xml:space="preserve">
+    <value>The document contains too many images (more than {0}).</value>
+  </data>
+  <data name="ImagePresqueCouverte" xml:space="preserve">
+    <value>An image is almost entirely covered and cannot be processed: enlarge the area so that it covers the whole image.</value>
+  </data>
+  <data name="TailleImageChangee" xml:space="preserve">
+    <value>pdfSweep changed the size of an image: redaction has been abandoned.</value>
+  </data>
+  <data name="VerificationTexte" xml:space="preserve">
+    <value>Verification failed: text remains on page {0} under a redacted area. No copy was written.</value>
+  </data>
+  <data name="VerificationPixels" xml:space="preserve">
+    <value>Verification failed: image pixels remain on page {0} under a redacted area. No copy was written.</value>
+  </data>
+  <data name="RechercheVide" xml:space="preserve">
+    <value>The search is empty: enter a word or a phrase.</value>
+  </data>
+  <data name="PlanLectureImpossible" xml:space="preserve">
+    <value>Cannot read the plan “{0}”: check that the file exists and that you have access to it.</value>
+  </data>
+  <data name="PlanMalEcrit" xml:space="preserve">
+    <value>The plan “{0}” is badly written, line {1} ({2}): {3}</value>
+  </data>
+  <data name="PlanIncomplet" xml:space="preserve">
+    <value>The plan “{0}” is incomplete: it needs a “propositions” list, each with at least one area in “zones”.</value>
+  </data>
+  <data name="PlanEcritureImpossible" xml:space="preserve">
+    <value>Cannot write the plan “{0}”: {1}</value>
+  </data>
+</root>
