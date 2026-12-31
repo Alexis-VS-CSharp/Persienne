@@ -286,6 +286,24 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
         run: |
           cat > notes.md <<FIN
+          - Windows (Intel or AMD processor): Persienne-windows-x64-setup.exe (installer); without installing, Persienne-windows-x64.zip, to be extracted before opening Persienne.exe.
+          - Windows (ARM processor): Persienne-windows-arm64-setup.exe (installer); without installing, Persienne-windows-arm64.zip.
+          - Debian and Ubuntu (x64): Persienne-linux-x64.deb, then “sudo apt install ./Persienne-linux-x64.deb”.
+          - Fedora (x64): Persienne-linux-x64.rpm, then “sudo dnf install ./Persienne-linux-x64.rpm” (unsigned package: recent Fedora releases refuse it with “rpm -i”).
+          - Other Linux distributions (x64): Persienne-linux-x64.AppImage, to be made executable, then opened.
+          - Debian and Ubuntu (ARM64): Persienne-linux-arm64.deb, then “sudo apt install ./Persienne-linux-arm64.deb”.
+          - Fedora (ARM64): Persienne-linux-arm64.rpm, then “sudo dnf install ./Persienne-linux-arm64.rpm” (unsigned package too).
+          - Other Linux distributions (ARM64): Persienne-linux-arm64.AppImage, to be made executable, then opened.
+
+          The Linux versions require at least glibc 2.28. On Linux, “uname -m” gives the processor: x86_64 = x64, aarch64 = ARM64.
+
+          Persienne is distributed under the AGPL v3 licence. Source code of this version: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA
+
+          README: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/README.md
+
+          <details>
+          <summary>Français</summary>
+
           - Windows (processeur Intel ou AMD) : Persienne-windows-x64-setup.exe (installeur) ; sans installer, Persienne-windows-x64.zip, à décompresser avant d'ouvrir Persienne.exe.
           - Windows (processeur ARM) : Persienne-windows-arm64-setup.exe (installeur) ; sans installer, Persienne-windows-arm64.zip.
           - Debian et Ubuntu (x64) : Persienne-linux-x64.deb, puis « sudo apt install ./Persienne-linux-x64.deb ».
@@ -298,6 +316,70 @@ jobs:
           Les versions Linux demandent glibc 2.28 au minimum. Sous Linux, « uname -m » donne le processeur : x86_64 = x64, aarch64 = ARM64.
 
           Persienne est distribué sous licence AGPL v3. Code source de cette version : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA
+
+          README : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/README.fr.md
+
+          </details>
+
+          <details>
+          <summary>Deutsch</summary>
+
+          - Windows (Intel- oder AMD-Prozessor): Persienne-windows-x64-setup.exe (Installationsprogramm); ohne Installation, Persienne-windows-x64.zip, vor dem Öffnen von Persienne.exe zu entpacken.
+          - Windows (ARM-Prozessor): Persienne-windows-arm64-setup.exe (Installationsprogramm); ohne Installation, Persienne-windows-arm64.zip.
+          - Debian und Ubuntu (x64): Persienne-linux-x64.deb, dann „sudo apt install ./Persienne-linux-x64.deb“.
+          - Fedora (x64): Persienne-linux-x64.rpm, dann „sudo dnf install ./Persienne-linux-x64.rpm“ (nicht signiertes Paket: Neuere Fedora-Versionen lehnen es mit „rpm -i“ ab).
+          - Andere Linux-Distributionen (x64): Persienne-linux-x64.AppImage, ausführbar machen, dann öffnen.
+          - Debian und Ubuntu (ARM64): Persienne-linux-arm64.deb, dann „sudo apt install ./Persienne-linux-arm64.deb“.
+          - Fedora (ARM64): Persienne-linux-arm64.rpm, dann „sudo dnf install ./Persienne-linux-arm64.rpm“ (ebenfalls nicht signiert).
+          - Andere Linux-Distributionen (ARM64): Persienne-linux-arm64.AppImage, ausführbar machen, dann öffnen.
+
+          Die Linux-Versionen benötigen mindestens glibc 2.28. Unter Linux nennt „uname -m“ den Prozessor: x86_64 = x64, aarch64 = ARM64.
+
+          Persienne wird unter der Lizenz AGPL v3 verbreitet. Quellcode dieser Version: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA
+
+          README: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/README.de.md
+
+          </details>
+
+          <details>
+          <summary>Nederlands</summary>
+
+          - Windows (Intel- of AMD-processor): Persienne-windows-x64-setup.exe (installatieprogramma); zonder installeren, Persienne-windows-x64.zip, uit te pakken voordat u Persienne.exe opent.
+          - Windows (ARM-processor): Persienne-windows-arm64-setup.exe (installatieprogramma); zonder installeren, Persienne-windows-arm64.zip.
+          - Debian en Ubuntu (x64): Persienne-linux-x64.deb, daarna “sudo apt install ./Persienne-linux-x64.deb”.
+          - Fedora (x64): Persienne-linux-x64.rpm, daarna “sudo dnf install ./Persienne-linux-x64.rpm” (niet-ondertekend pakket: recente Fedora-versies weigeren het met “rpm -i”).
+          - Andere Linux-distributies (x64): Persienne-linux-x64.AppImage, uitvoerbaar maken en dan openen.
+          - Debian en Ubuntu (ARM64): Persienne-linux-arm64.deb, daarna “sudo apt install ./Persienne-linux-arm64.deb”.
+          - Fedora (ARM64): Persienne-linux-arm64.rpm, daarna “sudo dnf install ./Persienne-linux-arm64.rpm” (ook niet ondertekend).
+          - Andere Linux-distributies (ARM64): Persienne-linux-arm64.AppImage, uitvoerbaar maken en dan openen.
+
+          De Linux-versies vereisen minstens glibc 2.28. Onder Linux geeft “uname -m” de processor: x86_64 = x64, aarch64 = ARM64.
+
+          Persienne wordt verspreid onder de licentie AGPL v3. Broncode van deze versie: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA
+
+          README: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/README.nl.md
+
+          </details>
+
+          <details>
+          <summary>Español</summary>
+
+          - Windows (procesador Intel o AMD): Persienne-windows-x64-setup.exe (instalador); sin instalar, Persienne-windows-x64.zip, que hay que descomprimir antes de abrir Persienne.exe.
+          - Windows (procesador ARM): Persienne-windows-arm64-setup.exe (instalador); sin instalar, Persienne-windows-arm64.zip.
+          - Debian y Ubuntu (x64): Persienne-linux-x64.deb, después «sudo apt install ./Persienne-linux-x64.deb».
+          - Fedora (x64): Persienne-linux-x64.rpm, después «sudo dnf install ./Persienne-linux-x64.rpm» (paquete sin firmar: las versiones recientes de Fedora lo rechazan con «rpm -i»).
+          - Otras distribuciones Linux (x64): Persienne-linux-x64.AppImage, hágalo ejecutable y ábralo.
+          - Debian y Ubuntu (ARM64): Persienne-linux-arm64.deb, después «sudo apt install ./Persienne-linux-arm64.deb».
+          - Fedora (ARM64): Persienne-linux-arm64.rpm, después «sudo dnf install ./Persienne-linux-arm64.rpm» (también sin firmar).
+          - Otras distribuciones Linux (ARM64): Persienne-linux-arm64.AppImage, hágalo ejecutable y ábralo.
+
+          Las versiones para Linux requieren como mínimo glibc 2.28. En Linux, «uname -m» indica el procesador: x86_64 = x64, aarch64 = ARM64.
+
+          Persienne se distribuye bajo la licencia AGPL v3. Código fuente de esta versión: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA
+
+          README: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/README.es.md
+
+          </details>
           FIN
           gh release create "v$VERSION" \
             dist/Persienne-windows-x64.zip \

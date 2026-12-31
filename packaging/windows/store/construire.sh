@@ -3,7 +3,7 @@
 # d'application préparés (le contenu des zip Windows). Il n'est pas signé : le Store le signe après certification.
 # Usage : packaging/windows/store/construire.sh <dossier x64> <dossier arm64> <version> <dossier de sortie>
 # Identité lue dans STORE_IDENTITE, STORE_EDITEUR et STORE_EDITEUR_AFFICHE (les valeurs de Partner Center),
-# et STORE_NOM (« Persienne » par défaut). MAKEAPPX impose le chemin de makeappx.
+# et STORE_NOM (« Persienne » par défaut). MAKEAPPX et MAKEPRI imposent le chemin de makeappx et de makepri.
 set -euo pipefail
 export LC_ALL=C
 # Git Bash transformerait /d et /p en chemins de fichiers.
@@ -60,16 +60,21 @@ elif [ ${#manquantes[@]} -gt 0 ]; then
 fi
 
 # Les kits Windows ne sont pas dans le PATH : le plus récent qui est installé.
-makeappx=${MAKEAPPX:-$(printf '%s\n' "/c/Program Files (x86)/Windows Kits/10/bin/"*/x64/makeappx.exe | sort -V | tail -n 1)}
-if ! makeappx=$(command -v "$makeappx"); then
-  echo "makeappx introuvable : installez le SDK Windows, ou donnez son chemin dans MAKEAPPX." >&2
-  exit 1
-fi
-# Le script change de dossier plus bas.
-case $makeappx in
-  /* | ?:*) ;;
-  *) makeappx=$PWD/$makeappx ;;
-esac
+outil() { # <nom> <variable qui impose son chemin>
+  local chemin=${!2:-$(printf '%s\n' "/c/Program Files (x86)/Windows Kits/10/bin/"*/x64/"$1".exe | sort -V | tail -n 1)}
+  if ! chemin=$(command -v "$chemin"); then
+    echo "$1 introuvable : installez le SDK Windows, ou donnez son chemin dans $2." >&2
+    return 1
+  fi
+  # Le script change de dossier plus bas.
+  case $chemin in
+    /* | ?:*) ;;
+    *) chemin=$PWD/$chemin ;;
+  esac
+  printf '%s' "$chemin"
+}
+makeappx=$(outil makeappx MAKEAPPX)
+makepri=$(outil makepri MAKEPRI)
 
 echapper() { # <texte>, pour un attribut ou un élément XML
   local texte=${1//&/&amp;}
@@ -98,9 +103,17 @@ for arch in x64 arm64; do
   printf '%s\n' "$manifeste" > "$travail/$arch/AppxManifest.xml"
 done
 
-# Des noms relatifs et sans séparateur : makeappx, programme Windows, ne lit pas les chemins de Git Bash.
+# Ce que resources.pri indexe : les textes par langue, et les images que le manifeste cite. Pas l'application,
+# dont les dossiers fr, de, nl et es seraient pris pour des ressources à traduire.
+mkdir "$travail/ressources"
+cp -R "$ici/Strings" "$ici"/*.png "$travail/ressources/"
+cp "$ici/priconfig.xml" "$travail/"
+
+# Des noms relatifs : makeappx et makepri, programmes Windows, ne lisent pas les chemins de Git Bash.
 cd "$travail"
 for arch in x64 arm64; do
+  "$makepri" new /o /pr ressources /cf priconfig.xml /mn "$arch/AppxManifest.xml" /of "$arch.pri"
+  mv "$arch.pri" "$arch/resources.pri"
   "$makeappx" pack /o /d "$arch" /p "$arch.msix"
   mv "$arch.msix" paquets/
 done

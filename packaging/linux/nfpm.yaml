@@ -7,7 +7,7 @@ version: ${VERSION}
 section: text
 priority: optional
 maintainer: Alexis-VS-CSharp <Alexis-VS-CSharp@users.noreply.github.com>
-description: Censure de PDF, hors ligne
+description: Offline PDF redaction
 homepage: https://github.com/Alexis-VS-CSharp/Persienne
 license: AGPL-3.0
 
