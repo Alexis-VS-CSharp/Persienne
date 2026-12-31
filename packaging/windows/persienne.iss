@@ -27,9 +27,17 @@ UninstallDisplayIcon={app}\Persienne.exe
 SetupIconFile=..\..\src\Persienne.Gui\Persienne.ico
 WizardStyle=modern
 SolidCompression=yes
+; La langue de Windows, l'anglais (la première déclarée) pour toute autre, sans boîte de choix.
+ShowLanguageDialog=no
+; Sinon une mise à jour garderait le français des versions qui ne connaissaient que lui.
+UsePreviousLanguage=no
 
 [Languages]
+Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
+Name: "de"; MessagesFile: "compiler:Languages\German.isl"
+Name: "nl"; MessagesFile: "compiler:Languages\Dutch.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 
 [Tasks]
 Name: "bureau"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked

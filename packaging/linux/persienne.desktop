@@ -1,7 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=Persienne
-Comment=Censurer des PDF, hors ligne
+Comment=Redact PDFs, offline
+Comment[fr]=Censurer des PDF, hors ligne
+Comment[de]=PDF-Dateien offline schwärzen
+Comment[nl]=PDF-bestanden offline zwartlakken
+Comment[es]=Censurar archivos PDF sin conexión
 Exec=persienne
 Icon=persienne
 Terminal=false

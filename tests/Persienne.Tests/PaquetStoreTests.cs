@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Persienne.Tests;
 
-/// <summary>packaging/windows/store/construire.sh, avec un faux makeappx.</summary>
+/// <summary>packaging/windows/store/construire.sh, avec un faux makeappx et un faux makepri.</summary>
 public sealed class PaquetStoreTests : IDisposable
 {
     private static readonly XNamespace Paquet = "http://schemas.microsoft.com/appx/manifest/foundation/windows10";
@@ -59,6 +59,58 @@ public sealed class PaquetStoreTests : IDisposable
     }
 
     [TheorieSousLinux]
+    [InlineData("x64")]
+    [InlineData("arm64")]
+    public async Task The_package_describes_itself_in_five_languages_English_first(string architecture)
+    {
+        var descriptions = new Dictionary<string, string>
+        {
+            ["en-US"] = "Redact a PDF document on your own computer.",
+            ["fr-FR"] = "Censurer un document PDF sur son ordinateur.",
+            ["de-DE"] = "Ein PDF-Dokument auf dem eigenen Computer schwärzen.",
+            ["nl-NL"] = "Een PDF-document op uw eigen computer zwartlakken.",
+            ["es-ES"] = "Censurar un documento PDF en su propio ordenador.",
+        };
+
+        var (code, journal) = await Construire("1.2.3", null, null, null);
+
+        Assert.True(code == 0, journal);
+        var manifeste = Manifeste(architecture);
+        Assert.Equal(
+            descriptions.Keys,
+            manifeste.Element(Paquet + "Resources")!.Elements().Select(r => r.Attribute("Language")!.Value));
+        var visuel = manifeste.Descendants().Single(e => e.Name.LocalName == "VisualElements");
+        Assert.Equal("ms-resource:Description", visuel.Attribute("Description")!.Value);
+
+        // Le paquet embarque le resources.pri que makepri a fait pour son architecture…
+        Assert.Contains("resources.pri", File.ReadAllLines(Path.Combine(_dossier, $"contenu-{architecture}")));
+        Assert.Equal($"pri {architecture}", File.ReadAllText(Path.Combine(_dossier, $"pri-{architecture}")).Trim());
+
+        // … à partir des cinq textes et des images citées par le manifeste.
+        var indexe = Path.Combine(_dossier, $"index-{architecture}");
+        Assert.Equal(
+            descriptions.Keys.Order(),
+            Directory.GetDirectories(Path.Combine(indexe, "Strings")).Select(Path.GetFileName).Order());
+        foreach (var (langue, description) in descriptions)
+        {
+            var textes = XDocument.Load(Path.Combine(indexe, "Strings", langue, "Resources.resw")).Root!;
+            var donnee = textes.Elements("data").Single(d => d.Attribute("name")!.Value == "Description");
+            Assert.Equal(description, donnee.Element("value")!.Value);
+        }
+
+        foreach (var image in new[] { "StoreLogo.png", "Square150x150Logo.png", "Square44x44Logo.png" })
+        {
+            Assert.True(File.Exists(Path.Combine(indexe, image)), image);
+        }
+
+        // Un seul resources.pri pour les cinq langues : pas de section <packaging>, et l'anglais par défaut.
+        var configuration = XDocument.Load(Path.Combine(_dossier, "priconfig.xml")).Root!;
+        Assert.Empty(configuration.Descendants("packaging"));
+        var defaut = configuration.Descendants("qualifier").Single(q => q.Attribute("name")!.Value == "Language");
+        Assert.Equal("en-US", defaut.Attribute("value")!.Value);
+    }
+
+    [TheorieSousLinux]
     [InlineData("1.0.0-beta.2", "1.0.0.0", "suffixe « -beta.2 »")]
     [InlineData("0.4.2", "0.4.2.0", "au moins 1")]
     [InlineData("01.08.009", "1.8.9.0", null)]
@@ -107,6 +159,18 @@ public sealed class PaquetStoreTests : IDisposable
         Assert.False(File.Exists(Path.Combine(_dossier, "appels")), journal);
     }
 
+    private string FauxOutil(string nom, string script)
+    {
+        var chemin = Path.Combine(_dossier, nom);
+        File.WriteAllText(chemin, script.ReplaceLineEndings("\n"));
+        if (!OperatingSystem.IsWindows())
+        {
+            File.SetUnixFileMode(chemin, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        }
+
+        return chemin;
+    }
+
     private XElement Manifeste(string architecture) =>
         XDocument.Load(Path.Combine(_dossier, $"manifeste-{architecture}.xml")).Root!;
 
@@ -114,8 +178,7 @@ public sealed class PaquetStoreTests : IDisposable
         string version, string? identite, string? editeur, string? affiche, string? nom = null)
     {
         // Comme le vrai : pack lit le dossier /d et écrit le paquet /p ; bundle réunit les paquets de /d.
-        var makeappx = Path.Combine(_dossier, "makeappx");
-        File.WriteAllText(makeappx, """
+        var makeappx = FauxOutil("makeappx", """
             #!/usr/bin/env bash
             outil=$(dirname "$0")
             echo "$*" >> "$outil/appels"
@@ -128,15 +191,33 @@ public sealed class PaquetStoreTests : IDisposable
             if [ "$commande" = pack ]; then
               cp "$dossier/AppxManifest.xml" "$outil/manifeste-$dossier.xml"
               ls "$dossier" > "$outil/contenu-$dossier"
+              if [ -f "$dossier/resources.pri" ]; then cp "$dossier/resources.pri" "$outil/pri-$dossier"; fi
             else
               ls "$dossier" > "$outil/lot"
             fi
             echo paquet > "$paquet"
-            """.ReplaceLineEndings("\n"));
-        if (!OperatingSystem.IsWindows())
-        {
-            File.SetUnixFileMode(makeappx, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-        }
+            """);
+        // Comme le vrai : new indexe le dossier /pr selon la configuration /cf et écrit le .pri /of.
+        // Il garde ce qu'il a lu ; le manifeste /mn, dans le dossier de son architecture, doit exister.
+        var makepri = FauxOutil("makepri", """
+            #!/usr/bin/env bash
+            set -e
+            outil=$(dirname "$0")
+            while [ $# -gt 0 ]; do
+              case $1 in
+                /pr) racine=$2; shift ;;
+                /cf) configuration=$2; shift ;;
+                /mn) manifeste=$2; shift ;;
+                /of) sortie=$2; shift ;;
+              esac
+              shift
+            done
+            test -f "$manifeste"
+            arch=$(dirname "$manifeste")
+            cp "$configuration" "$outil/priconfig.xml"
+            cp -R "$racine" "$outil/index-$arch"
+            echo "pri $arch" > "$sortie"
+            """);
 
         var racine = new DirectoryInfo(AppContext.BaseDirectory);
         while (!File.Exists(Path.Combine(racine.FullName, "Persienne.slnx")))
@@ -156,6 +237,7 @@ public sealed class PaquetStoreTests : IDisposable
         lancement.ArgumentList.Add(version);
         lancement.ArgumentList.Add(Path.Combine(_dossier, "sortie"));
         lancement.Environment["MAKEAPPX"] = makeappx;
+        lancement.Environment["MAKEPRI"] = makepri;
         foreach (var (variable, valeur) in new[]
         {
             ("STORE_IDENTITE", identite), ("STORE_EDITEUR", editeur), ("STORE_EDITEUR_AFFICHE", affiche), ("STORE_NOM", nom),
