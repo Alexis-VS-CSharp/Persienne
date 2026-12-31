@@ -1,4 +1,7 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using Persienne.Ia;
 using Xunit;
 
 namespace Persienne.Tests;
@@ -43,6 +46,23 @@ public sealed class GuideStoreTests
             Assert.Contains($"({langue})** — **Description**", guide);
             Assert.Contains($"({langue})** — **Additional license terms**", guide);
         });
+    }
+
+    // Les testeurs de Microsoft lisent l'anglais : la note cite les libellés qu'ils verront à l'écran.
+    [Theory]
+    [MemberData(nameof(Guides))]
+    public void Each_guide_quotes_the_english_labels_to_the_store_tester(string document)
+    {
+        var note = Regex.Match(Lire(document), @"```text\r?\n(No account needed\..*?)```", RegexOptions.Singleline).Groups[1].Value;
+        var taille = (ModeleIa.Taille / 1_000_000).ToString(CultureInfo.InvariantCulture);
+        var libelles = XDocument.Parse(Lire("src", "Persienne.Gui", "Textes.resx")).Root!.Elements("data")
+            .Select(d => d.Element("value")!.Value.Replace("{0}", taille)).ToHashSet();
+        var cites = Regex.Matches(note, "\"([^\"]+)\"").Select(m => m.Groups[1].Value).ToList();
+
+        Assert.NotEmpty(cites);
+        Assert.All(cites, cite => Assert.Contains(cite, libelles));
+        Assert.Contains($"{taille} MB AI model", note);
+        Assert.Contains("follows the Windows display language", note);
     }
 
     [Theory]
