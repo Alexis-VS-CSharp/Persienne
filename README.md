@@ -1,333 +1,325 @@
+English | [Français](README.fr.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Español](README.es.md)
+
 # Persienne
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/persienne-fr-dark.png">
-    <img alt="Persienne : censurez vos PDF pour de bon. Traitement local, logiciel libre." src="docs/images/persienne-fr-light.png" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/persienne-en-dark.png">
+    <img alt="Persienne: redact your PDFs for good. Local processing, free software." src="docs/images/persienne-en-light.png" width="100%">
   </picture>
 </p>
 
-Persienne censure un fichier PDF sur votre ordinateur. Vous choisissez ce qui doit disparaître,
-et Persienne écrit une **copie** dans laquelle ce qui se trouve sous les carrés noirs est retiré
-pour de bon : ce n'est pas un simple dessin posé par-dessus. **Votre fichier d'origine n'est
-jamais modifié.**
+Persienne redacts a PDF file on your computer. You choose what must disappear, and Persienne
+writes a **copy** in which what lies under the black boxes is removed for good: it is not just a
+drawing placed on top. **Your original file is never modified.**
 
-![Masquer n'est pas supprimer : sous un simple cache noir, le nom « Camille Verdelais » se retrouve encore ; dans la copie censurée, il n'y est plus.](docs/images/comparaison-fr.png)
+![Hiding is not removing: under a simple black cover, the name “Camille Verdelais” can still be found; in the redacted copy, it is gone.](docs/images/comparaison-en.png)
 
-## Télécharger Persienne
+## Download Persienne
 
-**Sous Windows, une voie sans avertissement se prépare : le Microsoft Store.** Elle n'est pas
-encore disponible ; voyez [Depuis le Microsoft Store](#depuis-le-microsoft-store). En attendant,
-utilisez les fichiers ci-dessous.
+**On Windows, a way without warnings is on its way: the Microsoft Store.** It is not available
+yet; see [From the Microsoft Store](#from-the-microsoft-store). In the meantime, use the files
+below.
 
-Ouvrez la page des versions : <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
-Si la page est introuvable, connectez-vous à GitHub avec un compte qui a accès à ce dépôt. Si
-elle ne propose encore aucune version, voyez [Publier une nouvelle version](#publier-une-nouvelle-version).
+Open the releases page: <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
+If the page cannot be found, sign in to GitHub with an account that has access to this
+repository. If it does not offer any version yet, see [Publish a new version](#publish-a-new-version).
 
-Sous la version la plus récente, cliquez sur **un seul** fichier, celui de votre ordinateur :
+Under the most recent version, click **a single** file, the one for your computer:
 
-| Votre ordinateur | Fichier à télécharger |
+| Your computer | File to download |
 |---|---|
-| Windows, processeur x64 (AMD64 : Intel ou AMD) | **Persienne-windows-x64-setup.exe** (conseillé) ou **Persienne-windows-x64.zip** |
-| Windows, processeur ARM64 | **Persienne-windows-arm64-setup.exe** (conseillé) ou **Persienne-windows-arm64.zip** |
-| Linux, Debian ou Ubuntu (x64) | **Persienne-linux-x64.deb** |
+| Windows, x64 processor (AMD64: Intel or AMD) | **Persienne-windows-x64-setup.exe** (recommended) or **Persienne-windows-x64.zip** |
+| Windows, ARM64 processor | **Persienne-windows-arm64-setup.exe** (recommended) or **Persienne-windows-arm64.zip** |
+| Linux, Debian or Ubuntu (x64) | **Persienne-linux-x64.deb** |
 | Linux, Fedora (x64) | **Persienne-linux-x64.rpm** |
-| Autre distribution Linux (x64) | **Persienne-linux-x64.AppImage** |
-| Linux, Debian ou Ubuntu (ARM64) | **Persienne-linux-arm64.deb** |
+| Other Linux distribution (x64) | **Persienne-linux-x64.AppImage** |
+| Linux, Debian or Ubuntu (ARM64) | **Persienne-linux-arm64.deb** |
 | Linux, Fedora (ARM64) | **Persienne-linux-arm64.rpm** |
-| Autre distribution Linux (ARM64) | **Persienne-linux-arm64.AppImage** |
+| Other Linux distribution (ARM64) | **Persienne-linux-arm64.AppImage** |
 
-Aucun de ces fichiers n'est signé (Persienne n'a pas de certificat d'éditeur).
+None of these files is signed (Persienne has no publisher certificate).
 
-## Installer sur Windows
+## Install on Windows
 
-Il vous faut un PC sous Windows 64 bits. Pour savoir quel processeur il a, ouvrez
-**Paramètres**, **Système**, **Informations système** (ou **À propos de**), et lisez la ligne
-**Type du système** :
+You need a PC running 64-bit Windows. To find out which processor it has, open
+**Settings**, **System**, **About**, and read the **System type** line:
 
-- « processeur x64 » (aussi appelé AMD64) : prenez un fichier **x64** ;
-- « processeur ARM » (« basé sur ARM ») : prenez un fichier **arm64**.
+- “x64-based processor” (also called AMD64): take an **x64** file;
+- “ARM-based processor”: take an **arm64** file.
 
-### Depuis le Microsoft Store
+### From the Microsoft Store
 
-**Une fois Persienne accepté sur le Store**, vous pourrez l'installer depuis l'application
-**Microsoft Store** de Windows (Windows 10 version 1809 au minimum) :
+**Once Persienne is accepted** on the Store, you will be able to install it from the
+**Microsoft Store** app in Windows (Windows 10 version 1809 at least):
 
-- sans l'écran « Windows a protégé votre ordinateur », car Microsoft signe l'application ;
-- le Store choisira la version adaptée à votre processeur et mettra Persienne à jour ;
-- désinstaller cette version pourra **supprimer aussi le modèle d'IA** téléchargé, qu'il faudrait
-  alors télécharger de nouveau après une réinstallation (ce comportement n'a pas été vérifié).
+- without the “Windows protected your PC” screen, because Microsoft signs the application;
+- the Store will choose the version suited to your processor and will update Persienne;
+- uninstalling this version may **also delete the downloaded AI model**, which you would then
+  have to download again after reinstalling (this behaviour has not been checked).
 
-Les consignes qui suivent concernent les fichiers téléchargés depuis GitHub.
+The instructions that follow are about the files downloaded from GitHub.
 
-### Avec l'installeur (conseillé)
+### With the installer (recommended)
 
-1. Téléchargez **Persienne-windows-x64-setup.exe** ou **Persienne-windows-arm64-setup.exe**.
-2. Dans votre dossier « Téléchargements », double-cliquez sur le fichier. Si Windows affiche
-   « Windows a protégé votre ordinateur », c'est attendu : cliquez sur
-   **Informations complémentaires**, puis sur **Exécuter quand même**.
-3. Si vous voulez un raccourci sur le Bureau, cochez **Créer une icône sur le Bureau**.
-   Cliquez sur **Suivant**, puis sur **Installer**, puis sur **Terminer**.
-4. Ouvrez **Persienne** depuis le menu Démarrer.
+1. Download **Persienne-windows-x64-setup.exe** or **Persienne-windows-arm64-setup.exe**.
+2. In your “Downloads” folder, double-click the file. If Windows shows
+   “Windows protected your PC”, this is expected: click
+   **More info**, then **Run anyway**.
+3. If you want a shortcut on the desktop, tick **Create a desktop shortcut**.
+   Click **Next**, then **Install**, then **Finish**.
+4. Open **Persienne** from the Start menu.
 
-L'installation se fait pour votre compte seulement, sans droits d'administrateur.
+The installation is for your account only, without administrator rights.
 
-**Mettre à jour.** Persienne ne se met pas à jour tout seul. Fermez-le, téléchargez le nouvel
-installeur et lancez-le : il remplace l'ancienne version, sans rien désinstaller avant.
+**Update.** Persienne does not update itself. Close it, download the new installer and run it: it
+replaces the old version, with nothing to uninstall first.
 
-**Désinstaller.** Fermez Persienne, ouvrez **Paramètres**, **Applications**, puis
-**Applications installées** (ou **Applications et fonctionnalités**), et désinstallez
-**Persienne** (affiché avec son numéro de version). Le modèle d'IA reste sur le PC : voir
-[Supprimer le modèle d'IA sous Windows](#supprimer-le-modèle-dia-sous-windows).
+**Uninstall.** Close Persienne, open **Settings**, **Apps**, then
+**Installed apps** (or **Apps & features**), and uninstall
+**Persienne** (shown with its version number). The AI model stays on the PC: see
+[Delete the AI model on Windows](#delete-the-ai-model-on-windows).
 
-### Sans installer, avec le zip
+### Without installing, with the zip
 
-1. Téléchargez **Persienne-windows-x64.zip** ou **Persienne-windows-arm64.zip**.
-2. Dans votre dossier « Téléchargements », faites un clic droit sur le fichier, puis
-   **Extraire tout…**, et choisissez où ranger Persienne. N'ouvrez pas le programme depuis
-   l'intérieur du zip : il a besoin de tous les fichiers extraits.
-3. Ouvrez le dossier extrait et double-cliquez sur **Persienne.exe**. Il se trouve au milieu de
-   nombreux autres fichiers, qui doivent rester avec lui. Windows peut masquer la fin du nom :
-   cherchez alors « Persienne », de type « Application ».
-4. Au premier lancement, si Windows affiche « Windows a protégé votre ordinateur », cliquez sur
-   **Informations complémentaires**, puis sur **Exécuter quand même**.
+1. Download **Persienne-windows-x64.zip** or **Persienne-windows-arm64.zip**.
+2. In your “Downloads” folder, right-click the file, then
+   **Extract All…**, and choose where to put Persienne. Do not open the program from inside the
+   zip: it needs all the extracted files.
+3. Open the extracted folder and double-click **Persienne.exe**. It sits among many other files,
+   which must stay with it. Windows may hide the end of the name: in that case look for
+   “Persienne”, of type “Application”.
+4. On first launch, if Windows shows “Windows protected your PC”, click
+   **More info**, then **Run anyway**.
 
-Il n'y a rien d'autre à installer. Pour retrouver Persienne facilement, faites un clic droit sur
-**Persienne.exe** et créez un raccourci sur le Bureau, ou épinglez-le au menu Démarrer.
+There is nothing else to install. To find Persienne again easily, right-click
+**Persienne.exe** and create a shortcut on the desktop, or pin it to the Start menu.
 
-**Mettre à jour.** Téléchargez le nouveau zip, extrayez-le dans un nouveau dossier, puis
-supprimez l'ancien (et refaites votre raccourci). Le modèle d'IA déjà téléchargé est rangé à
-part et reste en place.
+**Update.** Download the new zip, extract it into a new folder, then delete the old one (and
+create your shortcut again). The AI model already downloaded is stored separately and stays in
+place.
 
-**Désinstaller.** Supprimez le dossier où vous avez extrait Persienne, et votre raccourci. Le
-modèle d'IA reste sur le PC.
+**Uninstall.** Delete the folder where you extracted Persienne, and your shortcut. The AI model
+stays on the PC.
 
-### Supprimer le modèle d'IA sous Windows
+### Delete the AI model on Windows
 
-Collez `%LOCALAPPDATA%` dans la barre d'adresse de l'Explorateur de fichiers, appuyez sur
-Entrée, puis supprimez le dossier `Persienne`.
+Paste `%LOCALAPPDATA%` into the address bar of File Explorer, press Enter, then delete the
+`Persienne` folder.
 
-## Installer sur Linux
+## Install on Linux
 
-Il vous faut un ordinateur à processeur x64 (Intel ou AMD) ou ARM 64 bits (ARM64), avec un
-bureau graphique et la bibliothèque système glibc en version 2.28 au minimum (la commande
-`ldd --version` affiche la vôtre). Les distributions sans glibc, comme Alpine, ne conviennent
-pas.
+You need a computer with an x64 (Intel or AMD) or 64-bit ARM (ARM64) processor, with a graphical
+desktop and the glibc system library in version 2.28 at least (the `ldd --version` command shows
+yours). Distributions without glibc, such as Alpine, are not suitable.
 
-Pour savoir quel processeur vous avez, ouvrez un terminal et lancez `uname -m` :
+To find out which processor you have, open a terminal and run `uname -m`:
 
-- `x86_64` : prenez un fichier **x64** ;
-- `aarch64` : prenez un fichier **arm64**.
+- `x86_64`: take an **x64** file;
+- `aarch64`: take an **arm64** file.
 
-Les processeurs ARM 32 bits (réponse `armv7l`, par exemple) ne sont pas pris en charge.
+32-bit ARM processors (answer `armv7l`, for example) are not supported.
 
-Les paquets ne sont pas signés, et il n'y a pas de dépôt en ligne : votre gestionnaire de mises
-à jour ne proposera jamais de nouvelle version de Persienne.
+The packages are not signed, and there is no online repository: your update manager will never
+offer a new version of Persienne.
 
-**Une limite propre à Linux : on ne peut pas glisser un PDF dans la fenêtre.** L'écran
-d'accueil y affiche « Ouvrez un PDF » : utilisez le bouton **Ouvrir un PDF…** ou
-**Ouvrir…**.
+**A limitation specific to Linux: you cannot drag a PDF into the window.** The welcome screen
+there says “Open a PDF”: use the **Open a PDF…** or **Open…** button.
 
-### Debian et Ubuntu (.deb)
+### Debian and Ubuntu (.deb)
 
-Ouvrez un terminal dans le dossier où se trouve le fichier téléchargé, puis lancez :
+Open a terminal in the folder where the downloaded file is, then run:
 
 ```sh
-sudo apt install ./Persienne-linux-x64.deb      # processeur x64
-sudo apt install ./Persienne-linux-arm64.deb    # processeur ARM64
+sudo apt install ./Persienne-linux-x64.deb      # x64 processor
+sudo apt install ./Persienne-linux-arm64.deb    # ARM64 processor
 ```
 
-Lancez seulement la ligne qui correspond à votre processeur.
+Run only the line that matches your processor.
 
-Ouvrez ensuite **Persienne** depuis le menu des applications.
+Then open **Persienne** from the applications menu.
 
-- **Mettre à jour** : téléchargez le nouveau fichier et relancez la même commande.
-- **Désinstaller** : `sudo apt remove persienne`
+- **Update**: download the new file and run the same command again.
+- **Uninstall**: `sudo apt remove persienne`
 
 ### Fedora (.rpm)
 
-Ouvrez un terminal dans le dossier où se trouve le fichier téléchargé, puis lancez :
+Open a terminal in the folder where the downloaded file is, then run:
 
 ```sh
-sudo dnf install ./Persienne-linux-x64.rpm      # processeur x64
-sudo dnf install ./Persienne-linux-arm64.rpm    # processeur ARM64
+sudo dnf install ./Persienne-linux-x64.rpm      # x64 processor
+sudo dnf install ./Persienne-linux-arm64.rpm    # ARM64 processor
 ```
 
-Lancez seulement la ligne qui correspond à votre processeur.
+Run only the line that matches your processor.
 
-Utilisez bien `dnf` : les Fedora récentes refusent ce paquet non signé avec `rpm -i`. Ouvrez
-ensuite **Persienne** depuis le menu des applications.
+Be sure to use `dnf`: recent Fedora releases refuse this unsigned package with `rpm -i`. Then
+open **Persienne** from the applications menu.
 
-- **Mettre à jour** : téléchargez le nouveau fichier et relancez la même commande.
-- **Désinstaller** : `sudo dnf remove persienne`
+- **Update**: download the new file and run the same command again.
+- **Uninstall**: `sudo dnf remove persienne`
 
-### Autres distributions (.AppImage)
+### Other distributions (.AppImage)
 
-L'AppImage est un seul fichier, qui ne s'installe pas.
+The AppImage is a single file, which does not get installed.
 
-1. Rangez **Persienne-linux-x64.AppImage** (ou **Persienne-linux-arm64.AppImage**) où vous
-   voulez.
-2. Rendez-le exécutable : clic droit, **Propriétés**, puis l'option qui autorise à l'exécuter
-   comme un programme (son nom varie selon le bureau). Ou, dans un terminal ouvert dans son
-   dossier : `chmod +x Persienne-linux-x64.AppImage`, ou
+1. Put **Persienne-linux-x64.AppImage** (or **Persienne-linux-arm64.AppImage**) wherever you
+   like.
+2. Make it executable: right-click, **Properties**, then the option that allows running it as a
+   program (its name varies with the desktop). Or, in a terminal opened in its folder:
+   `chmod +x Persienne-linux-x64.AppImage`, or
    `chmod +x Persienne-linux-arm64.AppImage`
-3. Double-cliquez dessus, ou lancez `./Persienne-linux-x64.AppImage`, ou
+3. Double-click it, or run `./Persienne-linux-x64.AppImage`, or
    `./Persienne-linux-arm64.AppImage`.
 
-L'AppImage n'installe pas ce qui manque au système. Elle a besoin :
+The AppImage does not install what is missing from the system. It needs:
 
-- des bibliothèques qu'un bureau Debian ou Ubuntu possède d'ordinaire (affichage X11, OpenGL,
-  fontconfig, ICU, OpenSSL, certificats) ;
-- de FUSE (la commande `fusermount` ou `fusermount3`). Sans lui, lancez
-  `./Persienne-linux-x64.AppImage --appimage-extract-and-run`, ou
+- the libraries that a Debian or Ubuntu desktop usually has (X11 display, OpenGL, fontconfig,
+  ICU, OpenSSL, certificates);
+- FUSE (the `fusermount` or `fusermount3` command). Without it, run
+  `./Persienne-linux-x64.AppImage --appimage-extract-and-run`, or
   `./Persienne-linux-arm64.AppImage --appimage-extract-and-run`.
 
-Elle n'ajoute rien au menu des applications.
+It adds nothing to the applications menu.
 
-- **Mettre à jour** : remplacez le fichier par le nouveau, et rendez-le à son tour exécutable.
-- **Désinstaller** : supprimez le fichier.
+- **Update**: replace the file with the new one, and make it executable in turn.
+- **Uninstall**: delete the file.
 
-### Supprimer le modèle d'IA sous Linux
+### Delete the AI model on Linux
 
-La désinstallation laisse le modèle d'IA en place. Pour le supprimer, effacez le dossier
-`~/.local/share/Persienne` (dans votre dossier personnel ; `.local` est un dossier caché, que
-Ctrl+H affiche dans la plupart des gestionnaires de fichiers).
+Uninstalling leaves the AI model in place. To delete it, erase the
+`~/.local/share/Persienne` folder (in your home folder; `.local` is a hidden folder, which
+Ctrl+H shows in most file managers).
 
-## Le modèle d'IA (à télécharger une fois)
+## The AI model (to download once)
 
-Pour trouver les noms de personnes et les adresses, Persienne utilise un modèle d'IA qui n'est dans
-aucun des fichiers à télécharger. L'application vous guide :
+To find people's names and addresses, Persienne uses an AI model that is in none of the files to
+download. The application guides you:
 
-1. Ouvrez un PDF, puis cliquez sur **Détecter les noms et adresses**.
-2. La première fois, une fenêtre demande votre accord. Cliquez sur **Télécharger**
-   (ou sur **Pas maintenant** pour renoncer).
-3. Environ **476 Mo** sont téléchargés depuis le site huggingface.co, **une seule fois**. Une
-   barre montre la progression. Le bouton **Interrompre** arrête tout ; un téléchargement
-   interrompu repart de zéro la fois suivante.
+1. Open a PDF, then click **Detect names and addresses**.
+2. The first time, a window asks for your agreement. Click **Download (476 MB)**
+   (or **Not now** to give up).
+3. About **476 MB** are downloaded from the huggingface.co site, **only once**. A bar shows the
+   progress. The **Stop** button stops everything; an interrupted download starts again from
+   scratch the next time.
 
-**Vos documents ne sont jamais envoyés** : la détection se fait entièrement sur votre
-ordinateur. Ce téléchargement est le seul moment où Persienne utilise Internet ; ensuite, tout
-fonctionne hors ligne.
+**Your documents are never sent**: detection happens entirely on your computer. This download is
+the only time Persienne uses the Internet; after that, everything works offline.
 
-## Censurer un PDF
+## Redact a PDF
 
-![Tout se passe sur votre ordinateur : PDF original, sélection et détection, relecture, copie censurée. L'original reste intact.](docs/images/fonctionnement-fr.png)
+![Everything happens on your computer: original PDF, selection and detection, review, redacted copy. The original stays intact.](docs/images/fonctionnement-en.png)
 
-1. **Ouvrir** : cliquez sur **Ouvrir…** (ou **Ouvrir un PDF…** sur l'écran d'accueil). Sous
-   Windows, vous pouvez aussi glisser le PDF dans la fenêtre ; sous Linux, cela ne fonctionne
-   pas. Un PDF protégé par un mot de passe, ou dont les droits sont restreints, est refusé :
-   enregistrez-en d'abord une copie sans protection.
-2. **Marquer ce qui doit disparaître**, avec une ou plusieurs de ces méthodes :
-   - **Texte** : faites glisser la souris sur le texte, comme dans un traitement
-     de texte.
-   - **Rectangle** : tracez un cadre sur n'importe quelle partie de la page (photo, signature,
-     tampon, page scannée).
-   - Chercher un mot : saisissez-le dans la case « Mot à censurer », puis cliquez sur
-     **Chercher**. Toutes les occurrences en mots entiers sont trouvées, avec ou sans
-     majuscules et accents.
-   - **Repérer les données sensibles** : e-mails, téléphones, IBAN, cartes bancaires, numéros
-     de sécurité sociale, SIREN et SIRET.
-   - **Détecter les noms et adresses** : par l'IA (voir ci-dessus).
-3. **Relire la liste**, à droite. Cliquez sur une ligne pour voir l'endroit dans la page. Une
-   ligne cochée sera censurée ; décochez-la pour garder le passage. La corbeille (ou la touche
-   Suppr) retire la ligne choisie. Les flèches **Annuler** (Ctrl+Z) et **Rétablir** (Ctrl+Y)
-   reviennent sur vos actions. **Toutes**, **À censurer** et **Refusées** filtrent la liste sans
-   rien changer à la censure. **Tout refuser** décoche tous
-   les résultats trouvés automatiquement, **Tout rétablir** les coche de nouveau ; vos tracés à
-   la main ne changent pas.
-4. **Après une détection par IA, la relecture est obligatoire** : relisez la liste, ajoutez ce
-   qui manque, puis cliquez sur **Valider la relecture**. L'export reste bloqué tant que ce
-   n'est pas fait, et tout changement de la liste demande une nouvelle validation.
-5. **Exporter** : cliquez sur **Exporter la copie censurée…** et choisissez où l'enregistrer. Le
-   nom proposé est celui de l'original suivi de « -censure ». Persienne relit la copie avant de la
-   garder ; s'il reste du contenu sous un carré noir, aucune copie n'est écrite.
-6. **Vérifier** : ouvrez la copie et relisez-la en entier avant de la diffuser.
+1. **Open**: click **Open…** (or **Open a PDF…** on the welcome screen). On Windows, you can
+   also drag the PDF into the window; on Linux, this does not work. A PDF protected by a
+   password, or whose permissions are restricted, is refused: first save a copy of it without
+   protection.
+2. **Mark what must disappear**, with one or more of these methods:
+   - **Text**: drag the mouse over the text, as in a word processor.
+   - **Rectangle**: draw a frame over any part of the page (photo, signature, stamp, scanned
+     page).
+   - Search for a word: type it in the “Word to redact” box, then click
+     **Search**. All whole-word occurrences are found, with or without capitals and accents.
+   - **Find sensitive data**: e-mail addresses, phone numbers, IBANs, bank cards, social security
+     numbers, SIREN and SIRET.
+   - **Detect names and addresses**: by the AI (see above).
+3. **Review the list**, on the right. Click a line to see the place on the page. A ticked line
+   will be redacted; untick it to keep the passage. The bin (or the Del key) removes the
+   selected line. The **Undo** (Ctrl+Z) and **Redo** (Ctrl+Y) arrows go back over your actions.
+   **All**, **To redact** and **Rejected** filter the list without changing anything in the
+   redaction. **Reject all** unticks all the results found automatically, **Restore all** ticks
+   them again; the areas you drew by hand do not change.
+4. **After an AI detection, the review is mandatory**: check the list, add what is missing, then
+   click **Confirm review**. Export stays blocked until this is done, and any change to the list
+   requires confirming again.
+5. **Export**: click **Export redacted copy…** and choose where to save it. The suggested name is
+   that of the original followed by “-redacted”. Persienne reads the copy back before keeping it;
+   if any content remains under a black box, no copy is written.
+6. **Check**: open the copy and read it all again before sharing it.
 
-Sous la page, une barre flottante permet de changer de page et de taille d'affichage. À gauche,
-les miniatures mènent à chaque page et montrent en noir ce qui sera censuré.
+Under the page, a floating bar lets you change page and display size. On the left, the thumbnails
+lead to each page and show in black what will be redacted.
 
-En haut à droite, le bouton rond **Thème** change les couleurs de la fenêtre : **Clair** ou
-**Sombre**, et six jeux de couleurs (**Bleu volet**, celui de départ, **Olivier**, **Glycine**,
-**Rouge basque**, **Ardoise** et **Contraste élevé**). Votre choix est retenu au prochain
-lancement. Les pages du document restent blanches.
+At the top right, the round **Theme** button changes the colours of the window: **Light** or
+**Dark**, and six colour sets (**Shutter blue**, the starting one, **Olive**, **Wisteria**,
+**Basque red**, **Slate** and **High contrast**). Your choice is remembered at the next launch.
+The pages of the document stay white.
 
-Persienne n'enregistre pas votre travail en cours : la liste des zones est perdue à la fermeture.
-S'il reste des zones non exportées, il vous demande avant (**Abandonner les zones** ou
-**Revenir au document**).
+Persienne does not save your work in progress: the list of areas is lost on closing. If some
+areas have not been exported, it asks you first (**Discard the areas** or
+**Back to the document**).
 
-## Les limites à connaître
+## Limitations to know
 
-- **L'IA peut oublier des noms ou des adresses**, et en proposer à tort. Elle ne cherche rien
-  d'autre (ni dates de naissance, ni numéros de dossier, par exemple).
-- **Le repérage des données sensibles ne reconnaît que la liste ci-dessus**, d'après la forme
-  des numéros, surtout français. Il peut en manquer.
-- **Les images et les pages scannées ne sont pas analysées** : ni la recherche, ni le repérage,
-  ni l'IA n'y voient rien s'il n'y a pas de texte. Censurez-les avec l'outil **Rectangle**.
-- **Seul ce qui est marqué est censuré.** Un nom marqué à un endroit peut rester ailleurs :
-  cherchez-le avec **Chercher**.
-- **Le nom du fichier n'est pas censuré.** S'il contient un nom ou un numéro, changez-le à
-  l'export.
-- Persienne retire de la copie des informations cachées (auteur et autres propriétés du document,
-  commentaires, pièces jointes). En revanche, **les calques masqués, les liens, les signets et
-  les scripts du PDF peuvent rester**, avec leur contenu. Pour un document sensible, vérifiez-les
-  dans votre lecteur PDF.
-- Dans la copie, les champs de formulaire ne sont plus modifiables, et une signature
-  électronique n'est plus valable.
+- **The AI can miss names or addresses**, and suggest some wrongly. It looks for nothing else (no
+  dates of birth or file numbers, for example).
+- **Finding sensitive data only recognises the list above**, from the shape of the numbers,
+  mostly French ones. It can miss some.
+- **Images and scanned pages are not analysed**: neither the search, nor the finding of
+  sensitive data, nor the AI sees anything in them if there is no text. Redact them with the
+  **Rectangle** tool.
+- **Only what is marked is redacted.** A name marked in one place may remain elsewhere: look for
+  it with **Search**.
+- **The file name is not redacted.** If it contains a name or a number, change it when
+  exporting.
+- Persienne removes hidden information from the copy (author and other document properties,
+  comments, attachments). However, **hidden layers, links, bookmarks and scripts of the PDF may
+  remain**, with their content. For a sensitive document, check them in your PDF reader.
+- In the copy, form fields can no longer be edited, and an electronic signature is no longer
+  valid.
 
-## En cas de problème
+## If something goes wrong
 
-- **« Le moteur d'IA (ONNX Runtime) ne se charge pas sur ce système »** : un composant de
-  Windows manque peut-être. Vous pouvez essayer d'installer le « Microsoft Visual C++
-  Redistributable » qui correspond à la version de Persienne installée, puis relancer Persienne :
-  version x64 <https://aka.ms/vs/17/release/vc_redist.x64.exe>, version ARM64
-  <https://aka.ms/vs/17/release/vc_redist.arm64.exe>. Le message affiché donne le bon lien.
-- **« Le modèle n'a pas pu être installé »** : vérifiez votre connexion Internet et l'espace
-  libre sur le disque, puis cliquez de nouveau sur **Détecter les noms et adresses**.
-- **« Le modèle d'IA … ne se charge pas »** : supprimez le dossier indiqué dans le message,
-  puis cliquez de nouveau sur **Détecter les noms et adresses** : Persienne proposera de le
-  télécharger à nouveau.
-- **« Une petite image … n'est couverte qu'en partie »** : agrandissez le rectangle pour
-  couvrir toute l'image.
+- **“The AI engine (ONNX Runtime) cannot be loaded on this system”**: a Windows component may be
+  missing. You can try installing the “Microsoft Visual C++ Redistributable” that matches the
+  installed version of Persienne, then restarting Persienne: x64 version
+  <https://aka.ms/vs/17/release/vc_redist.x64.exe>, ARM64 version
+  <https://aka.ms/vs/17/release/vc_redist.arm64.exe>. The message shown gives the right link.
+- **“The model could not be installed”**: check your Internet connection and the free space on
+  the disk, then click **Detect names and addresses** again.
+- **“The AI model in … cannot be loaded”**: delete the folder named in the message, then click
+  **Detect names and addresses** again: Persienne will offer to download it again.
+- **“A small image … is only partly covered”**: enlarge the rectangle to cover the whole image.
 
-## La ligne de commande
+## The command line
 
-Persienne existe aussi en ligne de commande, pour les personnes habituées au terminal (projet
-`src/Persienne`, aide avec `persienne --help`). Elle **n'est ni dans les zips, ni dans les installeurs,
-ni dans les paquets Linux** : il faut la construire à partir du code source. La commande `persienne`
-installée par le .deb et le .rpm ouvre l'application graphique.
+Persienne also exists as a command line, for people used to the terminal (project
+`src/Persienne`, help with `persienne --help`). It is **in neither the zips, nor the installers,
+nor the Linux packages**: you have to build it from the source code. The `persienne` command
+installed by the .deb and the .rpm opens the graphical application.
 
-## Publier une nouvelle version
+## Publish a new version
 
-Les fichiers à télécharger sont fabriqués par GitHub, à la demande. **C'est nécessaire au moins
-une fois pour que la toute première version existe.**
+The files to download are built by GitHub, on request. **This is needed at least once for the
+very first version to exist.**
 
-1. Sur la page GitHub du dépôt, ouvrez l'onglet **Actions**.
-2. Dans la liste de gauche, choisissez **Publication**.
-3. Cliquez sur **Run workflow**, indiquez un numéro de version jamais utilisé (par exemple
-   `1.0.0`), puis confirmez avec le bouton **Run workflow**.
-4. Quand l'exécution est terminée (coche verte), la version apparaît sur la page des versions,
-   avec ses dix fichiers :
-   - **Persienne-windows-x64-setup.exe** et **Persienne-windows-x64.zip** ;
-   - **Persienne-windows-arm64-setup.exe** et **Persienne-windows-arm64.zip** ;
-   - **Persienne-linux-x64.deb**, **Persienne-linux-x64.rpm** et **Persienne-linux-x64.AppImage** ;
-   - **Persienne-linux-arm64.deb**, **Persienne-linux-arm64.rpm** et
+1. On the GitHub page of the repository, open the **Actions** tab.
+2. In the list on the left, choose **Publication**.
+3. Click **Run workflow**, enter a version number never used before (for example
+   `1.0.0`), then confirm with the **Run workflow** button.
+4. When the run is over (green tick), the version appears on the releases page, with its ten
+   files:
+   - **Persienne-windows-x64-setup.exe** and **Persienne-windows-x64.zip**;
+   - **Persienne-windows-arm64-setup.exe** and **Persienne-windows-arm64.zip**;
+   - **Persienne-linux-x64.deb**, **Persienne-linux-x64.rpm** and **Persienne-linux-x64.AppImage**;
+   - **Persienne-linux-arm64.deb**, **Persienne-linux-arm64.rpm** and
      **Persienne-linux-arm64.AppImage**.
 
-Avant de publier, GitHub installe et démarre les installeurs Windows et les paquets Linux
-(Debian 12, Ubuntu 26.04, Fedora 45, et l'AppImage sur Ubuntu 24.04), ces derniers en x64 sur
-une machine x64 et en arm64 sur une machine ARM64. Si un essai échoue, rien n'est publié.
+Before publishing, GitHub installs and starts the Windows installers and the Linux packages
+(Debian 12, Ubuntu 26.04, Fedora 45, and the AppImage on Ubuntu 24.04), the latter in x64 on an
+x64 machine and in arm64 on an ARM64 machine. If one test fails, nothing is published.
 
-La même exécution fabrique le paquet du Microsoft Store, **store-windows**, qui n'apparaît pas
-sur la page des versions : il se télécharge au bas de la page de l'exécution, puis s'envoie à la
-main au Store. Il est essayé à part (**essai-store**). **Son échec ne bloque pas la version
-GitHub** : vérifiez cet essai avant tout envoi. La marche à suivre est dans le
-[guide du Microsoft Store](GUIDE-STORE.md).
+The same run builds the Microsoft Store package, **store-windows**, which does not appear on the
+releases page: it is downloaded at the bottom of the run's page, then sent to the Store by hand.
+It is tested separately (**essai-store**). **Its failure does not block the GitHub release**:
+check this test before sending anything. The procedure is in the
+[Microsoft Store guide](GUIDE-STORE.md).
 
-## Confidentialité
+## Privacy
 
-Persienne traite vos documents sur votre ordinateur. Le détail est dans la
-[politique de confidentialité](CONFIDENTIALITE.md).
+Persienne processes your documents on your computer. The details are in the
+[privacy policy](CONFIDENTIALITE.md).
 
 ## Licence
 
-Persienne est distribué sous licence [GNU AGPL, version 3](LICENSE).
+Persienne is distributed under the [GNU AGPL, version 3](LICENSE) licence.
