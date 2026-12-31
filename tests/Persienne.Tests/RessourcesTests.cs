@@ -56,6 +56,7 @@ public sealed class RessourcesTests
     /// <summary>Une clé mal tapée dans un message d'erreur rare ne se verrait qu'à l'exécution.</summary>
     [Theory]
     [InlineData("Persienne.Core")]
+    [InlineData("Persienne")]
     [InlineData("Persienne.Ia")]
     public void Every_key_read_by_the_code_exists(string projet)
     {

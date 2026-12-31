@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Aide" xml:space="preserve">
+    <value>Persienne censura un PDF: lo que queda bajo los recuadros negros se elimina de la copia.
+El archivo original nunca se modifica.
+
+Uso:
+  persienne censurer &lt;entrada.pdf&gt; -o &lt;salida.pdf&gt; [opciones]
+      Escribe una copia censurada. Opciones, combinables (al menos una):
+        --mot &lt;texto&gt;   todas las apariciones de la palabra entera (repetible)
+        --auto          los datos sensibles: correos electrónicos, teléfonos, IBAN, tarjetas,
+                        números franceses de la seguridad social, SIREN y SIRET
+        --zone página,x,y,ancho,alto
+                        un rectángulo, en puntos, con origen arriba a la izquierda (repetible).
+                        La única forma de censurar una página escaneada.
+        --plan &lt;plan.json&gt;
+                        las propuestas aceptadas de un plan revisado
+  persienne detecter &lt;entrada.pdf&gt; [--mot &lt;texto&gt;] [--auto] [--ia] -o &lt;plan.json&gt;
+      Escribe las propuestas en un plan para revisar, sin censurar nada.
+      --ia propone los nombres y las direcciones.
+      En el plan, ponga "accepte": false para rechazar una propuesta. Para añadir una zona:
+        { "zones": [ { "page": 1, "rectangle": { "x": 50, "y": 60, "largeur": 120, "hauteur": 14 } } ] }
+  persienne modele installer
+      Descarga el modelo de IA (una sola vez). Después todo funciona sin conexión.
+
+«censurer» no tiene la opción --ia: las propuestas de la IA pasan siempre por el plan,
+que usted revisa antes de «censurer --plan».</value>
+  </data>
+  <data name="VoirAide" xml:space="preserve">
+    <value>Ayuda: «persienne --help».</value>
+  </data>
+  <data name="CommandeNonReconnue" xml:space="preserve">
+    <value>Orden no reconocida: «{0}».</value>
+  </data>
+  <data name="OptionNonReconnue" xml:space="preserve">
+    <value>Opción no reconocida: «{0}».</value>
+  </data>
+  <data name="IaRefusee" xml:space="preserve">
+    <value>«censurer» no admite --ia: las propuestas de la IA deben revisarse. Ejecute «persienne detecter &lt;documento.pdf&gt; --ia -o &lt;plan.json&gt;», revise el plan y después «censurer --plan».</value>
+  </data>
+  <data name="DejaInstalle" xml:space="preserve">
+    <value>El modelo ya está instalado en «{0}».</value>
+  </data>
+  <data name="Telechargement" xml:space="preserve">
+    <value>Descargando el modelo ({0} MB)…</value>
+  </data>
+  <data name="Progression" xml:space="preserve">
+    <value>  {0} %</value>
+  </data>
+  <data name="Installe" xml:space="preserve">
+    <value>Modelo instalado en «{0}».</value>
+  </data>
+  <data name="QuoiCensurer" xml:space="preserve">
+    <value>Nada indica qué censurar: añada --mot, --auto, --zone o --plan.</value>
+  </data>
+  <data name="QuoiDetecter" xml:space="preserve">
+    <value>Nada indica qué detectar: añada --mot, --auto o --ia.</value>
+  </data>
+  <data name="CopieEcrite" xml:space="preserve">
+    <value>Copia censurada escrita en «{0}» ({1} zona(s)).</value>
+  </data>
+  <data name="PlanJson" xml:space="preserve">
+    <value>«{0}»: el plan es un archivo JSON, póngale un nombre terminado en .json.</value>
+  </data>
+  <data name="PropositionsEcrites" xml:space="preserve">
+    <value>{0} propuesta(s) escrita(s) en «{1}». Revise este plan: la detección puede omitir cosas o equivocarse.</value>
+  </data>
+  <data name="Introuvable" xml:space="preserve">
+    <value>Atención: «{0}» no se encuentra en el texto del documento.</value>
+  </data>
+  <data name="RienACensurer" xml:space="preserve">
+    <value>No hay nada que censurar: no se ha escrito ningún archivo. En una página escaneada, sin texto, use --zone.</value>
+  </data>
+  <data name="ValeurManquante" xml:space="preserve">
+    <value>Falta un valor después de «{0}».</value>
+  </data>
+  <data name="UneSortie" xml:space="preserve">
+    <value>Solo se permite un archivo de salida (-o).</value>
+  </data>
+  <data name="UnPlan" xml:space="preserve">
+    <value>Solo se permite un plan (--plan).</value>
+  </data>
+  <data name="UnDocument" xml:space="preserve">
+    <value>Un solo documento a la vez: «{0}» sobra.</value>
+  </data>
+  <data name="DocumentManquant" xml:space="preserve">
+    <value>Falta el documento PDF que hay que leer.</value>
+  </data>
+  <data name="SortieManquante" xml:space="preserve">
+    <value>Falta el archivo que hay que escribir: añada «-o &lt;archivo&gt;».</value>
+  </data>
+  <data name="NomPlanManquant" xml:space="preserve">
+    <value>Falta el nombre del plan después de «--plan».</value>
+  </data>
+  <data name="ZoneIllisible" xml:space="preserve">
+    <value>Zona ilegible: «{0}». Escriba página,x,y,ancho,alto (por ejemplo 1,50,60,120,14.5).</value>
+  </data>
+</root>

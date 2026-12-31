@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Aide" xml:space="preserve">
+    <value>Persienne schwärzt eine PDF-Datei: Was unter den schwarzen Kästen liegt, wird aus der Kopie entfernt.
+Die Originaldatei wird nie verändert.
+
+Verwendung:
+  persienne censurer &lt;eingabe.pdf&gt; -o &lt;ausgabe.pdf&gt; [Optionen]
+      Schreibt eine geschwärzte Kopie. Optionen, kombinierbar (mindestens eine):
+        --mot &lt;Text&gt;    alle Vorkommen des ganzen Wortes (wiederholbar)
+        --auto          sensible Daten: E-Mail-Adressen, Telefonnummern, IBANs, Karten,
+                        französische Sozialversicherungs-, SIREN- und SIRET-Nummern
+        --zone Seite,x,y,Breite,Höhe
+                        ein Rechteck, in Punkt, Ursprung oben links (wiederholbar).
+                        Die einzige Möglichkeit, eine gescannte Seite zu schwärzen.
+        --plan &lt;plan.json&gt;
+                        die angenommenen Vorschläge eines geprüften Plans
+  persienne detecter &lt;eingabe.pdf&gt; [--mot &lt;Text&gt;] [--auto] [--ia] -o &lt;plan.json&gt;
+      Schreibt die Vorschläge in einen Plan, den Sie prüfen, ohne etwas zu schwärzen.
+      --ia schlägt Namen und Adressen vor.
+      Setzen Sie im Plan "accepte": false, um einen Vorschlag abzulehnen. Um einen Bereich hinzuzufügen:
+        { "zones": [ { "page": 1, "rectangle": { "x": 50, "y": 60, "largeur": 120, "hauteur": 14 } } ] }
+  persienne modele installer
+      Lädt das KI-Modell herunter (nur einmal). Danach funktioniert alles offline.
+
+„censurer“ hat keine Option --ia: Die Vorschläge der KI laufen immer über den Plan,
+den Sie vor „censurer --plan“ prüfen.</value>
+  </data>
+  <data name="VoirAide" xml:space="preserve">
+    <value>Hilfe: „persienne --help“.</value>
+  </data>
+  <data name="CommandeNonReconnue" xml:space="preserve">
+    <value>Unbekannter Befehl: „{0}“.</value>
+  </data>
+  <data name="OptionNonReconnue" xml:space="preserve">
+    <value>Unbekannte Option: „{0}“.</value>
+  </data>
+  <data name="IaRefusee" xml:space="preserve">
+    <value>„censurer“ akzeptiert --ia nicht: Die Vorschläge der KI müssen geprüft werden. Führen Sie „persienne detecter &lt;dokument.pdf&gt; --ia -o &lt;plan.json&gt;“ aus, prüfen Sie den Plan und dann „censurer --plan“.</value>
+  </data>
+  <data name="DejaInstalle" xml:space="preserve">
+    <value>Das Modell ist bereits in „{0}“ installiert.</value>
+  </data>
+  <data name="Telechargement" xml:space="preserve">
+    <value>Das Modell wird heruntergeladen ({0} MB)…</value>
+  </data>
+  <data name="Progression" xml:space="preserve">
+    <value>  {0} %</value>
+  </data>
+  <data name="Installe" xml:space="preserve">
+    <value>Modell in „{0}“ installiert.</value>
+  </data>
+  <data name="QuoiCensurer" xml:space="preserve">
+    <value>Es ist nicht angegeben, was geschwärzt werden soll: Fügen Sie --mot, --auto, --zone oder --plan hinzu.</value>
+  </data>
+  <data name="QuoiDetecter" xml:space="preserve">
+    <value>Es ist nicht angegeben, was erkannt werden soll: Fügen Sie --mot, --auto oder --ia hinzu.</value>
+  </data>
+  <data name="CopieEcrite" xml:space="preserve">
+    <value>Geschwärzte Kopie in „{0}“ geschrieben ({1} Bereich(e)).</value>
+  </data>
+  <data name="PlanJson" xml:space="preserve">
+    <value>„{0}“: Der Plan ist eine JSON-Datei, geben Sie ihm einen Namen mit der Endung .json.</value>
+  </data>
+  <data name="PropositionsEcrites" xml:space="preserve">
+    <value>{0} Vorschlag/Vorschläge in „{1}“ geschrieben. Prüfen Sie diesen Plan: Die Erkennung kann etwas übersehen oder sich irren.</value>
+  </data>
+  <data name="Introuvable" xml:space="preserve">
+    <value>Achtung: „{0}“ wurde im Text des Dokuments nicht gefunden.</value>
+  </data>
+  <data name="RienACensurer" xml:space="preserve">
+    <value>Nichts zu schwärzen: Es wurde keine Datei geschrieben. Verwenden Sie auf einer gescannten Seite ohne Text --zone.</value>
+  </data>
+  <data name="ValeurManquante" xml:space="preserve">
+    <value>Nach „{0}“ fehlt ein Wert.</value>
+  </data>
+  <data name="UneSortie" xml:space="preserve">
+    <value>Nur eine Ausgabedatei (-o) ist erlaubt.</value>
+  </data>
+  <data name="UnPlan" xml:space="preserve">
+    <value>Nur ein Plan (--plan) ist erlaubt.</value>
+  </data>
+  <data name="UnDocument" xml:space="preserve">
+    <value>Nur ein Dokument auf einmal: „{0}“ ist zu viel.</value>
+  </data>
+  <data name="DocumentManquant" xml:space="preserve">
+    <value>Das zu lesende PDF-Dokument fehlt.</value>
+  </data>
+  <data name="SortieManquante" xml:space="preserve">
+    <value>Die zu schreibende Datei fehlt: Fügen Sie „-o &lt;Datei&gt;“ hinzu.</value>
+  </data>
+  <data name="NomPlanManquant" xml:space="preserve">
+    <value>Nach „--plan“ fehlt der Name des Plans.</value>
+  </data>
+  <data name="ZoneIllisible" xml:space="preserve">
+    <value>Unlesbarer Bereich: „{0}“. Schreiben Sie Seite,x,y,Breite,Höhe (zum Beispiel 1,50,60,120,14.5).</value>
+  </data>
+</root>

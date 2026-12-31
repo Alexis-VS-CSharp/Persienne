@@ -1,36 +1,10 @@
 using System.Globalization;
+using Persienne;
 using Persienne.Core;
 using Persienne.Core.Censure;
 using Persienne.Core.Detection;
 using Persienne.Core.Modele;
 using Persienne.Ia;
-
-const string aide = """
-    Persienne censure un PDF : ce qui est sous les carrés noirs est retiré de la copie.
-    Le fichier d'origine n'est jamais modifié.
-
-    Utilisation :
-      persienne censurer <entrée.pdf> -o <sortie.pdf> [options]
-          Écrit une copie censurée. Options, à cumuler (au moins une) :
-            --mot <texte>   toutes les occurrences du mot entier (répétable)
-            --auto          les données sensibles : e-mails, téléphones, IBAN, cartes,
-                            numéros de sécurité sociale, SIREN et SIRET
-            --zone page,x,y,largeur,hauteur
-                            un rectangle, en points, origine en haut à gauche (répétable).
-                            Seul moyen de censurer une page scannée.
-            --plan <plan.json>
-                            les propositions acceptées d'un plan relu
-      persienne detecter <entrée.pdf> [--mot <texte>] [--auto] [--ia] -o <plan.json>
-          Écrit les propositions dans un plan à relire, sans rien censurer.
-          --ia propose les noms et les adresses.
-          Dans le plan, mettez "accepte": false pour refuser une proposition. Pour ajouter une zone :
-            { "zones": [ { "page": 1, "rectangle": { "x": 50, "y": 60, "largeur": 120, "hauteur": 14 } } ] }
-      persienne modele installer
-          Télécharge le modèle d'IA (une seule fois). Ensuite tout fonctionne hors ligne.
-
-    « censurer » n'a pas d'option --ia : les propositions de l'IA passent toujours par le plan,
-    que vous relisez avant « censurer --plan ».
-    """;
 
 Langue.Appliquer();
 
@@ -39,26 +13,25 @@ try
     switch (args)
     {
         case [] or ["--help" or "-h" or "aide"] or ["censurer" or "detecter", "--help" or "-h"]:
-            Console.WriteLine(aide);
+            Console.WriteLine(Textes.Lire("Aide"));
             return 0;
         case ["modele", "installer"]:
             await Installer();
             return 0;
         case ["censurer", ..] when args.Contains("--ia"):
-            Console.Error.WriteLine(
-                "« censurer » n'accepte pas --ia : les propositions de l'IA sont à relire. Lancez « persienne detecter <document.pdf> --ia -o <plan.json> », relisez le plan, puis « censurer --plan ».");
+            Console.Error.WriteLine(Textes.Lire("IaRefusee"));
             return 2;
         case ["censurer", .. var suite]:
             return Censurer(Demande.Lire(suite, "--mot", "--auto", "--zone", "--plan"));
         case ["detecter", .. var suite]:
             return Detecter(Demande.Lire(suite, "--mot", "--auto", "--ia"));
         default:
-            throw new UsageException($"Commande non reconnue : « {string.Join(' ', args)} ».");
+            throw new UsageException(Textes.Formater("CommandeNonReconnue", string.Join(' ', args)));
     }
 }
 catch (UsageException e)
 {
-    Console.Error.WriteLine($"{e.Message}\nL'aide : « persienne --help ».");
+    Console.Error.WriteLine($"{e.Message}\n{Textes.Lire("VoirAide")}");
     return 2;
 }
 catch (PersienneException e)
@@ -71,28 +44,28 @@ static async Task Installer()
 {
     if (ModeleIa.EstInstalle)
     {
-        Console.WriteLine($"Le modèle est déjà installé dans « {ModeleIa.Dossier} ».");
+        Console.WriteLine(Textes.Formater("DejaInstalle", ModeleIa.Dossier));
         return;
     }
 
-    Console.WriteLine($"Téléchargement du modèle ({ModeleIa.Taille / 1_000_000} Mo)…");
+    Console.WriteLine(Textes.Formater("Telechargement", ModeleIa.Taille / 1_000_000));
     var dernier = 0;
     await ModeleIa.Installer(new Suivi(part =>
     {
         if ((int)(part * 10) > dernier)
         {
             dernier = (int)(part * 10);
-            Console.WriteLine($"  {dernier * 10} %");
+            Console.WriteLine(Textes.Formater("Progression", dernier * 10));
         }
     }));
-    Console.WriteLine($"Modèle installé dans « {ModeleIa.Dossier} ».");
+    Console.WriteLine(Textes.Formater("Installe", ModeleIa.Dossier));
 }
 
 static int Censurer(Demande demande)
 {
     if (demande is { Mots.Count: 0, Auto: false, Zones.Count: 0, Plan: null })
     {
-        throw new UsageException("Rien n'indique quoi censurer : ajoutez --mot, --auto, --zone ou --plan.");
+        throw new UsageException(Textes.Lire("QuoiCensurer"));
     }
 
     var document = DocumentPdf.Ouvrir(demande.Source);
@@ -109,7 +82,7 @@ static int Censurer(Demande demande)
     }
 
     document.Censurer(zones, demande.Sortie);
-    Console.WriteLine($"Copie censurée écrite dans « {demande.Sortie} » ({zones.Count} zone(s)).");
+    Console.WriteLine(Textes.Formater("CopieEcrite", demande.Sortie, zones.Count));
     return 0;
 }
 
@@ -117,7 +90,7 @@ static int Detecter(Demande demande)
 {
     if (demande is { Mots.Count: 0, Auto: false, Ia: false })
     {
-        throw new UsageException("Rien n'indique quoi détecter : ajoutez --mot, --auto ou --ia.");
+        throw new UsageException(Textes.Lire("QuoiDetecter"));
     }
 
     var document = DocumentPdf.Ouvrir(demande.Source);
@@ -125,7 +98,7 @@ static int Detecter(Demande demande)
     if (string.Equals(Path.GetExtension(demande.Sortie), ".pdf", StringComparison.OrdinalIgnoreCase)
         || document.EstLaSource(demande.Sortie))
     {
-        throw new PersienneException($"« {demande.Sortie} » : le plan est un fichier JSON, donnez-lui un nom en .json.");
+        throw new PersienneException(Textes.Formater("PlanJson", demande.Sortie));
     }
 
     var propositions = Chercher(document, demande);
@@ -146,7 +119,7 @@ static int Detecter(Demande demande)
     }
 
     new PlanCensure(Path.GetFileName(demande.Source), propositions).Ecrire(demande.Sortie);
-    Console.WriteLine($"{propositions.Count} proposition(s) écrite(s) dans « {demande.Sortie} ». Relisez ce plan : la détection peut oublier ou se tromper.");
+    Console.WriteLine(Textes.Formater("PropositionsEcrites", propositions.Count, demande.Sortie));
     return 0;
 }
 
@@ -159,7 +132,7 @@ static List<Proposition> Chercher(DocumentPdf document, Demande demande)
         var occurrences = document.Detecter(new RechercheMot(mot));
         if (occurrences.Count == 0)
         {
-            Console.Error.WriteLine($"Attention : « {mot} » est introuvable dans le texte du document.");
+            Console.Error.WriteLine(Textes.Formater("Introuvable", mot));
         }
 
         trouves.AddRange(occurrences);
@@ -176,7 +149,7 @@ static List<Proposition> Chercher(DocumentPdf document, Demande demande)
 // Code non nul : un script ne doit pas croire qu'un fichier a été écrit.
 static int RienACensurer()
 {
-    Console.Error.WriteLine("Rien à censurer : aucun fichier n'a été écrit. Sur une page scannée, sans texte, utilisez --zone.");
+    Console.Error.WriteLine(Textes.Lire("RienACensurer"));
     return 1;
 }
 
@@ -195,20 +168,20 @@ file sealed record Demande(
             var option = arguments[i];
             if (option.StartsWith('-') && option != "-o" && !permises.Contains(option))
             {
-                throw new UsageException($"Option non reconnue : « {option} ».");
+                throw new UsageException(Textes.Formater("OptionNonReconnue", option));
             }
 
             string Valeur() => ++i < arguments.Length
                 ? arguments[i]
-                : throw new UsageException($"Il manque une valeur après « {option} ».");
+                : throw new UsageException(Textes.Formater("ValeurManquante", option));
 
             switch (option)
             {
                 case "-o":
-                    sortie = Unique(sortie, Valeur(), "Un seul fichier de sortie (-o) est permis.");
+                    sortie = Unique(sortie, Valeur(), Textes.Lire("UneSortie"));
                     break;
                 case "--plan":
-                    plan = Unique(plan, Valeur(), "Un seul plan (--plan) est permis.");
+                    plan = Unique(plan, Valeur(), Textes.Lire("UnPlan"));
                     break;
                 case "--mot":
                     mots.Add(Valeur());
@@ -223,24 +196,24 @@ file sealed record Demande(
                     ia = true;
                     break;
                 default:
-                    source = Unique(source, option, $"Un seul document à la fois : « {option} » est en trop.");
+                    source = Unique(source, option, Textes.Formater("UnDocument", option));
                     break;
             }
         }
 
         if (string.IsNullOrEmpty(source))
         {
-            throw new UsageException("Il manque le document PDF à lire.");
+            throw new UsageException(Textes.Lire("DocumentManquant"));
         }
 
         if (string.IsNullOrEmpty(sortie))
         {
-            throw new UsageException("Il manque le fichier à écrire : ajoutez « -o <fichier> ».");
+            throw new UsageException(Textes.Lire("SortieManquante"));
         }
 
         if (plan is "")
         {
-            throw new UsageException("Il manque le nom du plan après « --plan ».");
+            throw new UsageException(Textes.Lire("NomPlanManquant"));
         }
 
         return new(source, sortie, mots, auto, ia, zones, plan);
@@ -261,8 +234,7 @@ file sealed record Demande(
             return new Zone(page, new RectanglePdf(n[0], n[1], n[2], n[3]));
         }
 
-        throw new UsageException(
-            $"Zone illisible : « {texte} ». Écrivez page,x,y,largeur,hauteur (par exemple 1,50,60,120,14.5).");
+        throw new UsageException(Textes.Formater("ZoneIllisible", texte));
     }
 }
 

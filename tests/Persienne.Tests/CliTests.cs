@@ -182,6 +182,37 @@ public sealed class CliTests : IDisposable
         Assert.Contains(message, erreur);
     }
 
+    [Theory]
+    [InlineData("en", "The original file is never modified.", "Unrecognised command", "Help: ")]
+    [InlineData("fr", "Le fichier d'origine n'est jamais modifié.", "Commande non reconnue", "L'aide : ")]
+    [InlineData("de", "Die Originaldatei wird nie ver", "Unbekannter Befehl", "Hilfe: ")]
+    [InlineData("nl", "Het oorspronkelijke bestand wordt nooit gewijzigd.", "Onbekende opdracht", "Help: ")]
+    [InlineData("es", "El archivo original nunca se modifica.", "Orden no reconocida", "Ayuda: ")]
+    [InlineData("it", "The original file is never modified.", "Unrecognised command", "Help: ")]
+    public async Task Help_and_usage_errors_follow_the_language_but_commands_and_options_do_not(
+        string langue, string phrase, string erreurAttendue, string renvoi)
+    {
+        var (code, aide, _) = await IaTests.LancerEn(langue, null, "--help");
+
+        Assert.Equal(0, code);
+        // Les phrases cherchées dans l'aide évitent les accents : l'encodage de la console varie d'un système à l'autre.
+        Assert.Contains(phrase.Split('é')[0], aide);
+        Assert.All(
+            [
+                "persienne censurer ", "persienne detecter ", "persienne modele installer", "--mot ", "--auto", "--ia", "--zone ",
+                "--plan ", " -o ", "\"accepte\": false",
+                """{ "zones": [ { "page": 1, "rectangle": { "x": 50, "y": 60, "largeur": 120, "hauteur": 14 } } ] }""",
+            ],
+            invariant => Assert.Contains(invariant, aide));
+
+        (code, _, var erreur) = await IaTests.LancerEn(langue, null, "effacer");
+
+        Assert.Equal(2, code);
+        Assert.Contains(erreurAttendue, erreur);
+        Assert.Contains(renvoi, erreur);
+        Assert.Contains("persienne --help", erreur);
+    }
+
     private static Task<(int Code, string Sortie, string Erreur)> Lancer(params string[] arguments) =>
         IaTests.Lancer(null, arguments);
 
