@@ -1,4 +1,6 @@
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using Persienne.Ia;
 using Xunit;
 
 namespace Persienne.Tests;
@@ -43,6 +45,21 @@ public sealed class GuideStoreTests
             Assert.Contains($"({langue})** — **Description**", guide);
             Assert.Contains($"({langue})** — **Additional license terms**", guide);
         });
+    }
+
+    // Les testeurs de Microsoft ont un Windows en anglais : la note cite les libellés que l'écran leur montre.
+    [Theory]
+    [MemberData(nameof(Guides))]
+    public void Each_guide_quotes_the_english_buttons_in_the_certification_note(string document)
+    {
+        var textes = XDocument.Load(Path.Combine(Racine(), "src", "Persienne.Gui", "Textes.resx"))
+            .Root!.Elements("data")
+            .ToDictionary(d => d.Attribute("name")!.Value, d => d.Element("value")!.Value);
+        var note = Regex.Match(Lire(document), @"Notes for certification.*?```text\r?\n(.*?)```", RegexOptions.Singleline).Groups[1].Value;
+        var attendus = new[] { "OuvrirBouton", "Rectangle", "ExporterCopie", "Detecter", "TelechargerBouton", "ValiderRelecture" }
+            .Select(cle => string.Format(textes[cle], ModeleIa.Taille / 1_000_000));
+
+        Assert.Equal(attendus, Regex.Matches(note, "\"([^\"]+)\"").Select(m => m.Groups[1].Value));
     }
 
     [Theory]

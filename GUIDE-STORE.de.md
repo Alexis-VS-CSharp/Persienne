@@ -358,10 +358,10 @@ Persienne is a classic .NET desktop application (Win32, Avalonia UI) packaged as
 Fügen Sie in **Notes for certification** (Hinweise für Zertifizierung) ein:
 
 ```text
-No account needed. The user interface is in French.
-1. Click "Ouvrir un PDF…" and open any PDF containing text.
-2. Select text or draw a rectangle ("Rectangle"), then click "Exporter la copie censurée…".
-Optional: "Détecter les noms et adresses" asks for consent, then downloads a 476 MB AI model from huggingface.co (click "Télécharger"). After an AI detection, click "Valider la relecture" before exporting. The rest of the app works offline without the model.
+No account needed. The user interface follows the Windows display language (English, French, German, Dutch or Spanish); the button names below are the English ones.
+1. Click "Open a PDF…" and open any PDF containing text.
+2. Select text or draw a rectangle ("Rectangle"), then click "Export redacted copy…".
+Optional: "Detect names and addresses" asks for consent, then downloads a 476 MB AI model from huggingface.co (click "Download (476 MB)"). After an AI detection, click "Confirm review" before exporting. The rest of the app works offline without the model.
 ```
 
 Lesen Sie alles noch einmal durch und klicken Sie dann auf **Submit to the Store**. Die
