@@ -1,4 +1,6 @@
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using Persienne.Ia;
 using Xunit;
 
 namespace Persienne.Tests;
@@ -43,6 +45,22 @@ public sealed class GuideStoreTests
             Assert.Contains($"({langue})** — **Description**", guide);
             Assert.Contains($"({langue})** — **Additional license terms**", guide);
         });
+    }
+
+    // Les testeurs de Microsoft lisent l'anglais, et l'interface suit la langue de Windows : la note cite les libellés neutres.
+    [Theory]
+    [MemberData(nameof(Guides))]
+    public void Each_guide_gives_testers_the_english_labels(string document)
+    {
+        var note = Regex.Match(Lire(document), @"```text\r?\n(No account needed\..*?)```", RegexOptions.Singleline).Groups[1].Value;
+        var anglais = XDocument.Load(Path.Combine(Racine(), "src", "Persienne.Gui", "Textes.resx"))
+            .Root!.Elements("data").ToDictionary(e => (string)e.Attribute("name")!, e => (string)e.Element("value")!);
+        var attendus = new[] { "OuvrirBouton", "Rectangle", "ExporterCopie", "Detecter", "TelechargerBouton", "ValiderRelecture" }
+            .Select(cle => string.Format(anglais[cle], ModeleIa.Taille / 1_000_000));
+
+        // Tout ce qui est entre guillemets est un libellé, et chaque étape du parcours y est.
+        Assert.Equal(attendus.Order(), Regex.Matches(note, "\"([^\"]+)\"").Select(m => m.Groups[1].Value).Distinct().Order());
+        Assert.Contains("follows the Windows display language", note);
     }
 
     [Theory]
