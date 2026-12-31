@@ -19,7 +19,7 @@ public sealed partial class FenetrePrincipale
     internal Func<DocumentPdf, IProgress<double>, CancellationToken, IReadOnlyList<Proposition>> DetecterIa { get; set; } =
         (document, progres, annulation) =>
         {
-            using var detecteur = DetecteurIa.Ouvrir("relancez la détection : Persienne proposera de le télécharger");
+            using var detecteur = DetecteurIa.Ouvrir(Textes.Lire("ConsigneIa"));
             return detecteur.Detecter(document, progres, annulation);
         };
 
@@ -44,15 +44,15 @@ public sealed partial class FenetrePrincipale
             {
                 if (!await ConfirmerTelechargement())
                 {
-                    Informer("Le modèle d'IA n'a pas été téléchargé : la détection n'a pas eu lieu.");
+                    Informer(Textes.Lire("PasTelecharge"));
                     return;
                 }
 
-                var recu = Suivre("Téléchargement du modèle d'IA…");
+                var recu = Suivre(Textes.Lire("Telechargement"));
                 await Task.Run(() => InstallerModele(recu, annulation.Token), annulation.Token);
             }
 
-            var progres = Suivre("Détection des noms et adresses…");
+            var progres = Suivre(Textes.Lire("DetectionEnCours"));
             var (trouvees, sansTexte) = await Task.Run(
                 () => (DetecterIa(document, progres, annulation.Token), PagesSansTexte(document)), annulation.Token);
             annulation.Token.ThrowIfCancellationRequested(); // interrompue trop tard pour que le détecteur le voie
@@ -61,11 +61,11 @@ public sealed partial class FenetrePrincipale
             _relectureValidee = false;
             var ajoutees = Ajouter(trouvees);
             Actualiser(); // rien d'ajouté n'empêche pas de devoir relire
-            Informer($"{Bilan(trouvees.Count, ajoutees, "Aucun nom ni adresse détecté.", sansTexte)} Relisez avant d'exporter.");
+            Informer($"{Bilan(trouvees.Count, ajoutees, Textes.Lire("AucunNom"), sansTexte)} {Textes.Lire("RelisezSuite")}");
         }
         catch (OperationCanceledException)
         {
-            Informer("Détection interrompue : rien n'a été ajouté.");
+            Informer(Textes.Lire("Interrompue"));
         }
         catch (PersienneException e)
         {
@@ -73,7 +73,7 @@ public sealed partial class FenetrePrincipale
         }
         catch (Exception e)
         {
-            Signaler($"La détection par IA a échoué, rien n'a été ajouté : {e.Message}");
+            Signaler(Textes.Formater("DetectionEchouee", e.Message));
         }
         finally
         {
@@ -101,17 +101,15 @@ public sealed partial class FenetrePrincipale
     }
 
     private Task<bool> DemanderTelechargement() => Demander(
-        "Télécharger le modèle de détection ?",
-        $"La détection des noms et adresses a besoin d'un modèle d'IA d'environ {ModeleIa.Taille / 1_000_000} Mo, "
-        + "à télécharger une seule fois depuis huggingface.co.\n\n"
-        + "Vos documents ne sont jamais envoyés : la détection se fait entièrement sur cet ordinateur.",
-        $"Télécharger ({ModeleIa.Taille / 1_000_000} Mo)",
-        "Pas maintenant");
+        Textes.Lire("TelechargerTitre"),
+        Textes.Formater("TelechargerQuestion", ModeleIa.Taille / 1_000_000),
+        Textes.Formater("TelechargerBouton", ModeleIa.Taille / 1_000_000),
+        Textes.Lire("PasMaintenant"));
 
     private void Valider()
     {
         _relectureValidee = true;
-        Informer("Relecture validée : vous pouvez exporter la copie censurée.");
+        Informer(Textes.Lire("RelectureValidee"));
         Actualiser();
     }
 }
