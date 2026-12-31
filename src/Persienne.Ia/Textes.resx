@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LancerCommande" xml:space="preserve">
+    <value>run “{0}”</value>
+  </data>
+  <data name="ModeleAbsent" xml:space="preserve">
+    <value>The AI model is not installed. To download it (about {0} MB, only once), {1}.</value>
+  </data>
+  <data name="ModeleNeSeChargePas" xml:space="preserve">
+    <value>The AI model in “{0}” cannot be loaded ({1}). Delete this folder, then {2}.</value>
+  </data>
+  <data name="MoteurAbsentLinux" xml:space="preserve">
+    <value>The AI engine (ONNX Runtime) cannot be loaded on this system. On Linux with musl (Alpine), the distribution's “libonnxruntime.so” 1.30 library must be findable.</value>
+  </data>
+  <data name="MoteurAbsentWindows" xml:space="preserve">
+    <value>The AI engine (ONNX Runtime) cannot be loaded on this system. A Windows component may be missing: install “Microsoft Visual C++ Redistributable” ({0}) from https://aka.ms/vs/17/release/vc_redist.{1}.exe, then restart Persienne.</value>
+  </data>
+  <data name="TelechargementRejete" xml:space="preserve">
+    <value>Download rejected: “{0}” does not have the expected SHA-256 fingerprint ({1} instead of {2}). Nothing was installed; try again.</value>
+  </data>
+  <data name="InstallationImpossible" xml:space="preserve">
+    <value>The model could not be installed in “{0}”: {1}</value>
+  </data>
+</root>

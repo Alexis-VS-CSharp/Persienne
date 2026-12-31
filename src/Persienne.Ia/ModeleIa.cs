@@ -90,7 +90,7 @@ public static class ModeleIa
                 if (obtenue != fichier.Sha256)
                 {
                     throw new PersienneException(
-                        $"Téléchargement rejeté : « {fichier.Nom} » n'a pas l'empreinte SHA-256 attendue ({obtenue} au lieu de {fichier.Sha256}). Rien n'a été installé ; réessayez.");
+                        Textes.Formater("TelechargementRejete", fichier.Nom, obtenue, fichier.Sha256));
                 }
             }
 
@@ -105,7 +105,7 @@ public static class ModeleIa
         catch (Exception e) when (e is HttpRequestException or IOException or UnauthorizedAccessException
             || (e is OperationCanceledException && !annulation.IsCancellationRequested))
         {
-            throw new PersienneException($"Le modèle n'a pas pu être installé dans « {dossier} » : {e.Message}", e);
+            throw new PersienneException(Textes.Formater("InstallationImpossible", dossier, e.Message), e);
         }
         finally
         {

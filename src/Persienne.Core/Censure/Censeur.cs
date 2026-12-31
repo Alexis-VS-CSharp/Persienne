@@ -44,8 +44,7 @@ internal static class Censeur
         catch (Exception e) when (ButeSurGdi(e))
         {
             // Seules les images « en ligne », sans objet propre, échappent au leurre.
-            throw new PersienneException(
-                "Une petite image intégrée directement dans la page n'est couverte qu'en partie : agrandissez la zone pour la couvrir en entier. Aucune copie n'a été écrite.", e);
+            throw new PersienneException(Textes.Lire("PetiteImagePartielle"), e);
         }
 
         var rx = document.GetPage(1).GetResources().GetPdfObject().GetAsDictionary(PdfName.XObject);

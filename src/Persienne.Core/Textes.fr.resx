@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PetiteImagePartielle" xml:space="preserve">
+    <value>Une petite image intégrée directement dans la page n'est couverte qu'en partie : agrandissez la zone pour la couvrir en entier. Aucune copie n'a été écrite.</value>
+  </data>
+  <data name="LectureImpossible" xml:space="preserve">
+    <value>Impossible de lire « {0} » : vérifiez que le fichier existe et que vous y avez accès.</value>
+  </data>
+  <data name="FichierProtege" xml:space="preserve">
+    <value>« {0} » est protégé par un mot de passe. Enregistrez-en une copie sans protection, puis réessayez.</value>
+  </data>
+  <data name="AucunePage" xml:space="preserve">
+    <value>« {0} » est illisible : il ne contient aucune page.</value>
+  </data>
+  <data name="PdfInvalide" xml:space="preserve">
+    <value>« {0} » est illisible : ce n'est pas un PDF valide, ou il est abîmé ({1}).</value>
+  </data>
+  <data name="FichierOrigine" xml:space="preserve">
+    <value>« {0} » est le fichier d'origine, qui n'est jamais modifié. Choisissez un autre nom pour la copie.</value>
+  </data>
+  <data name="CensureEchouee" xml:space="preserve">
+    <value>La censure a échoué, aucune copie n'a été écrite : {0}</value>
+  </data>
+  <data name="PageInexistante" xml:space="preserve">
+    <value>La page {0} n'existe pas : le document a {1} page(s).</value>
+  </data>
+  <data name="ZoneInvalide" xml:space="preserve">
+    <value>Zone invalide page {0} ({1} ; {2} ; {3} × {4}) : elle doit avoir une taille positive et toucher la page ({5} × {6} points).</value>
+  </data>
+  <data name="FormatImageInconnu" xml:space="preserve">
+    <value>Une image au format {0} se trouve sous une zone : Persienne ne sait pas en effacer les pixels.</value>
+  </data>
+  <data name="ImageAbimee" xml:space="preserve">
+    <value>Une image est abîmée ({0} octets au lieu de {1}) : impossible de la censurer.</value>
+  </data>
+  <data name="EspaceCouleursInconnu" xml:space="preserve">
+    <value>Une image utilise un espace de couleurs inconnu ({0}) : impossible de la censurer.</value>
+  </data>
+  <data name="JpegTailleInattendue" xml:space="preserve">
+    <value>Une image JPEG n'a pas la taille annoncée : impossible de la censurer.</value>
+  </data>
+  <data name="TropDImages" xml:space="preserve">
+    <value>Le document contient trop d'images (plus de {0}).</value>
+  </data>
+  <data name="ImagePresqueCouverte" xml:space="preserve">
+    <value>Une image est presque entièrement couverte et ne peut pas être traitée : agrandissez la zone pour la couvrir en entier.</value>
+  </data>
+  <data name="TailleImageChangee" xml:space="preserve">
+    <value>pdfSweep a changé la taille d'une image : la censure est abandonnée.</value>
+  </data>
+  <data name="VerificationTexte" xml:space="preserve">
+    <value>La vérification a échoué : du texte subsiste page {0} sous une zone censurée. Aucune copie n'a été écrite.</value>
+  </data>
+  <data name="VerificationPixels" xml:space="preserve">
+    <value>La vérification a échoué : des pixels d'image subsistent page {0} sous une zone censurée. Aucune copie n'a été écrite.</value>
+  </data>
+  <data name="RechercheVide" xml:space="preserve">
+    <value>La recherche est vide : saisissez un mot ou une expression.</value>
+  </data>
+  <data name="PlanLectureImpossible" xml:space="preserve">
+    <value>Impossible de lire le plan « {0} » : vérifiez que le fichier existe et que vous y avez accès.</value>
+  </data>
+  <data name="PlanMalEcrit" xml:space="preserve">
+    <value>Le plan « {0} » est mal écrit, ligne {1} ({2}) : {3}</value>
+  </data>
+  <data name="PlanIncomplet" xml:space="preserve">
+    <value>Le plan « {0} » est incomplet : il faut une liste « propositions », chacune avec au moins une zone dans « zones ».</value>
+  </data>
+  <data name="PlanEcritureImpossible" xml:space="preserve">
+    <value>Impossible d'écrire le plan « {0} » : {1}</value>
+  </data>
+</root>

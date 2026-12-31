@@ -39,14 +39,15 @@ public sealed partial class DetecteurIa : IDetecteur, IDisposable
 
     /// <summary>Charge le modèle installé (quelques secondes). Aucun accès réseau.</summary>
     /// <param name="telecharger">
-    /// Comment obtenir le modèle, pour les messages d'erreur ; par défaut, la ligne de commande.
+    /// Comment obtenir le modèle, pour les messages d'erreur ; par défaut (<c>null</c>), la ligne de commande.
     /// </param>
-    public static DetecteurIa Ouvrir(string telecharger = $"lancez « {ModeleIa.CommandeInstallation} »")
+    public static DetecteurIa Ouvrir(string? telecharger = null)
     {
+        telecharger ??= Textes.Formater("LancerCommande", ModeleIa.CommandeInstallation);
         if (!ModeleIa.EstInstalle)
         {
             throw new PersienneException(
-                $"Le modèle d'IA n'est pas installé. Pour le télécharger (environ {ModeleIa.Taille / 1_000_000} Mo, une seule fois), {telecharger}.");
+                Textes.Formater("ModeleAbsent", ModeleIa.Taille / 1_000_000, telecharger));
         }
 
         try
@@ -70,7 +71,7 @@ public sealed partial class DetecteurIa : IDetecteur, IDisposable
         catch (Exception e)
         {
             throw new PersienneException(
-                $"Le modèle d'IA de « {ModeleIa.Dossier} » ne se charge pas ({e.Message}). Supprimez ce dossier, puis {telecharger}.", e);
+                Textes.Formater("ModeleNeSeChargePas", ModeleIa.Dossier, e.Message, telecharger), e);
         }
     }
 
@@ -79,12 +80,12 @@ public sealed partial class DetecteurIa : IDetecteur, IDisposable
         if (!windows)
         {
             // La bibliothèque fournie par Microsoft exige glibc : Alpine (musl) doit fournir la sienne.
-            return "Le moteur d'IA (ONNX Runtime) ne se charge pas sur ce système. Sous Linux avec musl (Alpine), la bibliothèque « libonnxruntime.so » 1.30 de la distribution doit être trouvable.";
+            return Textes.Lire("MoteurAbsentLinux");
         }
 
         // Le runtime à installer est celui du processus : un Persienne x64 en émulation sur ARM veut le x64.
         var (nom, fichier) = architecture == Architecture.Arm64 ? ("ARM64", "arm64") : ("x64", "x64");
-        return $"Le moteur d'IA (ONNX Runtime) ne se charge pas sur ce système. Il manque peut-être un composant de Windows : installez « Microsoft Visual C++ Redistributable » ({nom}), depuis https://aka.ms/vs/17/release/vc_redist.{fichier}.exe, puis relancez Persienne.";
+        return Textes.Formater("MoteurAbsentWindows", nom, fichier);
     }
 
     public IEnumerable<Proposition> Detecter(TextePage page) => Detecter([page]);

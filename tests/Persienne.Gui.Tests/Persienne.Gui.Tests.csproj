@@ -15,6 +15,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="../Persienne.Tests/Francais.cs" Link="Francais.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="../../src/Persienne.Gui/Persienne.Gui.csproj" />
   </ItemGroup>
 

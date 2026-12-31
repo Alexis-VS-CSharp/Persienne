@@ -114,6 +114,19 @@ public sealed class IaTests : IDisposable
     }
 
     [Fact]
+    public async Task Missing_model_message_and_its_instruction_are_translated()
+    {
+        var plan = Path.Combine(_dossier, "plan.json");
+
+        var (code, _, erreur) = await LancerEn("de", Path.Combine(_dossier, "vide"), "detecter", Pdf([Nom]), "--ia", "-o", plan);
+
+        Assert.NotEqual(0, code);
+        Assert.Contains("Das KI-Modell ist nicht installiert", erreur);
+        Assert.Contains("persienne modele installer", erreur);
+        Assert.Contains("hren Sie", erreur); // « führen Sie », l'encodage de la console variant d'un système à l'autre
+    }
+
+    [Fact]
     public void Engine_failure_message_only_speaks_of_the_current_system()
     {
         var windows = DetecteurIa.MoteurAbsent(windows: true, Architecture.X64);
@@ -261,7 +274,12 @@ public sealed class IaTests : IDisposable
     }
 
     /// <summary>Lance la vraie ligne de commande, avec au besoin un autre dossier de modèles.</summary>
-    internal static async Task<(int Code, string Sortie, string Erreur)> Lancer(string? modeles, params string[] arguments)
+    internal static Task<(int Code, string Sortie, string Erreur)> Lancer(string? modeles, params string[] arguments) =>
+        LancerEn("fr", modeles, arguments);
+
+    /// <summary>La langue est toujours transmise : sinon le processus prendrait celle de la machine.</summary>
+    internal static async Task<(int Code, string Sortie, string Erreur)> LancerEn(
+        string langue, string? modeles, params string[] arguments)
     {
         var start = new ProcessStartInfo("dotnet") { RedirectStandardOutput = true, RedirectStandardError = true };
         start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, "Persienne.dll"));
@@ -270,6 +288,7 @@ public sealed class IaTests : IDisposable
             start.ArgumentList.Add(argument);
         }
 
+        start.Environment["PERSIENNE_LANGUE"] = langue;
         if (modeles is not null)
         {
             start.Environment["PERSIENNE_MODELES"] = modeles;

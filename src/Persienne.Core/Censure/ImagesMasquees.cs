@@ -25,7 +25,7 @@ internal sealed class ImagesMasquees
             var numero = images._originales.Count;
             if (numero >= 255 * 255)
             {
-                throw new PersienneException($"Le document contient trop d'images (plus de {255 * 255}).");
+                throw new PersienneException(Textes.Formater("TropDImages", 255 * 255));
             }
 
             var (largeur, hauteur) = (flux.GetAsNumber(PdfName.Width).IntValue(), flux.GetAsNumber(PdfName.Height).IntValue());
@@ -96,7 +96,7 @@ internal sealed class ImagesMasquees
             }
         }
 
-        throw new PersienneException("Une image est presque entièrement couverte et ne peut pas être traitée : agrandissez la zone pour la couvrir en entier.");
+        throw new PersienneException(Textes.Lire("ImagePresqueCouverte"));
     }
 
     /// <summary>Dit si un pixel d'une image de taille donnée est à effacer.</summary>
@@ -105,7 +105,7 @@ internal sealed class ImagesMasquees
         var (largeurLeurre, hauteurLeurre) = Leurre(largeurImage, hauteurImage);
         if ((l, h) != (largeurLeurre, hauteurLeurre))
         {
-            throw new PersienneException("pdfSweep a changé la taille d'une image : la censure est abandonnée.");
+            throw new PersienneException(Textes.Lire("TailleImageChangee"));
         }
 
         return (x, y) =>

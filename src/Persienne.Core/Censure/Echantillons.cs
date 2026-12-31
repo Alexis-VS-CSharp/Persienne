@@ -24,7 +24,7 @@ internal static class Echantillons
         };
         if (filtres.Find(f => !Decodables.Contains(f)) is { } inconnu)
         {
-            throw new PersienneException($"Une image au format {inconnu.GetValue()} se trouve sous une zone : Persienne ne sait pas en effacer les pixels.");
+            throw new PersienneException(Textes.Formater("FormatImageInconnu", inconnu.GetValue()));
         }
 
         if (filtres.Contains(PdfName.DCTDecode))
@@ -40,7 +40,7 @@ internal static class Echantillons
             * image.GetAsNumber(PdfName.Height).IntValue();
         if (donnees.Length < attendu)
         {
-            throw new PersienneException($"Une image est abîmée ({donnees.Length} octets au lieu de {attendu}) : impossible de la censurer.");
+            throw new PersienneException(Textes.Formater("ImageAbimee", donnees.Length, attendu));
         }
 
         return (donnees, bits);
@@ -73,7 +73,7 @@ internal static class Echantillons
 
         return PdfName.DeviceN.Equals(nom)
             ? tableau!.GetAsArray(1).Size()
-            : throw new PersienneException($"Une image utilise un espace de couleurs inconnu ({nom?.GetValue()}) : impossible de la censurer.");
+            : throw new PersienneException(Textes.Formater("EspaceCouleursInconnu", nom?.GetValue()));
     }
 
     private static (byte[], int) Jpeg(PdfStream image)
@@ -91,7 +91,7 @@ internal static class Echantillons
         if (jpeg.Output_width != image.GetAsNumber(PdfName.Width).IntValue()
             || jpeg.Output_height != image.GetAsNumber(PdfName.Height).IntValue())
         {
-            throw new PersienneException("Une image JPEG n'a pas la taille annoncée : impossible de la censurer.");
+            throw new PersienneException(Textes.Lire("JpegTailleInattendue"));
         }
 
         var ligne = jpeg.Output_width * jpeg.Output_components;

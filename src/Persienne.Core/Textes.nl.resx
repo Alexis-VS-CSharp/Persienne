@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PetiteImagePartielle" xml:space="preserve">
+    <value>Een kleine afbeelding die rechtstreeks in de pagina is ingesloten, is maar gedeeltelijk bedekt: maak het gebied groter zodat het de hele afbeelding bedekt. Er is geen kopie weggeschreven.</value>
+  </data>
+  <data name="LectureImpossible" xml:space="preserve">
+    <value>“{0}” kan niet worden gelezen: controleer of het bestand bestaat en of u er toegang toe hebt.</value>
+  </data>
+  <data name="FichierProtege" xml:space="preserve">
+    <value>“{0}” is beveiligd met een wachtwoord. Sla een kopie zonder beveiliging op en probeer het opnieuw.</value>
+  </data>
+  <data name="AucunePage" xml:space="preserve">
+    <value>“{0}” is onleesbaar: het bevat geen enkele pagina.</value>
+  </data>
+  <data name="PdfInvalide" xml:space="preserve">
+    <value>“{0}” is onleesbaar: het is geen geldige pdf, of het bestand is beschadigd ({1}).</value>
+  </data>
+  <data name="FichierOrigine" xml:space="preserve">
+    <value>“{0}” is het oorspronkelijke bestand, dat nooit wordt gewijzigd. Kies een andere naam voor de kopie.</value>
+  </data>
+  <data name="CensureEchouee" xml:space="preserve">
+    <value>Het zwartlakken is mislukt, er is geen kopie weggeschreven: {0}</value>
+  </data>
+  <data name="PageInexistante" xml:space="preserve">
+    <value>Pagina {0} bestaat niet: het document telt {1} pagina('s).</value>
+  </data>
+  <data name="ZoneInvalide" xml:space="preserve">
+    <value>Ongeldig gebied op pagina {0} ({1} ; {2} ; {3} × {4}): het moet een positieve grootte hebben en de pagina raken ({5} × {6} punten).</value>
+  </data>
+  <data name="FormatImageInconnu" xml:space="preserve">
+    <value>Onder een gebied ligt een afbeelding in de indeling {0}: Persienne kan de pixels ervan niet wissen.</value>
+  </data>
+  <data name="ImageAbimee" xml:space="preserve">
+    <value>Een afbeelding is beschadigd ({0} bytes in plaats van {1}): ze kan niet worden zwartgelakt.</value>
+  </data>
+  <data name="EspaceCouleursInconnu" xml:space="preserve">
+    <value>Een afbeelding gebruikt een onbekende kleurruimte ({0}): ze kan niet worden zwartgelakt.</value>
+  </data>
+  <data name="JpegTailleInattendue" xml:space="preserve">
+    <value>Een JPEG-afbeelding heeft niet de opgegeven grootte: ze kan niet worden zwartgelakt.</value>
+  </data>
+  <data name="TropDImages" xml:space="preserve">
+    <value>Het document bevat te veel afbeeldingen (meer dan {0}).</value>
+  </data>
+  <data name="ImagePresqueCouverte" xml:space="preserve">
+    <value>Een afbeelding is bijna volledig bedekt en kan niet worden verwerkt: maak het gebied groter zodat het de hele afbeelding bedekt.</value>
+  </data>
+  <data name="TailleImageChangee" xml:space="preserve">
+    <value>pdfSweep heeft de grootte van een afbeelding gewijzigd: het zwartlakken wordt afgebroken.</value>
+  </data>
+  <data name="VerificationTexte" xml:space="preserve">
+    <value>De controle is mislukt: op pagina {0} staat nog tekst onder een zwartgelakt gebied. Er is geen kopie weggeschreven.</value>
+  </data>
+  <data name="VerificationPixels" xml:space="preserve">
+    <value>De controle is mislukt: op pagina {0} staan nog beeldpixels onder een zwartgelakt gebied. Er is geen kopie weggeschreven.</value>
+  </data>
+  <data name="RechercheVide" xml:space="preserve">
+    <value>De zoekopdracht is leeg: voer een woord of uitdrukking in.</value>
+  </data>
+  <data name="PlanLectureImpossible" xml:space="preserve">
+    <value>Het plan “{0}” kan niet worden gelezen: controleer of het bestand bestaat en of u er toegang toe hebt.</value>
+  </data>
+  <data name="PlanMalEcrit" xml:space="preserve">
+    <value>Het plan “{0}” is niet goed geschreven, regel {1} ({2}): {3}</value>
+  </data>
+  <data name="PlanIncomplet" xml:space="preserve">
+    <value>Het plan “{0}” is onvolledig: er is een lijst “propositions” nodig, elk met minstens één gebied in “zones”.</value>
+  </data>
+  <data name="PlanEcritureImpossible" xml:space="preserve">
+    <value>Het plan “{0}” kan niet worden weggeschreven: {1}</value>
+  </data>
+</root>

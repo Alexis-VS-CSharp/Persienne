@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PetiteImagePartielle" xml:space="preserve">
+    <value>Ein kleines, direkt in die Seite eingebettetes Bild ist nur teilweise abgedeckt: Vergrößern Sie den Bereich, sodass er das ganze Bild abdeckt. Es wurde keine Kopie geschrieben.</value>
+  </data>
+  <data name="LectureImpossible" xml:space="preserve">
+    <value>„{0}“ kann nicht gelesen werden: Prüfen Sie, ob die Datei vorhanden ist und Sie Zugriff darauf haben.</value>
+  </data>
+  <data name="FichierProtege" xml:space="preserve">
+    <value>„{0}“ ist durch ein Kennwort geschützt. Speichern Sie eine Kopie ohne Schutz und versuchen Sie es erneut.</value>
+  </data>
+  <data name="AucunePage" xml:space="preserve">
+    <value>„{0}“ ist nicht lesbar: Die Datei enthält keine Seiten.</value>
+  </data>
+  <data name="PdfInvalide" xml:space="preserve">
+    <value>„{0}“ ist nicht lesbar: Es ist keine gültige PDF-Datei oder sie ist beschädigt ({1}).</value>
+  </data>
+  <data name="FichierOrigine" xml:space="preserve">
+    <value>„{0}“ ist die Originaldatei, die nie verändert wird. Wählen Sie einen anderen Namen für die Kopie.</value>
+  </data>
+  <data name="CensureEchouee" xml:space="preserve">
+    <value>Das Schwärzen ist fehlgeschlagen, es wurde keine Kopie geschrieben: {0}</value>
+  </data>
+  <data name="PageInexistante" xml:space="preserve">
+    <value>Seite {0} ist nicht vorhanden: Das Dokument hat {1} Seite(n).</value>
+  </data>
+  <data name="ZoneInvalide" xml:space="preserve">
+    <value>Ungültiger Bereich auf Seite {0} ({1} ; {2} ; {3} × {4}): Er muss eine positive Größe haben und die Seite berühren ({5} × {6} Punkt).</value>
+  </data>
+  <data name="FormatImageInconnu" xml:space="preserve">
+    <value>Unter einem Bereich liegt ein Bild im Format {0}: Persienne kann dessen Pixel nicht löschen.</value>
+  </data>
+  <data name="ImageAbimee" xml:space="preserve">
+    <value>Ein Bild ist beschädigt ({0} Byte statt {1}): Es kann nicht geschwärzt werden.</value>
+  </data>
+  <data name="EspaceCouleursInconnu" xml:space="preserve">
+    <value>Ein Bild verwendet einen unbekannten Farbraum ({0}): Es kann nicht geschwärzt werden.</value>
+  </data>
+  <data name="JpegTailleInattendue" xml:space="preserve">
+    <value>Ein JPEG-Bild hat nicht die angegebene Größe: Es kann nicht geschwärzt werden.</value>
+  </data>
+  <data name="TropDImages" xml:space="preserve">
+    <value>Das Dokument enthält zu viele Bilder (mehr als {0}).</value>
+  </data>
+  <data name="ImagePresqueCouverte" xml:space="preserve">
+    <value>Ein Bild ist fast vollständig abgedeckt und kann nicht verarbeitet werden: Vergrößern Sie den Bereich, sodass er das ganze Bild abdeckt.</value>
+  </data>
+  <data name="TailleImageChangee" xml:space="preserve">
+    <value>pdfSweep hat die Größe eines Bildes verändert: Das Schwärzen wird abgebrochen.</value>
+  </data>
+  <data name="VerificationTexte" xml:space="preserve">
+    <value>Die Überprüfung ist fehlgeschlagen: Auf Seite {0} ist unter einem geschwärzten Bereich noch Text vorhanden. Es wurde keine Kopie geschrieben.</value>
+  </data>
+  <data name="VerificationPixels" xml:space="preserve">
+    <value>Die Überprüfung ist fehlgeschlagen: Auf Seite {0} sind unter einem geschwärzten Bereich noch Bildpixel vorhanden. Es wurde keine Kopie geschrieben.</value>
+  </data>
+  <data name="RechercheVide" xml:space="preserve">
+    <value>Die Suche ist leer: Geben Sie ein Wort oder einen Ausdruck ein.</value>
+  </data>
+  <data name="PlanLectureImpossible" xml:space="preserve">
+    <value>Der Plan „{0}“ kann nicht gelesen werden: Prüfen Sie, ob die Datei vorhanden ist und Sie Zugriff darauf haben.</value>
+  </data>
+  <data name="PlanMalEcrit" xml:space="preserve">
+    <value>Der Plan „{0}“ ist fehlerhaft geschrieben, Zeile {1} ({2}): {3}</value>
+  </data>
+  <data name="PlanIncomplet" xml:space="preserve">
+    <value>Der Plan „{0}“ ist unvollständig: Er braucht eine Liste „propositions“, jeder Eintrag mit mindestens einem Bereich in „zones“.</value>
+  </data>
+  <data name="PlanEcritureImpossible" xml:space="preserve">
+    <value>Der Plan „{0}“ kann nicht geschrieben werden: {1}</value>
+  </data>
+</root>

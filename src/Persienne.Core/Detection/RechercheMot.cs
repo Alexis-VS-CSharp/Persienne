@@ -17,7 +17,7 @@ public sealed class RechercheMot : IDetecteur
         var mots = Normalisation.Normaliser(expression).Texte.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         if (mots.Length == 0)
         {
-            throw new PersienneException("La recherche est vide : saisissez un mot ou une expression.");
+            throw new PersienneException(Textes.Lire("RechercheVide"));
         }
 
         // Une limite n'a de sens que du côté où l'expression finit par une lettre ou un chiffre : « @exemple » suit un nom.
