@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Aide" xml:space="preserve">
+    <value>Persienne lakt een pdf zwart: wat onder de zwarte vakken staat, wordt uit de kopie verwijderd.
+Het oorspronkelijke bestand wordt nooit gewijzigd.
+
+Gebruik:
+  persienne censurer &lt;invoer.pdf&gt; -o &lt;uitvoer.pdf&gt; [opties]
+      Schrijft een zwartgelakte kopie weg. Opties, te combineren (minstens één):
+        --mot &lt;tekst&gt;   elk voorkomen van het hele woord (herhaalbaar)
+        --auto          gevoelige gegevens: e-mailadressen, telefoonnummers, IBAN's, kaarten,
+                        Franse socialezekerheids-, SIREN- en SIRET-nummers
+        --zone pagina,x,y,breedte,hoogte
+                        een rechthoek, in punten, oorsprong linksboven (herhaalbaar).
+                        De enige manier om een gescande pagina zwart te lakken.
+        --plan &lt;plan.json&gt;
+                        de aanvaarde voorstellen van een nagekeken plan
+  persienne detecter &lt;invoer.pdf&gt; [--mot &lt;tekst&gt;] [--auto] [--ia] -o &lt;plan.json&gt;
+      Schrijft de voorstellen naar een plan dat u nakijkt, zonder iets zwart te lakken.
+      --ia stelt namen en adressen voor.
+      Zet in het plan "accepte": false om een voorstel te weigeren. Om een gebied toe te voegen:
+        { "zones": [ { "page": 1, "rectangle": { "x": 50, "y": 60, "largeur": 120, "hauteur": 14 } } ] }
+  persienne modele installer
+      Downloadt het AI-model (eenmalig). Daarna werkt alles offline.
+
+“censurer” heeft geen optie --ia: de voorstellen van de AI lopen altijd via het plan,
+dat u nakijkt vóór “censurer --plan”.</value>
+  </data>
+  <data name="VoirAide" xml:space="preserve">
+    <value>Help: “persienne --help”.</value>
+  </data>
+  <data name="CommandeNonReconnue" xml:space="preserve">
+    <value>Onbekende opdracht: “{0}”.</value>
+  </data>
+  <data name="OptionNonReconnue" xml:space="preserve">
+    <value>Onbekende optie: “{0}”.</value>
+  </data>
+  <data name="IaRefusee" xml:space="preserve">
+    <value>“censurer” aanvaardt --ia niet: de voorstellen van de AI moeten worden nagekeken. Voer “persienne detecter &lt;document.pdf&gt; --ia -o &lt;plan.json&gt;” uit, kijk het plan na en voer dan “censurer --plan” uit.</value>
+  </data>
+  <data name="DejaInstalle" xml:space="preserve">
+    <value>Het model is al geïnstalleerd in “{0}”.</value>
+  </data>
+  <data name="Telechargement" xml:space="preserve">
+    <value>Het model wordt gedownload ({0} MB)…</value>
+  </data>
+  <data name="Progression" xml:space="preserve">
+    <value>  {0}%</value>
+  </data>
+  <data name="Installe" xml:space="preserve">
+    <value>Model geïnstalleerd in “{0}”.</value>
+  </data>
+  <data name="QuoiCensurer" xml:space="preserve">
+    <value>Niets geeft aan wat er moet worden zwartgelakt: voeg --mot, --auto, --zone of --plan toe.</value>
+  </data>
+  <data name="QuoiDetecter" xml:space="preserve">
+    <value>Niets geeft aan wat er moet worden opgespoord: voeg --mot, --auto of --ia toe.</value>
+  </data>
+  <data name="CopieEcrite" xml:space="preserve">
+    <value>Zwartgelakte kopie weggeschreven naar “{0}” ({1} gebied(en)).</value>
+  </data>
+  <data name="PlanJson" xml:space="preserve">
+    <value>“{0}”: het plan is een JSON-bestand, geef het een naam die op .json eindigt.</value>
+  </data>
+  <data name="PropositionsEcrites" xml:space="preserve">
+    <value>{0} voorstel(len) weggeschreven naar “{1}”. Kijk dit plan na: de detectie kan iets missen of zich vergissen.</value>
+  </data>
+  <data name="Introuvable" xml:space="preserve">
+    <value>Let op: “{0}” is niet gevonden in de tekst van het document.</value>
+  </data>
+  <data name="RienACensurer" xml:space="preserve">
+    <value>Niets om zwart te lakken: er is geen bestand weggeschreven. Gebruik --zone op een gescande pagina zonder tekst.</value>
+  </data>
+  <data name="ValeurManquante" xml:space="preserve">
+    <value>Er ontbreekt een waarde na “{0}”.</value>
+  </data>
+  <data name="UneSortie" xml:space="preserve">
+    <value>Er is maar één uitvoerbestand (-o) toegestaan.</value>
+  </data>
+  <data name="UnPlan" xml:space="preserve">
+    <value>Er is maar één plan (--plan) toegestaan.</value>
+  </data>
+  <data name="UnDocument" xml:space="preserve">
+    <value>Eén document tegelijk: “{0}” is er te veel.</value>
+  </data>
+  <data name="DocumentManquant" xml:space="preserve">
+    <value>Het te lezen pdf-document ontbreekt.</value>
+  </data>
+  <data name="SortieManquante" xml:space="preserve">
+    <value>Het te schrijven bestand ontbreekt: voeg “-o &lt;bestand&gt;” toe.</value>
+  </data>
+  <data name="NomPlanManquant" xml:space="preserve">
+    <value>De naam van het plan ontbreekt na “--plan”.</value>
+  </data>
+  <data name="ZoneIllisible" xml:space="preserve">
+    <value>Onleesbaar gebied: “{0}”. Schrijf pagina,x,y,breedte,hoogte (bijvoorbeeld 1,50,60,120,14.5).</value>
+  </data>
+</root>

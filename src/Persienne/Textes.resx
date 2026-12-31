@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Aide" xml:space="preserve">
+    <value>Persienne redacts a PDF: whatever is under the black boxes is removed from the copy.
+The original file is never modified.
+
+Usage:
+  persienne censurer &lt;input.pdf&gt; -o &lt;output.pdf&gt; [options]
+      Writes a redacted copy. Options, which can be combined (at least one):
+        --mot &lt;text&gt;    every occurrence of the whole word (repeatable)
+        --auto          sensitive data: e-mail addresses, phone numbers, IBANs, cards,
+                        French social security, SIREN and SIRET numbers
+        --zone page,x,y,width,height
+                        a rectangle, in points, origin at the top left (repeatable).
+                        The only way to redact a scanned page.
+        --plan &lt;plan.json&gt;
+                        the accepted proposals of a reviewed plan
+  persienne detecter &lt;input.pdf&gt; [--mot &lt;text&gt;] [--auto] [--ia] -o &lt;plan.json&gt;
+      Writes the proposals to a plan for you to review, without redacting anything.
+      --ia proposes names and addresses.
+      In the plan, set "accepte": false to reject a proposal. To add an area:
+        { "zones": [ { "page": 1, "rectangle": { "x": 50, "y": 60, "largeur": 120, "hauteur": 14 } } ] }
+  persienne modele installer
+      Downloads the AI model (only once). After that, everything works offline.
+
+“censurer” has no --ia option: the AI's proposals always go through the plan,
+which you review before “censurer --plan”.</value>
+  </data>
+  <data name="VoirAide" xml:space="preserve">
+    <value>Help: “persienne --help”.</value>
+  </data>
+  <data name="CommandeNonReconnue" xml:space="preserve">
+    <value>Unrecognised command: “{0}”.</value>
+  </data>
+  <data name="OptionNonReconnue" xml:space="preserve">
+    <value>Unrecognised option: “{0}”.</value>
+  </data>
+  <data name="IaRefusee" xml:space="preserve">
+    <value>“censurer” does not accept --ia: the AI's proposals need reviewing. Run “persienne detecter &lt;document.pdf&gt; --ia -o &lt;plan.json&gt;”, review the plan, then “censurer --plan”.</value>
+  </data>
+  <data name="DejaInstalle" xml:space="preserve">
+    <value>The model is already installed in “{0}”.</value>
+  </data>
+  <data name="Telechargement" xml:space="preserve">
+    <value>Downloading the model ({0} MB)…</value>
+  </data>
+  <data name="Progression" xml:space="preserve">
+    <value>  {0}%</value>
+  </data>
+  <data name="Installe" xml:space="preserve">
+    <value>Model installed in “{0}”.</value>
+  </data>
+  <data name="QuoiCensurer" xml:space="preserve">
+    <value>Nothing says what to redact: add --mot, --auto, --zone or --plan.</value>
+  </data>
+  <data name="QuoiDetecter" xml:space="preserve">
+    <value>Nothing says what to detect: add --mot, --auto or --ia.</value>
+  </data>
+  <data name="CopieEcrite" xml:space="preserve">
+    <value>Redacted copy written to “{0}” ({1} area(s)).</value>
+  </data>
+  <data name="PlanJson" xml:space="preserve">
+    <value>“{0}”: the plan is a JSON file, give it a name ending in .json.</value>
+  </data>
+  <data name="PropositionsEcrites" xml:space="preserve">
+    <value>{0} proposal(s) written to “{1}”. Review this plan: detection can miss things or be wrong.</value>
+  </data>
+  <data name="Introuvable" xml:space="preserve">
+    <value>Warning: “{0}” was not found in the text of the document.</value>
+  </data>
+  <data name="RienACensurer" xml:space="preserve">
+    <value>Nothing to redact: no file was written. On a scanned page, without text, use --zone.</value>
+  </data>
+  <data name="ValeurManquante" xml:space="preserve">
+    <value>A value is missing after “{0}”.</value>
+  </data>
+  <data name="UneSortie" xml:space="preserve">
+    <value>Only one output file (-o) is allowed.</value>
+  </data>
+  <data name="UnPlan" xml:space="preserve">
+    <value>Only one plan (--plan) is allowed.</value>
+  </data>
+  <data name="UnDocument" xml:space="preserve">
+    <value>Only one document at a time: “{0}” is one too many.</value>
+  </data>
+  <data name="DocumentManquant" xml:space="preserve">
+    <value>The PDF document to read is missing.</value>
+  </data>
+  <data name="SortieManquante" xml:space="preserve">
+    <value>The file to write is missing: add “-o &lt;file&gt;”.</value>
+  </data>
+  <data name="NomPlanManquant" xml:space="preserve">
+    <value>The name of the plan is missing after “--plan”.</value>
+  </data>
+  <data name="ZoneIllisible" xml:space="preserve">
+    <value>Unreadable area: “{0}”. Write page,x,y,width,height (for example 1,50,60,120,14.5).</value>
+  </data>
+</root>
