@@ -22,11 +22,14 @@ internal enum Outil
 
 /// <summary>Une censure telle que le panneau la montre.</summary>
 /// <param name="Entete">« Page 2 » sur la première ligne d'une page, sinon nul.</param>
-internal sealed record Ligne(int Indice, bool Accepte, int Page, string Texte, string Type, string? Entete = null);
+internal sealed record Ligne(int Indice, bool Accepte, int Page, string Texte, string Type, string? Entete = null)
+{
+    public string LibelleCase => Textes.Formater("CensurerTexte", Texte);
+}
 
 public sealed partial class FenetrePrincipale : Window
 {
-    private static readonly FilePickerFileType Pdf = new("Document PDF") { Patterns = ["*.pdf"] };
+    private static FilePickerFileType Pdf => new(Textes.Lire("DocumentPdf")) { Patterns = ["*.pdf"] };
 
     private DocumentPdf? _document;
     private string _chemin = "";
@@ -144,7 +147,7 @@ public sealed partial class FenetrePrincipale : Window
         {
             var ancien = Echelle;
             _zoom = Math.Clamp(value, 0.25, 4);
-            LibelleZoom.Text = $"{Math.Round(_zoom * 100)} %";
+            LibelleZoom.Text = Textes.Formater("Zoom", Math.Round(_zoom * 100));
             var centre = new Vector(Defilement.Viewport.Width / 2, Defilement.Viewport.Height / 2);
             var position = ((Defilement.Offset + centre) * (Echelle / ancien)) - centre;
             foreach (var page in VuesPages)
@@ -173,13 +176,13 @@ public sealed partial class FenetrePrincipale : Window
         }
 
         Occuper(true);
-        Informer($"Ouverture de « {chemin} »…");
+        Informer(Textes.Formater("Ouverture", chemin));
         try
         {
             var document = await Task.Run(() => DocumentPdf.Ouvrir(chemin));
             if (PerteAVenir && !await ConfirmerPerte())
             {
-                Informer("Le document courant est conservé.");
+                Informer(Textes.Lire("DocumentConserve"));
                 return;
             }
 
@@ -204,18 +207,18 @@ public sealed partial class FenetrePrincipale : Window
 
         if (RelectureAttendue)
         {
-            Signaler("Rien n'a été exporté : relisez la liste, puis cliquez sur « Valider la relecture ».");
+            Signaler(Textes.Lire("ExportSansRelecture"));
             return;
         }
 
         var zones = _propositions.Where(p => p.Accepte).SelectMany(p => p.Zones).ToList();
         Occuper(true);
-        Informer("Censure et vérification de la copie en cours…");
+        Informer(Textes.Lire("CensureEnCours"));
         try
         {
             await Task.Run(() => document.Censurer(zones, destination));
             _nonExporte = false;
-            Informer($"Copie censurée enregistrée et vérifiée : {destination}", "succes");
+            Informer(Textes.Formater("CopieEnregistree", destination), "succes");
         }
         catch (PersienneException e)
         {
@@ -255,10 +258,10 @@ public sealed partial class FenetrePrincipale : Window
     private async Task ChercherAsync()
     {
         var expression = SaisieRecherche.Text ?? "";
-        await AnalyserAsync(() => new RechercheMot(expression), $"Aucune occurrence de « {expression.Trim()} » trouvée.");
+        await AnalyserAsync(() => new RechercheMot(expression), Textes.Formater("AucuneOccurrence", expression.Trim()));
     }
 
-    private Task RepererAsync() => AnalyserAsync(() => new ReperageDonnees(), "Aucune donnée sensible repérée.");
+    private Task RepererAsync() => AnalyserAsync(() => new ReperageDonnees(), Textes.Lire("AucuneDonnee"));
 
     private async Task AnalyserAsync(Func<IDetecteur> creer, string rien)
     {
@@ -268,7 +271,7 @@ public sealed partial class FenetrePrincipale : Window
         }
 
         Occuper(true);
-        Informer("Analyse du texte en cours…");
+        Informer(Textes.Lire("AnalyseEnCours"));
         try
         {
             var (trouvees, sansTexte) = await Task.Run(() => (document.Detecter(creer()), PagesSansTexte(document)));
@@ -280,7 +283,7 @@ public sealed partial class FenetrePrincipale : Window
         }
         catch (Exception e)
         {
-            Signaler($"L'analyse du texte a échoué, rien n'a été ajouté : {e.Message}");
+            Signaler(Textes.Formater("AnalyseEchouee", e.Message));
         }
         finally
         {
@@ -295,11 +298,11 @@ public sealed partial class FenetrePrincipale : Window
     private static string Bilan(int trouvees, int ajoutees, string rien, List<int> sansTexte)
     {
         var bilan = trouvees == 0 ? rien
-            : ajoutees == 0 ? $"Aucun nouveau résultat : {trouvees} trouvé(s), déjà dans la liste."
-            : $"{ajoutees} résultat(s) ajouté(s) à la liste.";
+            : ajoutees == 0 ? Textes.Formater("DejaListes", trouvees)
+            : Textes.Formater("Ajoutes", ajoutees);
         var images = sansTexte.Count == 0 ? ""
-            : $" Page(s) sans texte : {string.Join(", ", sansTexte)} — à censurer avec l'outil Rectangle.";
-        return $"{bilan} Les images et les pages scannées ne sont pas analysées.{images}";
+            : $" {Textes.Formater("PagesSansTexte", string.Join(", ", sansTexte))}";
+        return $"{bilan} {Textes.Lire("NonAnalysees")}{images}";
     }
 
     /// <summary>La case d'une ligne refuse la censure, ou la rétablit ; sa corbeille la supprime.</summary>
@@ -451,7 +454,7 @@ public sealed partial class FenetrePrincipale : Window
 
         Title = $"Persienne — {Path.GetFileName(chemin)}";
         NomDocument.Text = Path.GetFileName(chemin);
-        Informer($"{document.NombrePages} page(s). Tracez sur la page ce qui doit être censuré.");
+        Informer(Textes.Formater("DocumentOuvert", document.NombrePages));
         Actualiser();
         UpdateLayout(); // la largeur disponible n'est connue qu'une fois le volet et le panneau en place
         Zoom = Math.Min(1, ZoomAjuste);
@@ -469,10 +472,10 @@ public sealed partial class FenetrePrincipale : Window
         ChoisirSansDefiler(Math.Min(choisie, _propositions.Count - 1));
         var acceptees = _propositions.Count(p => p.Accepte);
         Relecture.IsVisible = RelectureAttendue;
-        Compte.Text = $"{acceptees} sur {_propositions.Count}";
-        FiltreToutes.Content = Filtre("Toutes", _propositions.Count);
-        FiltreAcceptees.Content = Filtre("À censurer", acceptees);
-        FiltreRefusees.Content = Filtre("Refusées", _propositions.Count - acceptees);
+        Compte.Text = Textes.Formater("Compte", acceptees, _propositions.Count);
+        FiltreToutes.Content = Filtre(Textes.Lire("FiltreToutes"), _propositions.Count);
+        FiltreAcceptees.Content = Filtre(Textes.Lire("FiltreAcceptees"), acceptees);
+        FiltreRefusees.Content = Filtre(Textes.Lire("FiltreRefusees"), _propositions.Count - acceptees);
 
         var ouvert = _document is not null;
         Accueil.IsVisible = !ouvert;
@@ -481,8 +484,10 @@ public sealed partial class FenetrePrincipale : Window
         Panneau.Width = _etroite ? 272 : 316;
         BoutonReperer.Classes.Set("etroit", _etroite);
         BoutonDetecter.Classes.Set("etroit", _etroite);
+        BoutonToutAccepter.Classes.Set("etroit", _etroite);
+        BoutonToutRefuser.Classes.Set("etroit", _etroite);
         MentionIa.IsVisible = NomDocument.IsVisible = !_etroite;
-        LibelleExport.Text = _etroite ? "Exporter…" : "Exporter la copie censurée…";
+        LibelleExport.Text = _etroite ? Textes.Lire("Exporter") : Textes.Lire("ExporterCopie");
         HorsLigne.IsVisible = !_etroite && !Progression.IsVisible;
 
         BoutonExporter.IsEnabled = ouvert && acceptees > 0 && !RelectureAttendue;
@@ -503,27 +508,27 @@ public sealed partial class FenetrePrincipale : Window
             .Where(l => FiltreAcceptees.IsChecked == true ? l.Accepte : FiltreRefusees.IsChecked != true || !l.Accepte)
             .OrderBy(l => l.Page) // tri stable : dans une page, l'ordre d'ajout
             .ToList();
-        return [.. lignes.Select((l, i) => i > 0 && lignes[i - 1].Page == l.Page ? l : l with { Entete = $"Page {l.Page}" })];
+        return [.. lignes.Select((l, i) => i > 0 && lignes[i - 1].Page == l.Page ? l : l with { Entete = Textes.Formater("Page", l.Page) })];
     }
 
     private static Ligne Decrire(Proposition p, int indice) => new(
         indice, p.Accepte, p.Zones[0].Page,
-        p.Texte.Length == 0 ? "Zone sans texte" : p.Texte.ReplaceLineEndings(" "),
-        Libelle(p) + (p.Accepte ? "" : ", refusée"));
+        p.Texte.Length == 0 ? Textes.Lire("ZoneSansTexte") : p.Texte.ReplaceLineEndings(" "),
+        p.Accepte ? Libelle(p) : Textes.Formater("LigneRefusee", Libelle(p)));
 
     private static string Libelle(Proposition p) => p.Categorie switch
     {
-        Categorie.Email => "E-mail",
-        Categorie.Telephone => "Téléphone",
+        Categorie.Email => Textes.Lire("Email"),
+        Categorie.Telephone => Textes.Lire("Telephone"),
         Categorie.Iban => "IBAN",
-        Categorie.CarteBancaire => "Carte bancaire",
-        Categorie.SecuriteSociale => "Numéro de sécurité sociale",
+        Categorie.CarteBancaire => Textes.Lire("CarteBancaire"),
+        Categorie.SecuriteSociale => Textes.Lire("SecuriteSociale"),
         Categorie.Siren => "SIREN",
         Categorie.Siret => "SIRET",
-        Categorie.Nom => "Nom",
-        Categorie.Adresse => "Adresse",
-        _ when p.Origine == Origine.Recherche => "Mot recherché",
-        _ => p.Texte.Length == 0 ? "Rectangle tracé à la main" : "Texte sélectionné",
+        Categorie.Nom => Textes.Lire("Nom"),
+        Categorie.Adresse => Textes.Lire("Adresse"),
+        _ when p.Origine == Origine.Recherche => Textes.Lire("MotRecherche"),
+        _ => p.Texte.Length == 0 ? Textes.Lire("RectangleTrace") : Textes.Lire("TexteSelectionne"),
     };
 
     private void Redessiner()
@@ -541,7 +546,7 @@ public sealed partial class FenetrePrincipale : Window
     {
         var milieu = Defilement.Offset.Y + (Defilement.Viewport.Height / 2);
         PageCourante = Math.Max(1, VuesPages.Count(v => v.Bounds.Y + Pages.Margin.Top < milieu));
-        LibellePage.Text = $"Page {PageCourante} sur {_vignettes.Count}";
+        LibellePage.Text = Textes.Formater("PageSur", PageCourante, _vignettes.Count);
         PageScannee.IsVisible = VuesPages.ElementAtOrDefault(PageCourante - 1)?.SansTexte == true;
         if (Vignettes.SelectedIndex != PageCourante - 1)
         {
@@ -588,7 +593,7 @@ public sealed partial class FenetrePrincipale : Window
 
     private async Task ChoisirDocument()
     {
-        var fichiers = await StorageProvider.OpenFilePickerAsync(new() { Title = "Ouvrir un PDF", FileTypeFilter = [Pdf] });
+        var fichiers = await StorageProvider.OpenFilePickerAsync(new() { Title = Textes.Lire("OuvrirTitre"), FileTypeFilter = [Pdf] });
         if (fichiers.Count > 0)
         {
             if (fichiers[0].TryGetLocalPath() is { } chemin)
@@ -597,20 +602,20 @@ public sealed partial class FenetrePrincipale : Window
             }
             else
             {
-                Signaler($"« {fichiers[0].Name} » n'est pas un fichier de cet ordinateur : copiez-le d'abord sur le disque.");
+                Signaler(Textes.Formater("FichierDistant", fichiers[0].Name));
             }
         }
     }
 
     /// <summary>Le nom proposé pour la copie, à côté de l'original.</summary>
-    internal string NomPropose => $"{Path.GetFileNameWithoutExtension(_chemin)}-censure.pdf";
+    internal string NomPropose => $"{Path.GetFileNameWithoutExtension(_chemin)}{Textes.Lire("SuffixeExport")}.pdf";
 
     private async Task ChoisirDestination()
     {
         var dossier = Path.GetDirectoryName(Path.GetFullPath(_chemin))!;
         var fichier = await StorageProvider.SaveFilePickerAsync(new()
         {
-            Title = "Exporter la copie censurée",
+            Title = Textes.Lire("ExporterTitre"),
             SuggestedFileName = NomPropose,
             SuggestedStartLocation = await StorageProvider.TryGetFolderFromPathAsync(dossier),
             DefaultExtension = "pdf",
@@ -625,7 +630,7 @@ public sealed partial class FenetrePrincipale : Window
             }
             else
             {
-                Signaler("La copie ne peut être enregistrée que sur cet ordinateur : choisissez un dossier du disque.");
+                Signaler(Textes.Lire("CopieDistante"));
             }
         }
     }
@@ -699,10 +704,10 @@ public sealed partial class FenetrePrincipale : Window
     }
 
     private Task<bool> DemanderConfirmation() => Demander(
-        _enFermeture ? "Fermer sans exporter ?" : "Abandonner les zones ?",
-        $"{_propositions.Count} zone(s) marquée(s) dans « {Path.GetFileName(_chemin)} » n'ont pas été exportées. Elles seront perdues.",
-        "Abandonner les zones",
-        "Revenir au document",
+        Textes.Lire(_enFermeture ? "FermerTitre" : "AbandonnerTitre"),
+        Textes.Formater("ZonesPerdues", _propositions.Count, Path.GetFileName(_chemin)),
+        Textes.Lire("Abandonner"),
+        Textes.Lire("Revenir"),
         danger: true);
 
     /// <summary>Une question à deux réponses ; Entrée et Échap choisissent le refus, sans conséquence.</summary>

@@ -142,7 +142,7 @@ internal sealed class VuePage : Control
         }
         catch (Exception e)
         {
-            _fenetre.Signaler($"Impossible d'afficher la page {Numero} : {e.Message}");
+            _fenetre.Signaler(Textes.Formater("AffichageImpossible", Numero, e.Message));
         }
     }
 
@@ -252,8 +252,8 @@ internal sealed class VuePage : Control
         else if (_fenetre.Outil == Outil.Texte && _texte.Value[0].Rectangles.All(r => r is null))
         {
             _fenetre.Informer(_erreurTexte is null
-                ? $"La page {Numero} n'a pas de texte sélectionnable (image ou scan) : utilisez l'outil Rectangle."
-                : $"Le texte de la page {Numero} n'a pas pu être lu ({_erreurTexte}) : utilisez l'outil Rectangle.");
+                ? Textes.Formater("PageSansSelection", Numero)
+                : Textes.Formater("TexteIllisible", Numero, _erreurTexte));
         }
     }
 

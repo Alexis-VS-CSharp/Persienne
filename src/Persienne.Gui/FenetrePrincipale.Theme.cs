@@ -36,7 +36,7 @@ public sealed partial class FenetrePrincipale
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
-                Signaler($"Le thème est appliqué, mais n'a pas pu être enregistré dans « {Themes.Fichier} » : {e.Message}");
+                Signaler(Textes.Formater("ThemeNonEnregistre", Themes.Fichier, e.Message));
             }
         }
 

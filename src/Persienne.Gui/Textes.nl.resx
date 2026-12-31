@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="HorsLigne" xml:space="preserve">
+    <value>Niets wordt online verzonden</value>
+  </data>
+  <data name="AucunDocument" xml:space="preserve">
+    <value>Geen document geopend</value>
+  </data>
+  <data name="Interrompre" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="Progression" xml:space="preserve">
+    <value>Voortgang</value>
+  </data>
+  <data name="OuvrirAide" xml:space="preserve">
+    <value>Een pdf openen (Ctrl+O)</value>
+  </data>
+  <data name="Ouvrir" xml:space="preserve">
+    <value>Openen…</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Thema</value>
+  </data>
+  <data name="ChoisirTheme" xml:space="preserve">
+    <value>Kies een thema</value>
+  </data>
+  <data name="Luminosite" xml:space="preserve">
+    <value>Helderheid</value>
+  </data>
+  <data name="Clair" xml:space="preserve">
+    <value>Licht</value>
+  </data>
+  <data name="Sombre" xml:space="preserve">
+    <value>Donker</value>
+  </data>
+  <data name="ThemeBleu" xml:space="preserve">
+    <value>Luikblauw</value>
+  </data>
+  <data name="ThemeOlivier" xml:space="preserve">
+    <value>Olijf</value>
+  </data>
+  <data name="ThemeGlycine" xml:space="preserve">
+    <value>Blauweregen</value>
+  </data>
+  <data name="ThemeBasque" xml:space="preserve">
+    <value>Baskisch rood</value>
+  </data>
+  <data name="ThemeArdoise" xml:space="preserve">
+    <value>Leisteen</value>
+  </data>
+  <data name="ThemeContraste" xml:space="preserve">
+    <value>Hoog contrast</value>
+  </data>
+  <data name="OutilTexte" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="OutilTexteAide" xml:space="preserve">
+    <value>Tekst met de muis markeren</value>
+  </data>
+  <data name="Rectangle" xml:space="preserve">
+    <value>Rechthoek</value>
+  </data>
+  <data name="RectangleAide" xml:space="preserve">
+    <value>Een rechthoek tekenen, voor afbeeldingen en gescande pagina's</value>
+  </data>
+  <data name="Annuler" xml:space="preserve">
+    <value>Ongedaan maken</value>
+  </data>
+  <data name="AnnulerAide" xml:space="preserve">
+    <value>Ongedaan maken (Ctrl+Z)</value>
+  </data>
+  <data name="Retablir" xml:space="preserve">
+    <value>Opnieuw</value>
+  </data>
+  <data name="RetablirAide" xml:space="preserve">
+    <value>Opnieuw (Ctrl+Y)</value>
+  </data>
+  <data name="ExporterAide" xml:space="preserve">
+    <value>Gelakte kopie exporteren (Ctrl+S)</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Pagina's</value>
+  </data>
+  <data name="RelisezTitre" xml:space="preserve">
+    <value>Controleer vóór het exporteren</value>
+  </data>
+  <data name="RelisezTexte" xml:space="preserve">
+    <value>De detectie kan namen of adressen missen. Afbeeldingen en gescande pagina's worden niet geanalyseerd.</value>
+  </data>
+  <data name="ValiderRelecture" xml:space="preserve">
+    <value>Controle bevestigen</value>
+  </data>
+  <data name="Chercher" xml:space="preserve">
+    <value>Zoeken</value>
+  </data>
+  <data name="MotACensurer" xml:space="preserve">
+    <value>Te lakken woord</value>
+  </data>
+  <data name="ChercherAide" xml:space="preserve">
+    <value>Hele woorden, zonder onderscheid tussen hoofdletters of accenten</value>
+  </data>
+  <data name="Reperer" xml:space="preserve">
+    <value>Gevoelige gegevens zoeken</value>
+  </data>
+  <data name="RepererAide" xml:space="preserve">
+    <value>E-mailadressen, telefoonnummers, IBAN, bankkaarten, Franse burgerservicenummers, SIREN en SIRET</value>
+  </data>
+  <data name="Detecter" xml:space="preserve">
+    <value>Namen en adressen detecteren</value>
+  </data>
+  <data name="DetecterAide" xml:space="preserve">
+    <value>Door een AI die op deze computer draait; het document wordt nergens heen verzonden</value>
+  </data>
+  <data name="IaLocale" xml:space="preserve">
+    <value>Lokale AI</value>
+  </data>
+  <data name="ZonesACensurer" xml:space="preserve">
+    <value>Te lakken zones</value>
+  </data>
+  <data name="ToutRetablir" xml:space="preserve">
+    <value>Alles herstellen</value>
+  </data>
+  <data name="ToutRefuser" xml:space="preserve">
+    <value>Alles weigeren</value>
+  </data>
+  <data name="AutomatiquesSeulement" xml:space="preserve">
+    <value>Alleen automatische resultaten</value>
+  </data>
+  <data name="CaseAide" xml:space="preserve">
+    <value>Aangevinkt: wordt gelakt. Niet aangevinkt: geweigerd.</value>
+  </data>
+  <data name="CensurerTexte" xml:space="preserve">
+    <value>Lakken: {0}</value>
+  </data>
+  <data name="SupprimerZone" xml:space="preserve">
+    <value>Zone verwijderen</value>
+  </data>
+  <data name="SupprimerZoneAide" xml:space="preserve">
+    <value>Zone verwijderen (Del)</value>
+  </data>
+  <data name="GlissezPdf" xml:space="preserve">
+    <value>Sleep een pdf hierheen</value>
+  </data>
+  <data name="OuvrezPdf" xml:space="preserve">
+    <value>Open een pdf</value>
+  </data>
+  <data name="ResteLocal" xml:space="preserve">
+    <value>Het document blijft op deze computer en het origineel wordt nooit gewijzigd.</value>
+  </data>
+  <data name="OuvrirBouton" xml:space="preserve">
+    <value>Een pdf openen…</value>
+  </data>
+  <data name="RaccourciOuvrir" xml:space="preserve">
+    <value>Ctrl+O</value>
+  </data>
+  <data name="PageScannee" xml:space="preserve">
+    <value>Gescande pagina, niet geanalyseerd. Markeer ze met het gereedschap Rechthoek.</value>
+  </data>
+  <data name="PagePrecedente" xml:space="preserve">
+    <value>Vorige pagina</value>
+  </data>
+  <data name="PageSuivante" xml:space="preserve">
+    <value>Volgende pagina</value>
+  </data>
+  <data name="ZoomArriere" xml:space="preserve">
+    <value>Uitzoomen</value>
+  </data>
+  <data name="ReduireAide" xml:space="preserve">
+    <value>Uitzoomen (Ctrl+muiswiel)</value>
+  </data>
+  <data name="ZoomAvant" xml:space="preserve">
+    <value>Inzoomen</value>
+  </data>
+  <data name="AgrandirAide" xml:space="preserve">
+    <value>Inzoomen (Ctrl+muiswiel)</value>
+  </data>
+  <data name="AjusterLargeur" xml:space="preserve">
+    <value>Aan breedte aanpassen</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="DocumentPdf" xml:space="preserve">
+    <value>Pdf-document</value>
+  </data>
+  <data name="Ouverture" xml:space="preserve">
+    <value>“{0}” wordt geopend…</value>
+  </data>
+  <data name="DocumentConserve" xml:space="preserve">
+    <value>Het huidige document blijft behouden.</value>
+  </data>
+  <data name="ExportSansRelecture" xml:space="preserve">
+    <value>Er is niets geëxporteerd: controleer de lijst en klik daarna op “Controle bevestigen”.</value>
+  </data>
+  <data name="CensureEnCours" xml:space="preserve">
+    <value>De kopie wordt gelakt en gecontroleerd…</value>
+  </data>
+  <data name="CopieEnregistree" xml:space="preserve">
+    <value>Gelakte kopie opgeslagen en gecontroleerd: {0}</value>
+  </data>
+  <data name="AucuneOccurrence" xml:space="preserve">
+    <value>“{0}” komt nergens voor.</value>
+  </data>
+  <data name="AucuneDonnee" xml:space="preserve">
+    <value>Geen gevoelige gegevens gevonden.</value>
+  </data>
+  <data name="AnalyseEnCours" xml:space="preserve">
+    <value>Tekst wordt geanalyseerd…</value>
+  </data>
+  <data name="AnalyseEchouee" xml:space="preserve">
+    <value>De tekstanalyse is mislukt, er is niets toegevoegd: {0}</value>
+  </data>
+  <data name="DejaListes" xml:space="preserve">
+    <value>Geen nieuw resultaat: {0} gevonden, staat al in de lijst.</value>
+  </data>
+  <data name="Ajoutes" xml:space="preserve">
+    <value>{0} resultaat/resultaten aan de lijst toegevoegd.</value>
+  </data>
+  <data name="NonAnalysees" xml:space="preserve">
+    <value>Afbeeldingen en gescande pagina's worden niet geanalyseerd.</value>
+  </data>
+  <data name="PagesSansTexte" xml:space="preserve">
+    <value>Pagina('s) zonder tekst: {0} — lak ze met het gereedschap Rechthoek.</value>
+  </data>
+  <data name="DocumentOuvert" xml:space="preserve">
+    <value>{0} pagina('s). Markeer op de pagina wat gelakt moet worden.</value>
+  </data>
+  <data name="Compte" xml:space="preserve">
+    <value>{0} van {1}</value>
+  </data>
+  <data name="FiltreToutes" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="FiltreAcceptees" xml:space="preserve">
+    <value>Te lakken</value>
+  </data>
+  <data name="FiltreRefusees" xml:space="preserve">
+    <value>Geweigerd</value>
+  </data>
+  <data name="Exporter" xml:space="preserve">
+    <value>Exporteren…</value>
+  </data>
+  <data name="ExporterCopie" xml:space="preserve">
+    <value>Gelakte kopie exporteren…</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Pagina {0}</value>
+  </data>
+  <data name="PageSur" xml:space="preserve">
+    <value>Pagina {0} van {1}</value>
+  </data>
+  <data name="ZoneSansTexte" xml:space="preserve">
+    <value>Zone zonder tekst</value>
+  </data>
+  <data name="LigneRefusee" xml:space="preserve">
+    <value>{0}, geweigerd</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Telephone" xml:space="preserve">
+    <value>Telefoonnummer</value>
+  </data>
+  <data name="CarteBancaire" xml:space="preserve">
+    <value>Bankkaart</value>
+  </data>
+  <data name="SecuriteSociale" xml:space="preserve">
+    <value>Burgerservicenummer</value>
+  </data>
+  <data name="Nom" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="Adresse" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="MotRecherche" xml:space="preserve">
+    <value>Gezocht woord</value>
+  </data>
+  <data name="RectangleTrace" xml:space="preserve">
+    <value>Met de hand getekende rechthoek</value>
+  </data>
+  <data name="TexteSelectionne" xml:space="preserve">
+    <value>Geselecteerde tekst</value>
+  </data>
+  <data name="OuvrirTitre" xml:space="preserve">
+    <value>Een pdf openen</value>
+  </data>
+  <data name="FichierDistant" xml:space="preserve">
+    <value>“{0}” is geen bestand op deze computer: kopieer het eerst naar de schijf.</value>
+  </data>
+  <data name="SuffixeExport" xml:space="preserve">
+    <value>-gelakt</value>
+  </data>
+  <data name="ExporterTitre" xml:space="preserve">
+    <value>Gelakte kopie exporteren</value>
+  </data>
+  <data name="CopieDistante" xml:space="preserve">
+    <value>De kopie kan alleen op deze computer worden opgeslagen: kies een map op de schijf.</value>
+  </data>
+  <data name="FermerTitre" xml:space="preserve">
+    <value>Sluiten zonder te exporteren?</value>
+  </data>
+  <data name="AbandonnerTitre" xml:space="preserve">
+    <value>Zones verwerpen?</value>
+  </data>
+  <data name="ZonesPerdues" xml:space="preserve">
+    <value>{0} zone(s) gemarkeerd in “{1}” zijn niet geëxporteerd. Ze gaan verloren.</value>
+  </data>
+  <data name="Abandonner" xml:space="preserve">
+    <value>Zones verwerpen</value>
+  </data>
+  <data name="Revenir" xml:space="preserve">
+    <value>Terug naar het document</value>
+  </data>
+  <data name="ConsigneIa" xml:space="preserve">
+    <value>start de detectie opnieuw: Persienne stelt dan voor het te downloaden</value>
+  </data>
+  <data name="PasTelecharge" xml:space="preserve">
+    <value>Het AI-model is niet gedownload: de detectie is niet uitgevoerd.</value>
+  </data>
+  <data name="Telechargement" xml:space="preserve">
+    <value>AI-model wordt gedownload…</value>
+  </data>
+  <data name="DetectionEnCours" xml:space="preserve">
+    <value>Namen en adressen worden gedetecteerd…</value>
+  </data>
+  <data name="AucunNom" xml:space="preserve">
+    <value>Geen naam of adres gedetecteerd.</value>
+  </data>
+  <data name="RelisezSuite" xml:space="preserve">
+    <value>Controleer vóór het exporteren.</value>
+  </data>
+  <data name="Interrompue" xml:space="preserve">
+    <value>Detectie gestopt: er is niets toegevoegd.</value>
+  </data>
+  <data name="DetectionEchouee" xml:space="preserve">
+    <value>De AI-detectie is mislukt, er is niets toegevoegd: {0}</value>
+  </data>
+  <data name="TelechargerTitre" xml:space="preserve">
+    <value>Detectiemodel downloaden?</value>
+  </data>
+  <data name="TelechargerQuestion" xml:space="preserve">
+    <value>Voor het detecteren van namen en adressen is een AI-model van ongeveer {0} MB nodig, dat eenmalig van huggingface.co wordt gedownload.
+
+Uw documenten worden nooit verzonden: de detectie gebeurt volledig op deze computer.</value>
+  </data>
+  <data name="TelechargerBouton" xml:space="preserve">
+    <value>Downloaden ({0} MB)</value>
+  </data>
+  <data name="PasMaintenant" xml:space="preserve">
+    <value>Niet nu</value>
+  </data>
+  <data name="RelectureValidee" xml:space="preserve">
+    <value>Controle bevestigd: u kunt de gelakte kopie exporteren.</value>
+  </data>
+  <data name="ThemeNonEnregistre" xml:space="preserve">
+    <value>Het thema is toegepast, maar kon niet in “{0}” worden opgeslagen: {1}</value>
+  </data>
+  <data name="AffichageImpossible" xml:space="preserve">
+    <value>Pagina {0} kan niet worden weergegeven: {1}</value>
+  </data>
+  <data name="PageSansSelection" xml:space="preserve">
+    <value>Pagina {0} heeft geen selecteerbare tekst (afbeelding of scan): gebruik het gereedschap Rechthoek.</value>
+  </data>
+  <data name="TexteIllisible" xml:space="preserve">
+    <value>De tekst van pagina {0} kon niet worden gelezen ({1}): gebruik het gereedschap Rechthoek.</value>
+  </data>
+</root>

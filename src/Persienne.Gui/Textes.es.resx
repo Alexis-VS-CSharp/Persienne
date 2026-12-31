@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="HorsLigne" xml:space="preserve">
+    <value>Nada se envía a internet</value>
+  </data>
+  <data name="AucunDocument" xml:space="preserve">
+    <value>Ningún documento abierto</value>
+  </data>
+  <data name="Interrompre" xml:space="preserve">
+    <value>Interrumpir</value>
+  </data>
+  <data name="Progression" xml:space="preserve">
+    <value>Progreso</value>
+  </data>
+  <data name="OuvrirAide" xml:space="preserve">
+    <value>Abrir un PDF (Ctrl+O)</value>
+  </data>
+  <data name="Ouvrir" xml:space="preserve">
+    <value>Abrir…</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="ChoisirTheme" xml:space="preserve">
+    <value>Elegir un tema</value>
+  </data>
+  <data name="Luminosite" xml:space="preserve">
+    <value>Luminosidad</value>
+  </data>
+  <data name="Clair" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="Sombre" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="ThemeBleu" xml:space="preserve">
+    <value>Azul persiana</value>
+  </data>
+  <data name="ThemeOlivier" xml:space="preserve">
+    <value>Olivo</value>
+  </data>
+  <data name="ThemeGlycine" xml:space="preserve">
+    <value>Glicina</value>
+  </data>
+  <data name="ThemeBasque" xml:space="preserve">
+    <value>Rojo vasco</value>
+  </data>
+  <data name="ThemeArdoise" xml:space="preserve">
+    <value>Pizarra</value>
+  </data>
+  <data name="ThemeContraste" xml:space="preserve">
+    <value>Alto contraste</value>
+  </data>
+  <data name="OutilTexte" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="OutilTexteAide" xml:space="preserve">
+    <value>Marcar texto con el ratón</value>
+  </data>
+  <data name="Rectangle" xml:space="preserve">
+    <value>Rectángulo</value>
+  </data>
+  <data name="RectangleAide" xml:space="preserve">
+    <value>Trazar un rectángulo, para imágenes y páginas escaneadas</value>
+  </data>
+  <data name="Annuler" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="AnnulerAide" xml:space="preserve">
+    <value>Deshacer (Ctrl+Z)</value>
+  </data>
+  <data name="Retablir" xml:space="preserve">
+    <value>Rehacer</value>
+  </data>
+  <data name="RetablirAide" xml:space="preserve">
+    <value>Rehacer (Ctrl+Y)</value>
+  </data>
+  <data name="ExporterAide" xml:space="preserve">
+    <value>Exportar la copia censurada (Ctrl+S)</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Páginas</value>
+  </data>
+  <data name="RelisezTitre" xml:space="preserve">
+    <value>Revise antes de exportar</value>
+  </data>
+  <data name="RelisezTexte" xml:space="preserve">
+    <value>La detección puede pasar por alto nombres o direcciones. Las imágenes y las páginas escaneadas no se analizan.</value>
+  </data>
+  <data name="ValiderRelecture" xml:space="preserve">
+    <value>Confirmar la revisión</value>
+  </data>
+  <data name="Chercher" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="MotACensurer" xml:space="preserve">
+    <value>Palabra a censurar</value>
+  </data>
+  <data name="ChercherAide" xml:space="preserve">
+    <value>Palabras completas, sin distinguir mayúsculas ni acentos</value>
+  </data>
+  <data name="Reperer" xml:space="preserve">
+    <value>Localizar datos sensibles</value>
+  </data>
+  <data name="RepererAide" xml:space="preserve">
+    <value>Correos, teléfonos, IBAN, tarjetas bancarias, números franceses de la seguridad social, SIREN y SIRET</value>
+  </data>
+  <data name="Detecter" xml:space="preserve">
+    <value>Detectar nombres y direcciones</value>
+  </data>
+  <data name="DetecterAide" xml:space="preserve">
+    <value>Con una IA que funciona en este equipo; el documento no se envía a ninguna parte</value>
+  </data>
+  <data name="IaLocale" xml:space="preserve">
+    <value>IA local</value>
+  </data>
+  <data name="ZonesACensurer" xml:space="preserve">
+    <value>Zonas a censurar</value>
+  </data>
+  <data name="ToutRetablir" xml:space="preserve">
+    <value>Restaurar todo</value>
+  </data>
+  <data name="ToutRefuser" xml:space="preserve">
+    <value>Rechazar todo</value>
+  </data>
+  <data name="AutomatiquesSeulement" xml:space="preserve">
+    <value>Solo resultados automáticos</value>
+  </data>
+  <data name="CaseAide" xml:space="preserve">
+    <value>Marcada: se censurará. Sin marcar: rechazada.</value>
+  </data>
+  <data name="CensurerTexte" xml:space="preserve">
+    <value>Censurar: {0}</value>
+  </data>
+  <data name="SupprimerZone" xml:space="preserve">
+    <value>Eliminar la zona</value>
+  </data>
+  <data name="SupprimerZoneAide" xml:space="preserve">
+    <value>Eliminar la zona (Supr)</value>
+  </data>
+  <data name="GlissezPdf" xml:space="preserve">
+    <value>Arrastre aquí un PDF</value>
+  </data>
+  <data name="OuvrezPdf" xml:space="preserve">
+    <value>Abra un PDF</value>
+  </data>
+  <data name="ResteLocal" xml:space="preserve">
+    <value>El documento se queda en este equipo y el original nunca se modifica.</value>
+  </data>
+  <data name="OuvrirBouton" xml:space="preserve">
+    <value>Abrir un PDF…</value>
+  </data>
+  <data name="RaccourciOuvrir" xml:space="preserve">
+    <value>Ctrl+O</value>
+  </data>
+  <data name="PageScannee" xml:space="preserve">
+    <value>Página escaneada, no analizada. Márquela con la herramienta Rectángulo.</value>
+  </data>
+  <data name="PagePrecedente" xml:space="preserve">
+    <value>Página anterior</value>
+  </data>
+  <data name="PageSuivante" xml:space="preserve">
+    <value>Página siguiente</value>
+  </data>
+  <data name="ZoomArriere" xml:space="preserve">
+    <value>Alejar</value>
+  </data>
+  <data name="ReduireAide" xml:space="preserve">
+    <value>Alejar (Ctrl+rueda)</value>
+  </data>
+  <data name="ZoomAvant" xml:space="preserve">
+    <value>Acercar</value>
+  </data>
+  <data name="AgrandirAide" xml:space="preserve">
+    <value>Acercar (Ctrl+rueda)</value>
+  </data>
+  <data name="AjusterLargeur" xml:space="preserve">
+    <value>Ajustar a la anchura</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="DocumentPdf" xml:space="preserve">
+    <value>Documento PDF</value>
+  </data>
+  <data name="Ouverture" xml:space="preserve">
+    <value>Abriendo «{0}»…</value>
+  </data>
+  <data name="DocumentConserve" xml:space="preserve">
+    <value>Se conserva el documento actual.</value>
+  </data>
+  <data name="ExportSansRelecture" xml:space="preserve">
+    <value>No se ha exportado nada: revise la lista y haga clic en «Confirmar la revisión».</value>
+  </data>
+  <data name="CensureEnCours" xml:space="preserve">
+    <value>Censurando y comprobando la copia…</value>
+  </data>
+  <data name="CopieEnregistree" xml:space="preserve">
+    <value>Copia censurada guardada y comprobada: {0}</value>
+  </data>
+  <data name="AucuneOccurrence" xml:space="preserve">
+    <value>No se ha encontrado «{0}».</value>
+  </data>
+  <data name="AucuneDonnee" xml:space="preserve">
+    <value>No se han encontrado datos sensibles.</value>
+  </data>
+  <data name="AnalyseEnCours" xml:space="preserve">
+    <value>Analizando el texto…</value>
+  </data>
+  <data name="AnalyseEchouee" xml:space="preserve">
+    <value>El análisis del texto ha fallado, no se ha añadido nada: {0}</value>
+  </data>
+  <data name="DejaListes" xml:space="preserve">
+    <value>Ningún resultado nuevo: {0} encontrados, ya están en la lista.</value>
+  </data>
+  <data name="Ajoutes" xml:space="preserve">
+    <value>{0} resultado(s) añadido(s) a la lista.</value>
+  </data>
+  <data name="NonAnalysees" xml:space="preserve">
+    <value>Las imágenes y las páginas escaneadas no se analizan.</value>
+  </data>
+  <data name="PagesSansTexte" xml:space="preserve">
+    <value>Página(s) sin texto: {0} — censúrelas con la herramienta Rectángulo.</value>
+  </data>
+  <data name="DocumentOuvert" xml:space="preserve">
+    <value>{0} página(s). Marque en la página lo que se debe censurar.</value>
+  </data>
+  <data name="Compte" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="FiltreToutes" xml:space="preserve">
+    <value>Todas</value>
+  </data>
+  <data name="FiltreAcceptees" xml:space="preserve">
+    <value>A censurar</value>
+  </data>
+  <data name="FiltreRefusees" xml:space="preserve">
+    <value>Rechazadas</value>
+  </data>
+  <data name="Exporter" xml:space="preserve">
+    <value>Exportar…</value>
+  </data>
+  <data name="ExporterCopie" xml:space="preserve">
+    <value>Exportar la copia censurada…</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Página {0}</value>
+  </data>
+  <data name="PageSur" xml:space="preserve">
+    <value>Página {0} de {1}</value>
+  </data>
+  <data name="ZoneSansTexte" xml:space="preserve">
+    <value>Zona sin texto</value>
+  </data>
+  <data name="LigneRefusee" xml:space="preserve">
+    <value>{0}, rechazada</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
+  <data name="Telephone" xml:space="preserve">
+    <value>Teléfono</value>
+  </data>
+  <data name="CarteBancaire" xml:space="preserve">
+    <value>Tarjeta bancaria</value>
+  </data>
+  <data name="SecuriteSociale" xml:space="preserve">
+    <value>Número de la seguridad social</value>
+  </data>
+  <data name="Nom" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Adresse" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="MotRecherche" xml:space="preserve">
+    <value>Palabra buscada</value>
+  </data>
+  <data name="RectangleTrace" xml:space="preserve">
+    <value>Rectángulo trazado a mano</value>
+  </data>
+  <data name="TexteSelectionne" xml:space="preserve">
+    <value>Texto seleccionado</value>
+  </data>
+  <data name="OuvrirTitre" xml:space="preserve">
+    <value>Abrir un PDF</value>
+  </data>
+  <data name="FichierDistant" xml:space="preserve">
+    <value>«{0}» no es un archivo de este equipo: cópielo primero al disco.</value>
+  </data>
+  <data name="SuffixeExport" xml:space="preserve">
+    <value>-censurado</value>
+  </data>
+  <data name="ExporterTitre" xml:space="preserve">
+    <value>Exportar la copia censurada</value>
+  </data>
+  <data name="CopieDistante" xml:space="preserve">
+    <value>La copia solo se puede guardar en este equipo: elija una carpeta del disco.</value>
+  </data>
+  <data name="FermerTitre" xml:space="preserve">
+    <value>¿Cerrar sin exportar?</value>
+  </data>
+  <data name="AbandonnerTitre" xml:space="preserve">
+    <value>¿Descartar las zonas?</value>
+  </data>
+  <data name="ZonesPerdues" xml:space="preserve">
+    <value>{0} zona(s) marcada(s) en «{1}» no se han exportado. Se perderán.</value>
+  </data>
+  <data name="Abandonner" xml:space="preserve">
+    <value>Descartar las zonas</value>
+  </data>
+  <data name="Revenir" xml:space="preserve">
+    <value>Volver al documento</value>
+  </data>
+  <data name="ConsigneIa" xml:space="preserve">
+    <value>vuelva a lanzar la detección: Persienne le propondrá descargarlo</value>
+  </data>
+  <data name="PasTelecharge" xml:space="preserve">
+    <value>El modelo de IA no se ha descargado: no se ha hecho la detección.</value>
+  </data>
+  <data name="Telechargement" xml:space="preserve">
+    <value>Descargando el modelo de IA…</value>
+  </data>
+  <data name="DetectionEnCours" xml:space="preserve">
+    <value>Detectando nombres y direcciones…</value>
+  </data>
+  <data name="AucunNom" xml:space="preserve">
+    <value>No se ha detectado ningún nombre ni dirección.</value>
+  </data>
+  <data name="RelisezSuite" xml:space="preserve">
+    <value>Revise antes de exportar.</value>
+  </data>
+  <data name="Interrompue" xml:space="preserve">
+    <value>Detección interrumpida: no se ha añadido nada.</value>
+  </data>
+  <data name="DetectionEchouee" xml:space="preserve">
+    <value>La detección por IA ha fallado, no se ha añadido nada: {0}</value>
+  </data>
+  <data name="TelechargerTitre" xml:space="preserve">
+    <value>¿Descargar el modelo de detección?</value>
+  </data>
+  <data name="TelechargerQuestion" xml:space="preserve">
+    <value>La detección de nombres y direcciones necesita un modelo de IA de unos {0} MB, que se descarga una sola vez desde huggingface.co.
+
+Sus documentos nunca se envían: la detección se hace por completo en este equipo.</value>
+  </data>
+  <data name="TelechargerBouton" xml:space="preserve">
+    <value>Descargar ({0} MB)</value>
+  </data>
+  <data name="PasMaintenant" xml:space="preserve">
+    <value>Ahora no</value>
+  </data>
+  <data name="RelectureValidee" xml:space="preserve">
+    <value>Revisión confirmada: puede exportar la copia censurada.</value>
+  </data>
+  <data name="ThemeNonEnregistre" xml:space="preserve">
+    <value>El tema se ha aplicado, pero no se ha podido guardar en «{0}»: {1}</value>
+  </data>
+  <data name="AffichageImpossible" xml:space="preserve">
+    <value>No se puede mostrar la página {0}: {1}</value>
+  </data>
+  <data name="PageSansSelection" xml:space="preserve">
+    <value>La página {0} no tiene texto seleccionable (imagen o escaneo): use la herramienta Rectángulo.</value>
+  </data>
+  <data name="TexteIllisible" xml:space="preserve">
+    <value>No se ha podido leer el texto de la página {0} ({1}): use la herramienta Rectángulo.</value>
+  </data>
+</root>

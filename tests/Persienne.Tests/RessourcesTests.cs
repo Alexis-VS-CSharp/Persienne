@@ -58,6 +58,7 @@ public sealed class RessourcesTests
     [InlineData("Persienne.Core")]
     [InlineData("Persienne")]
     [InlineData("Persienne.Ia")]
+    [InlineData("Persienne.Gui")]
     public void Every_key_read_by_the_code_exists(string projet)
     {
         var dossier = Path.Combine(Sources, projet);
