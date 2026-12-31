@@ -1,62 +1,63 @@
-# Politique de confidentialité de Persienne
+English | [Français](CONFIDENTIALITE.fr.md) | [Deutsch](CONFIDENTIALITE.de.md) | [Nederlands](CONFIDENTIALITE.nl.md) | [Español](CONFIDENTIALITE.es.md)
 
-Dernière mise à jour : 30 décembre 2026.
+# Persienne privacy policy
 
-Cette politique est publiée par l'éditeur de Persienne (compte GitHub
-[Alexis-VS-CSharp](https://github.com/Alexis-VS-CSharp)). Elle vaut pour l'application Persienne,
-quelle que soit la façon de l'installer, et pour sa ligne de commande.
+Last updated: 31 December 2026.
 
-## En résumé
+This policy is published by the publisher of Persienne (GitHub account
+[Alexis-VS-CSharp](https://github.com/Alexis-VS-CSharp)). It applies to the Persienne application,
+however you install it, and to its command line.
 
-- Vos documents sont traités sur votre ordinateur. Persienne ne les envoie nulle part.
-- Persienne n'a ni compte utilisateur, ni télémétrie, ni statistiques d'usage, ni publicité.
-- L'éditeur de Persienne ne reçoit aucune donnée de l'application.
+## In short
 
-## Vos documents
+- Your documents are processed on your computer. Persienne does not send them anywhere.
+- Persienne has no user account, no telemetry, no usage statistics and no advertising.
+- The publisher of Persienne receives no data from the application.
 
-Un PDF peut contenir des informations personnelles (noms, adresses, numéros). Persienne les lit
-sur votre ordinateur pour vous proposer ce qu'il faut censurer, y compris avec son modèle d'IA,
-puis écrit la copie censurée à l'endroit que vous choisissez. Votre fichier d'origine n'est pas
-modifié.
+## Your documents
 
-L'application ne garde ni historique ni copie de vos documents. La ligne de commande peut, à
-votre demande, écrire un fichier qui liste les passages repérés : il contient ces passages en
-clair. Il reste sur votre ordinateur, et c'est à vous de le supprimer.
+A PDF may contain personal information (names, addresses, numbers). Persienne reads it on your
+computer to suggest what should be redacted, including with its AI model, then writes the redacted
+copy wherever you choose. Your original file is not modified.
 
-## Le seul accès à Internet : le modèle d'IA
+The application keeps no history and no copy of your documents. The command line can, at your
+request, write a file listing the passages found: it contains those passages in clear text. It
+stays on your computer, and it is up to you to delete it.
 
-Pour trouver les noms et les adresses, Persienne a besoin d'un modèle d'IA (environ 476 Mo). Il
-n'est téléchargé que si vous le demandez : dans l'application, après avoir cliqué sur
-**Télécharger** ; en ligne de commande, avec la commande d'installation du modèle. Il vient du
-site [huggingface.co](https://huggingface.co) et des serveurs vers lesquels ce site redirige.
+## The only Internet access: the AI model
 
-Comme pour tout téléchargement, ces serveurs voient alors votre **adresse IP** et les
-informations techniques de la connexion. Persienne ne leur envoie ni document, ni extrait de
-document. Le traitement de ces informations par Hugging Face est décrit dans sa
-[politique de confidentialité](https://huggingface.co/privacy).
+To find names and addresses, Persienne needs an AI model (about 476 MB). It is downloaded only if
+you ask for it: in the application, after clicking **Download**; on the command line, with the
+model installation command. It comes from the site [huggingface.co](https://huggingface.co) and
+from the servers that site redirects to.
 
-Une fois le modèle téléchargé, Persienne fonctionne hors ligne.
+As with any download, those servers then see your **IP address** and the technical details of the
+connection. Persienne sends them no document and no extract from a document. How Hugging Face
+processes this information is described in its
+[privacy policy](https://huggingface.co/privacy).
 
-## Ce qui est enregistré sur votre ordinateur
+Once the model has been downloaded, Persienne works offline.
 
-Dans un dossier `Persienne` de vos données d'application :
+## What is stored on your computer
 
-- le modèle d'IA, si vous l'avez téléchargé ;
-- le thème de couleurs que vous avez choisi.
+In a `Persienne` folder within your application data:
 
-Vous pouvez supprimer ce dossier à tout moment. Le [README](README.md) explique où le trouver.
+- the AI model, if you downloaded it;
+- the colour theme you chose.
 
-## Ce qui ne dépend pas de Persienne
+You can delete this folder at any time. The [README](README.md) explains where to find it.
 
-Le Microsoft Store, Windows et GitHub peuvent collecter leurs propres informations (par exemple
-lors d'un téléchargement, d'une installation ou d'un plantage), selon leurs règles et vos
-réglages. Persienne ne leur transmet pas vos documents.
+## What does not depend on Persienne
 
-## Vos droits et contact
+The Microsoft Store, Windows and GitHub may collect their own information (for example during a
+download, an installation or a crash), according to their rules and your settings. Persienne does
+not pass your documents on to them.
 
-L'éditeur ne détenant aucune donnée issue de l'application, il n'a rien à consulter, corriger ou
-effacer de son côté. Pour toute question, ouvrez un message sur la page
-[Issues du dépôt](https://github.com/Alexis-VS-CSharp/Persienne/issues). Cette page est
-publique : n'y joignez aucun document et n'y écrivez aucune information personnelle.
+## Your rights and contact
 
-Si le fonctionnement de Persienne change, cette page et sa date seront mises à jour.
+As the publisher holds no data from the application, there is nothing for it to access, correct or
+erase on its side. For any question, open a message on the
+[repository's Issues page](https://github.com/Alexis-VS-CSharp/Persienne/issues). This page is
+public: do not attach any document and do not write any personal information there.
+
+If the way Persienne works changes, this page and its date will be updated.

@@ -6,11 +6,19 @@ namespace Persienne.Tests;
 /// <summary>GUIDE-STORE.md et CONFIDENTIALITE.md, suivis à la main : ils ne doivent pas s'écarter de la publication.</summary>
 public sealed class GuideStoreTests
 {
-    [Fact]
-    public void The_guide_names_what_the_workflow_reads_and_produces()
+    // L'anglais garde le nom sans suffixe : l'adresse de CONFIDENTIALITE.md est celle donnée au Store.
+    private static readonly string[] Suffixes = ["", ".fr", ".de", ".nl", ".es"];
+
+    public static TheoryData<string> Guides => Documents("GUIDE-STORE");
+
+    public static TheoryData<string> Politiques => Documents("CONFIDENTIALITE");
+
+    [Theory]
+    [MemberData(nameof(Guides))]
+    public void Each_guide_names_what_the_workflow_reads_and_produces(string document)
     {
         var workflow = Lire(".github", "workflows", "publication.yml");
-        var guide = Lire("GUIDE-STORE.md");
+        var guide = Lire(document);
         var variables = Regex.Matches(workflow, @"vars\.(STORE_\w+)").Select(m => m.Groups[1].Value).ToList();
 
         Assert.NotEmpty(variables);
@@ -22,12 +30,43 @@ public sealed class GuideStoreTests
         }
     }
 
+    // Le paquet déclare cinq langues : Partner Center attend une fiche pour chacune.
+    [Theory]
+    [MemberData(nameof(Guides))]
+    public void Each_guide_gives_a_store_listing_in_every_language(string document)
+    {
+        var guide = Lire(document);
+
+        Assert.All(new[] { "en-US", "fr-FR", "de-DE", "nl-NL", "es-ES" }, langue =>
+        {
+            Assert.Contains($"`{langue}`", guide);
+            Assert.Contains($"({langue})** — **Description**", guide);
+            Assert.Contains($"({langue})** — **Additional license terms**", guide);
+        });
+    }
+
+    [Theory]
+    [MemberData(nameof(Guides))]
+    [MemberData(nameof(Politiques))]
+    public void Each_document_links_to_the_other_languages_and_its_own_readme(string document)
+    {
+        var parties = document.Split('.');
+        var (nom, suffixe) = (parties[0], parties.Length == 3 ? "." + parties[1] : "");
+        var texte = Lire(document);
+        var liens = texte.Split('\n')[0];
+
+        Assert.All(Suffixes.Where(s => s != suffixe), autre => Assert.Contains($"]({nom}{autre}.md)", liens));
+        Assert.Contains($"[README](README{suffixe}.md)", texte);
+    }
+
     // Publiés avec le dépôt : aucune adresse à collecter.
     [Theory]
-    [InlineData("GUIDE-STORE.md")]
-    [InlineData("CONFIDENTIALITE.md")]
+    [MemberData(nameof(Guides))]
+    [MemberData(nameof(Politiques))]
     public void The_public_documents_carry_no_email_address(string document) =>
         Assert.DoesNotMatch(@"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+", Lire(document));
+
+    private static TheoryData<string> Documents(string nom) => new(Suffixes.Select(s => $"{nom}{s}.md"));
 
     private static string Lire(params string[] chemin) => File.ReadAllText(Path.Combine([Racine(), .. chemin]));
 
