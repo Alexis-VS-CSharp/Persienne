@@ -1,9 +1,18 @@
 # Persienne
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/persienne-fr-dark.png">
+    <img alt="Persienne : censurez vos PDF pour de bon. Traitement local, logiciel libre." src="docs/images/persienne-fr-light.png" width="100%">
+  </picture>
+</p>
+
 Persienne censure un fichier PDF sur votre ordinateur. Vous choisissez ce qui doit disparaître,
 et Persienne écrit une **copie** dans laquelle ce qui se trouve sous les carrés noirs est retiré
 pour de bon : ce n'est pas un simple dessin posé par-dessus. **Votre fichier d'origine n'est
 jamais modifié.**
+
+![Masquer n'est pas supprimer : sous un simple cache noir, le nom « Camille Verdelais » se retrouve encore ; dans la copie censurée, il n'y est plus.](docs/images/comparaison-fr.png)
 
 ## Télécharger Persienne
 
@@ -201,6 +210,8 @@ ordinateur. Ce téléchargement est le seul moment où Persienne utilise Interne
 fonctionne hors ligne.
 
 ## Censurer un PDF
+
+![Tout se passe sur votre ordinateur : PDF original, sélection et détection, relecture, copie censurée. L'original reste intact.](docs/images/fonctionnement-fr.png)
 
 1. **Ouvrir** : cliquez sur **Ouvrir…** (ou **Ouvrir un PDF…** sur l'écran d'accueil). Sous
    Windows, vous pouvez aussi glisser le PDF dans la fenêtre ; sous Linux, cela ne fonctionne
