@@ -60,6 +60,8 @@ public sealed class GuideStoreTests
             .Select(cle => string.Format(textes[cle], ModeleIa.Taille / 1_000_000));
 
         Assert.Equal(attendus, Regex.Matches(note, "\"([^\"]+)\"").Select(m => m.Groups[1].Value));
+        Assert.Contains("follows the Windows display language", note);
+        Assert.Contains($"{ModeleIa.Taille / 1_000_000} MB AI model", note);
     }
 
     [Theory]
