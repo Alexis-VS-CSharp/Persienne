@@ -23,6 +23,15 @@ public class LangueTests
         Assert.Equal(attendue, Langue.Choisir(variable, CultureInfo.GetCultureInfo(systeme)).Name);
 
     [Theory]
+    [InlineData(null, "fr-FR", "de", "de")] // le choix de l'application l'emporte sur le système
+    [InlineData("es", "fr-FR", "de", "es")] // et la variable sur le choix
+    [InlineData(null, "fr-FR", null, "fr")]
+    [InlineData(null, "fr-FR", "", "fr")]
+    [InlineData(null, "nl-NL", "it", "nl")] // un choix inconnu revient au système
+    public void A_saved_choice_comes_between_the_variable_and_the_system(string? variable, string systeme, string? choisie, string attendue) =>
+        Assert.Equal(attendue, Langue.Choisir(variable, CultureInfo.GetCultureInfo(systeme), choisie).Name);
+
+    [Theory]
     [InlineData("en", "The search is empty", "cannot be loaded on this system")]
     [InlineData("fr", "La recherche est vide", "ne se charge pas sur ce système")]
     [InlineData("de", "Die Suche ist leer", "lässt sich auf diesem System nicht laden")]

@@ -3,7 +3,7 @@ using Avalonia.Controls;
 
 namespace Persienne.Gui;
 
-/// <summary>Le menu des thèmes : la luminosité et le jeu de couleurs, appliqués à toute l'application.</summary>
+/// <summary>Les thèmes des Réglages : la luminosité et le jeu de couleurs, appliqués à toute l'application.</summary>
 public sealed partial class FenetrePrincipale
 {
     private void PreparerChoixDuTheme()
@@ -40,7 +40,7 @@ public sealed partial class FenetrePrincipale
             }
         }
 
-        ((Flyout)BoutonTheme.Flyout!).Opening += (_, _) => Montrer();
+        BoutonReglages.Click += (_, _) => Montrer();
         ModeClair.Click += (_, _) => Choisir(Courant() / 2, 0);
         ModeSombre.Click += (_, _) => Choisir(Courant() / 2, 1);
         for (var i = 0; i < couleurs.Length; i++)

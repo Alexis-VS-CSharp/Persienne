@@ -10,7 +10,7 @@ using Xunit;
 namespace Persienne.Gui.Tests;
 
 /// <summary>
-/// Le menu des thèmes. L'application est partagée par tous les tests : un test qui change de thème rétablit le bleu
+/// Les thèmes des Réglages. L'application est partagée par tous les tests : un test qui change de thème rétablit le bleu
 /// clair lui-même, car Dispose n'est pas appelé sur le fil de l'interface.
 /// </summary>
 public sealed class ThemeTests : BancDeFenetre, IDisposable
@@ -27,6 +27,8 @@ public sealed class ThemeTests : BancDeFenetre, IDisposable
 
     private static void Cliquer(Window fenetre, Control controle)
     {
+        controle.BringIntoView(); // les Réglages défilent
+        Stabiliser();
         var centre = controle.TranslatePoint(new Point(controle.Bounds.Width / 2, controle.Bounds.Height / 2), fenetre)!.Value;
         fenetre.MouseDown(centre, MouseButton.Left);
         fenetre.MouseUp(centre, MouseButton.Left);
@@ -36,7 +38,7 @@ public sealed class ThemeTests : BancDeFenetre, IDisposable
     private static Color Barre(FenetrePrincipale fenetre) => ((ISolidColorBrush)fenetre.BarreOutils.Background!).Color;
 
     [AvaloniaFact]
-    public void Theme_menu_recolours_the_window_and_remembers_the_choice()
+    public void Theme_settings_recolour_the_window_and_remember_the_choice()
     {
         try
         {
@@ -46,7 +48,7 @@ public sealed class ThemeTests : BancDeFenetre, IDisposable
             Assert.Equal(ThemeVariant.Light, Application.Current!.RequestedThemeVariant);
             Assert.Equal(Color.Parse("#2B4BA0"), Barre(fenetre));
 
-            Cliquer(fenetre, fenetre.BoutonTheme);
+            Cliquer(fenetre, fenetre.BoutonReglages);
             Assert.Equal((true, true), (fenetre.ThemeBleu.IsChecked, fenetre.ModeClair.IsChecked));
             Cliquer(fenetre, fenetre.ThemeOlivier);
             Assert.Equal(Color.Parse("#465C32"), Barre(fenetre));
@@ -55,6 +57,42 @@ public sealed class ThemeTests : BancDeFenetre, IDisposable
             Assert.Equal(Color.Parse("#2F4122"), Barre(fenetre));
             Assert.Equal((true, false, true), (fenetre.ThemeOlivier.IsChecked, fenetre.ThemeBleu.IsChecked, fenetre.ModeSombre.IsChecked));
             Assert.Equal(Themes.OlivierSombre, Themes.Lire());
+
+            // Au lancement suivant, l'application repart du thème retenu et les Réglages le montrent.
+            Application.Current!.RequestedThemeVariant = Themes.Lire();
+            var suivante = new FenetrePrincipale();
+            suivante.Show();
+            Stabiliser();
+            Cliquer(suivante, suivante.BoutonReglages);
+            Assert.Equal((true, true), (suivante.ThemeOlivier.IsChecked, suivante.ModeSombre.IsChecked));
+        }
+        finally
+        {
+            Application.Current!.RequestedThemeVariant = ThemeVariant.Light;
+        }
+    }
+
+    [AvaloniaFact]
+    public void Every_colour_set_applies_at_once_and_is_remembered()
+    {
+        try
+        {
+            var fenetre = new FenetrePrincipale();
+            fenetre.Show();
+            Stabiliser();
+            Cliquer(fenetre, fenetre.BoutonReglages);
+            RadioButton[] jeux = [fenetre.ThemeOlivier, fenetre.ThemeGlycine, fenetre.ThemeBasque, fenetre.ThemeArdoise,
+                fenetre.ThemeContraste, fenetre.ThemeBleu];
+            ThemeVariant[] clairs = [Themes.OlivierClair, Themes.GlycineClair, Themes.BasqueClair, Themes.ArdoiseClair,
+                Themes.ContrasteClair, ThemeVariant.Light];
+
+            for (var i = 0; i < jeux.Length; i++)
+            {
+                Cliquer(fenetre, jeux[i]);
+
+                Assert.Equal(clairs[i], Application.Current!.RequestedThemeVariant);
+                Assert.Equal(clairs[i], Themes.Lire());
+            }
         }
         finally
         {
@@ -85,7 +123,7 @@ public sealed class ThemeTests : BancDeFenetre, IDisposable
             fenetre.Show();
             Stabiliser();
 
-            Cliquer(fenetre, fenetre.BoutonTheme);
+            Cliquer(fenetre, fenetre.BoutonReglages);
             Cliquer(fenetre, fenetre.ThemeContraste);
 
             Assert.Equal(Themes.ContrasteClair, Application.Current!.RequestedThemeVariant);

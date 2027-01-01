@@ -60,7 +60,7 @@ public sealed class LangueTests : BancDeFenetre
         }
     }
 
-    /// <summary>Passe par l'accueil, un document, le menu des thèmes et les dialogues ; rend tous les textes vus.</summary>
+    /// <summary>Passe par l'accueil, un document, les Réglages et les dialogues ; rend tous les textes vus.</summary>
     private async Task<HashSet<string>> Parcourir(string langue, int largeur, int hauteur)
     {
         CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(langue);
@@ -116,9 +116,11 @@ public sealed class LangueTests : BancDeFenetre
 
         Relever(fenetre, "accueil");
 
-        ((Flyout)fenetre.BoutonTheme.Flyout!).ShowAt(fenetre.BoutonTheme);
-        Relever(fenetre, "themes");
-        fenetre.BoutonTheme.Flyout!.Hide();
+        Cliquer(fenetre.BoutonReglages);
+        Relever(fenetre, "reglages");
+        fenetre.DefilementReglages.ScrollToEnd();
+        Relever(fenetre, "reglages-bas");
+        Cliquer(fenetre.BoutonFermerReglages);
 
         await fenetre.OuvrirAsync(Lignes(Courriel));
         Relever(fenetre, "document");

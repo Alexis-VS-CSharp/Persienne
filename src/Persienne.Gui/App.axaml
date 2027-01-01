@@ -534,8 +534,7 @@
       <Setter Property="BoxShadow" Value="0 1 2 0 #400A141C" />
     </Style>
 
-    <!-- Les segments de la barre d'outils. Par classe et non par « Border#BarreOutils », qui atteindrait aussi le
-         menu des thèmes ; après les segments ordinaires, car en Avalonia le dernier style l'emporte. -->
+    <!-- Les segments de la barre d'outils, après les segments ordinaires, car en Avalonia le dernier style l'emporte. -->
     <Style Selector="Border.segments.barre">
       <Setter Property="Background" Value="{DynamicResource BarreCreux}" />
     </Style>
@@ -550,18 +549,22 @@
       <Setter Property="Background" Value="{DynamicResource BarreActif}" />
     </Style>
 
-    <!-- Le menu des thèmes : la luminosité, puis une ligne par jeu de couleurs. -->
-    <Style Selector="FlyoutPresenter.theme">
-      <Setter Property="Width" Value="248" />
-      <Setter Property="MaxWidth" Value="248" />
-      <Setter Property="Padding" Value="12" />
-      <Setter Property="CornerRadius" Value="11" />
+    <!-- L'écran Réglages : une carte par section. -->
+    <Style Selector="Border.section">
       <Setter Property="Background" Value="{DynamicResource Panneau}" />
       <Setter Property="BorderBrush" Value="{DynamicResource Trait}" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="Foreground" Value="{DynamicResource Texte}" />
+      <Setter Property="CornerRadius" Value="11" />
+      <Setter Property="Padding" Value="12" />
     </Style>
-    <Style Selector="RadioButton.theme">
+    <Style Selector="TextBlock.titre">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="8,0,8,8" />
+    </Style>
+
+    <!-- Un choix par ligne (jeu de couleurs, langue), coché à droite. -->
+    <Style Selector="RadioButton.choix">
       <Setter Property="Height" Value="38" />
       <Setter Property="MinHeight" Value="0" />
       <Setter Property="Padding" Value="8,0" />
@@ -581,14 +584,14 @@
         </ControlTemplate>
       </Setter>
     </Style>
-    <Style Selector="RadioButton.theme:pointerover">
+    <Style Selector="RadioButton.choix:pointerover">
       <Setter Property="Background" Value="{DynamicResource Creux}" />
     </Style>
-    <Style Selector="RadioButton.theme:checked">
+    <Style Selector="RadioButton.choix:checked">
       <Setter Property="Background" Value="{DynamicResource Creux}" />
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
-    <Style Selector="RadioButton.theme:checked /template/ Path#Coche">
+    <Style Selector="RadioButton.choix:checked /template/ Path#Coche">
       <Setter Property="IsVisible" Value="True" />
     </Style>
 

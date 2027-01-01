@@ -16,7 +16,7 @@ public static class Themes
     public static readonly ThemeVariant ContrasteClair = new("ContrasteClair", ThemeVariant.Light);
     public static readonly ThemeVariant ContrasteSombre = new("ContrasteSombre", ThemeVariant.Dark);
 
-    /// <summary>Dans l'ordre du menu, le clair puis le sombre ; « Bleu volet », le thème par défaut, est Light et Dark.</summary>
+    /// <summary>Dans l'ordre des Réglages, le clair puis le sombre ; « Bleu volet », le thème par défaut, est Light et Dark.</summary>
     internal static readonly ThemeVariant[] Toutes =
     [
         ThemeVariant.Light, ThemeVariant.Dark, OlivierClair, OlivierSombre, GlycineClair, GlycineSombre,
@@ -24,27 +24,14 @@ public static class Themes
     ];
 
     /// <summary>Où le thème choisi est retenu ; remplaçable par les tests.</summary>
-    internal static string Fichier { get; set; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify),
-        "Persienne", "theme");
+    internal static string Fichier { get; set; } = Preferences.Chemin("theme");
 
-    internal static void Enregistrer(ThemeVariant theme)
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(Fichier)!);
-        File.WriteAllText(Fichier, theme.Key.ToString());
-    }
+    internal static void Enregistrer(ThemeVariant theme) => Preferences.Ecrire(Fichier, theme.Key.ToString()!);
 
     /// <summary>Le thème retenu, ou le bleu clair : une préférence illisible n'empêche pas de démarrer.</summary>
     internal static ThemeVariant Lire()
     {
-        try
-        {
-            var nom = File.ReadAllText(Fichier).Trim();
-            return Array.Find(Toutes, t => t.Key.ToString() == nom) ?? ThemeVariant.Light;
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            return ThemeVariant.Light;
-        }
+        var nom = Preferences.Lire(Fichier);
+        return Array.Find(Toutes, t => t.Key.ToString() == nom) ?? ThemeVariant.Light;
     }
 }
