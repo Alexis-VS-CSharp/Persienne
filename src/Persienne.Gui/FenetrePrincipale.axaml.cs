@@ -124,6 +124,20 @@ public sealed partial class FenetrePrincipale : Window
         Actualiser();
     }
 
+    /// <summary>La fenêtre du lancement, qui charge le PDF passé par le système (« Ouvrir avec »).</summary>
+    /// <param name="arguments">Ceux de la ligne de commande : le premier est le chemin du fichier.</param>
+    internal FenetrePrincipale(IReadOnlyList<string>? arguments)
+        : this()
+    {
+        if (arguments is [{ Length: > 0 } chemin, ..])
+        {
+            Opened += (_, _) => OuvertureAuLancement = OuvrirAsync(chemin);
+        }
+    }
+
+    /// <summary>L'ouverture du fichier passé au lancement, commencée quand la fenêtre apparaît.</summary>
+    internal Task OuvertureAuLancement { get; private set; } = Task.CompletedTask;
+
     /// <summary>Demande avant de perdre des zones non exportées ; remplaçable par les tests.</summary>
     internal Func<Task<bool>> ConfirmerPerte { get; set; }
 
