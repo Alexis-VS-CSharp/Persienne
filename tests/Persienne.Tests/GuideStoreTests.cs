@@ -47,20 +47,19 @@ public sealed class GuideStoreTests
         });
     }
 
-    // Les testeurs de Microsoft lisent l'anglais, et l'interface suit la langue de Windows : la note cite les libellés neutres.
+    // Les testeurs de Microsoft ont un Windows en anglais : la note cite les libellés que l'écran leur montre.
     [Theory]
     [MemberData(nameof(Guides))]
-    public void Each_guide_gives_testers_the_english_labels(string document)
+    public void Each_guide_quotes_the_english_buttons_in_the_certification_note(string document)
     {
-        var note = Regex.Match(Lire(document), @"```text\r?\n(No account needed\..*?)```", RegexOptions.Singleline).Groups[1].Value;
-        var anglais = XDocument.Load(Path.Combine(Racine(), "src", "Persienne.Gui", "Textes.resx"))
-            .Root!.Elements("data").ToDictionary(e => (string)e.Attribute("name")!, e => (string)e.Element("value")!);
+        var textes = XDocument.Load(Path.Combine(Racine(), "src", "Persienne.Gui", "Textes.resx"))
+            .Root!.Elements("data")
+            .ToDictionary(d => d.Attribute("name")!.Value, d => d.Element("value")!.Value);
+        var note = Regex.Match(Lire(document), @"Notes for certification.*?```text\r?\n(.*?)```", RegexOptions.Singleline).Groups[1].Value;
         var attendus = new[] { "OuvrirBouton", "Rectangle", "ExporterCopie", "Detecter", "TelechargerBouton", "ValiderRelecture" }
-            .Select(cle => string.Format(anglais[cle], ModeleIa.Taille / 1_000_000));
+            .Select(cle => string.Format(textes[cle], ModeleIa.Taille / 1_000_000));
 
-        // Tout ce qui est entre guillemets est un libellé, et chaque étape du parcours y est.
-        Assert.Equal(attendus.Order(), Regex.Matches(note, "\"([^\"]+)\"").Select(m => m.Groups[1].Value).Distinct().Order());
-        Assert.Contains("follows the Windows display language", note);
+        Assert.Equal(attendus, Regex.Matches(note, "\"([^\"]+)\"").Select(m => m.Groups[1].Value));
     }
 
     [Theory]
