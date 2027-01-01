@@ -111,6 +111,22 @@ public sealed class PaquetStoreTests : IDisposable
     }
 
     [TheorieSousLinux]
+    [InlineData("x64")]
+    [InlineData("arm64")]
+    public async Task The_package_declares_that_it_opens_PDF_files(string architecture)
+    {
+        var (code, journal) = await Construire("1.2.3", null, null, null);
+
+        Assert.True(code == 0, journal);
+        XNamespace uap = "http://schemas.microsoft.com/appx/manifest/uap/windows10";
+        var extension = Manifeste(architecture).Element(Paquet + "Applications")!.Element(Paquet + "Application")!
+            .Element(Paquet + "Extensions")!.Elements(uap + "Extension").Single();
+        Assert.Equal("windows.fileTypeAssociation", extension.Attribute("Category")!.Value);
+        var types = extension.Element(uap + "FileTypeAssociation")!.Element(uap + "SupportedFileTypes")!;
+        Assert.Equal([".pdf"], types.Elements(uap + "FileType").Select(t => t.Value));
+    }
+
+    [TheorieSousLinux]
     [InlineData("1.0.0-beta.2", "1.0.0.0", "suffixe « -beta.2 »")]
     [InlineData("0.4.2", "0.4.2.0", "au moins 1")]
     [InlineData("01.08.009", "1.8.9.0", null)]
