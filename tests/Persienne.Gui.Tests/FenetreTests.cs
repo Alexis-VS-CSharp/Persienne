@@ -207,6 +207,69 @@ public sealed class FenetreTests : BancDeFenetre
         Assert.Equal("Persienne — source.pdf", fenetre.Title);
     }
 
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task File_given_at_launch_is_displayed_and_left_intact(bool relatif)
+    {
+        var source = Creer(document => document.AddNewPage(new PageSize(300, 400)), "relevé de l'été.pdf");
+        var avant = File.ReadAllBytes(source);
+        var argument = relatif ? Path.GetRelativePath(Environment.CurrentDirectory, source) : source;
+
+        var fenetre = await Lancer([argument, "ignoré.pdf"]);
+
+        Assert.Equal("Persienne — relevé de l'été.pdf", fenetre.Title);
+        Assert.Equal("relevé de l'été.pdf", fenetre.NomDocument.Text);
+        Assert.Single(fenetre.VuesPages);
+        Assert.Equal(avant, File.ReadAllBytes(source));
+    }
+
+    [AvaloniaTheory]
+    [InlineData("absent.pdf", null, "Impossible de lire")]
+    [InlineData("abîmé.pdf", "ceci n'est pas un PDF", "illisible")]
+    public async Task Bad_file_given_at_launch_shows_the_error_in_an_open_window(string nom, string? contenu, string message)
+    {
+        var chemin = Path.Combine(Dossier, nom);
+        if (contenu is not null)
+        {
+            File.WriteAllText(chemin, contenu);
+        }
+
+        var fenetre = await Lancer([chemin]);
+
+        Assert.True(fenetre.IsVisible);
+        Assert.Contains(message, fenetre.Message.Text);
+        Assert.Empty(fenetre.VuesPages);
+        Assert.True(fenetre.BoutonOuvrirAccueil.IsEffectivelyVisible);
+        Assert.True(fenetre.BoutonOuvrirAccueil.IsEffectivelyEnabled);
+    }
+
+    [AvaloniaTheory]
+    [InlineData(null)]
+    [InlineData]
+    [InlineData("")]
+    public async Task Launch_without_a_file_shows_the_home_screen(params string[]? arguments)
+    {
+        var temoin = new FenetrePrincipale();
+        temoin.Show();
+
+        var fenetre = await Lancer(arguments);
+
+        Assert.Equal(temoin.Title, fenetre.Title);
+        Assert.Equal(temoin.Message.Text, fenetre.Message.Text);
+        Assert.Empty(fenetre.VuesPages);
+        Assert.True(fenetre.BoutonOuvrirAccueil.IsEffectivelyVisible);
+    }
+
+    private static async Task<FenetrePrincipale> Lancer(string[]? arguments)
+    {
+        var fenetre = new FenetrePrincipale(arguments);
+        fenetre.Show();
+        await fenetre.OuvertureAuLancement;
+        Stabiliser();
+        return fenetre;
+    }
+
     [AvaloniaFact]
     public async Task Errors_from_the_engine_are_shown_and_keep_the_document()
     {
