@@ -33,8 +33,38 @@
   <data name="Theme" xml:space="preserve">
     <value>Theme</value>
   </data>
-  <data name="ChoisirTheme" xml:space="preserve">
-    <value>Choose a theme</value>
+  <data name="Reglages" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Fermer" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Langue" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LangueEn" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LangueFr" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="LangueDe" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="LangueNl" xml:space="preserve">
+    <value>Nederlands</value>
+  </data>
+  <data name="LangueEs" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="LangueAuProchainLancement" xml:space="preserve">
+    <value>The new language applies the next time you start Persienne.</value>
+  </data>
+  <data name="VersionInstallee" xml:space="preserve">
+    <value>Installed version</value>
+  </data>
+  <data name="LangueNonEnregistree" xml:space="preserve">
+    <value>The language could not be saved in “{0}”: {1}</value>
   </data>
   <data name="Luminosite" xml:space="preserve">
     <value>Brightness</value>

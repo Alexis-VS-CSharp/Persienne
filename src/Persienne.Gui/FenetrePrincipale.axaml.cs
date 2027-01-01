@@ -49,6 +49,7 @@ public sealed partial class FenetrePrincipale : Window
     {
         InitializeComponent();
         PreparerChoixDuTheme();
+        PreparerReglages();
         ConfirmerPerte = DemanderConfirmation;
 
         BoutonOuvrir.Click += async (_, _) => await ChoisirDocument();
@@ -118,6 +119,7 @@ public sealed partial class FenetrePrincipale : Window
         {
             if (e.DataTransfer.TryGetFiles()?.FirstOrDefault()?.TryGetLocalPath() is { } chemin)
             {
+                FermerReglages(); // le document déposé doit se voir
                 await OuvrirAsync(chemin);
             }
         });
@@ -660,7 +662,7 @@ public sealed partial class FenetrePrincipale : Window
 
     private async void Raccourci(object? sender, KeyEventArgs e)
     {
-        if (_occupe)
+        if (_occupe || Reglages.IsVisible) // pas de raccourci sur un document qu'on ne voit pas
         {
             return;
         }
