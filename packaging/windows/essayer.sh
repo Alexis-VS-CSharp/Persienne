@@ -30,6 +30,19 @@ silencieux() { "$1" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART "${@:2}" /LOG="$(cy
 declaree() {
   reg query 'HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{A665E980-D00D-4429-B80E-5BF58CB988E0}_is1' >/dev/null 2>&1
 }
+# Ce que persienne.iss inscrit pour les PDF : une clé et, s'il y a lieu, la valeur qu'elle doit porter.
+associations=(
+  'HKCU\Software\Classes\Persienne.pdf\shell\open\command|/ve'
+  'HKCU\Software\Classes\.pdf\OpenWithProgids|/v Persienne.pdf'
+  'HKCU\Software\Persienne\Capabilities\FileAssociations|/v .pdf'
+  'HKCU\Software\RegisteredApplications|/v Persienne'
+)
+inscrite() { # <entrée de associations>
+  # Sans guillemets : l'option et son nom sont deux arguments.
+  reg query "${1%|*}" ${1#*|} >/dev/null 2>&1
+}
+# La valeur par défaut de .pdf pour ce compte, vide si elle n'existe pas.
+defaut_pdf() { reg query 'HKCU\Software\Classes\.pdf' /ve 2>/dev/null | grep REG_ || true; }
 # Le titre de la fenêtre, et non le seul processus : une boîte d'erreur au démarrage le garderait en vie.
 fenetre() {
   [ "$(powershell -NoProfile -Command '(Get-Process Persienne -ErrorAction SilentlyContinue).MainWindowTitle' | tr -d '\r')" = Persienne ]
@@ -38,11 +51,18 @@ fenetre() {
 mkdir -p "$(dirname "$temoin")"
 touch "$temoin"
 
+avant=$(defaut_pdf)
 silencieux "$installeur" /TASKS=bureau || echec "l'installation a échoué."
 for fichier in "$application/Persienne.exe" "$menu" "$bureau"; do
   [ -f "$fichier" ] || echec "« $fichier » manque après l'installation."
 done
 declaree || echec "la désinstallation n'est pas déclarée à Windows."
+for association in "${associations[@]}"; do
+  inscrite "$association" || echec "« ${association%|*} » manque après l'installation."
+done
+reg query 'HKCU\Software\Classes\Persienne.pdf\shell\open\command' /ve | grep -qF 'Persienne.exe" "%1"' ||
+  echec "la commande d'ouverture des PDF ne transmet pas le fichier entre guillemets."
+[ "$(defaut_pdf)" = "$avant" ] || echec "l'installation a changé la valeur par défaut de .pdf."
 
 # Sa sortie dans le journal : une erreur de démarrage s'y lira, et l'étape n'attendra pas un Persienne resté ouvert.
 "$application/Persienne.exe" >"$journal" 2>&1 &
@@ -72,5 +92,16 @@ done
 if declaree; then
   echec "la désinstallation reste déclarée à Windows."
 fi
+for association in "${associations[@]}"; do
+  if inscrite "$association"; then
+    echec "« ${association%|*} » reste après la désinstallation."
+  fi
+done
+for cle in 'HKCU\Software\Classes\Persienne.pdf' 'HKCU\Software\Persienne'; do
+  if reg query "$cle" >/dev/null 2>&1; then
+    echec "« $cle » reste après la désinstallation."
+  fi
+done
+[ "$(defaut_pdf)" = "$avant" ] || echec "la désinstallation a changé la valeur par défaut de .pdf."
 [ -f "$temoin" ] || echec "la désinstallation a supprimé le modèle d'IA."
 echo "$(basename "$installeur") : installation, démarrage et désinstallation réussis."

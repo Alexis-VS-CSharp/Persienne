@@ -1,3 +1,4 @@
+using System.Reflection;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Controls;
@@ -268,6 +269,16 @@ public sealed class FenetreTests : BancDeFenetre
         await fenetre.OuvertureAuLancement;
         Stabiliser();
         return fenetre;
+    }
+
+    // Windows affiche ce titre dans « Ouvrir avec » ; sans lui, ce serait « Persienne.Gui ».
+    [Fact]
+    public void The_application_is_named_Persienne_for_the_system()
+    {
+        var assemblage = typeof(FenetrePrincipale).Assembly;
+
+        Assert.Equal("Persienne", assemblage.GetCustomAttribute<AssemblyTitleAttribute>()!.Title);
+        Assert.Equal("Persienne", assemblage.GetCustomAttribute<AssemblyProductAttribute>()!.Product);
     }
 
     [AvaloniaFact]

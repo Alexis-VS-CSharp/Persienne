@@ -26,6 +26,16 @@
     <Application Id="Persienne" Executable="Persienne.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements DisplayName="@NOM@" Description="ms-resource:Description"
         Square150x150Logo="Square150x150Logo.png" Square44x44Logo="Square44x44Logo.png" BackgroundColor="transparent" />
+      <!-- Persienne dans « Ouvrir avec » et parmi les lecteurs PDF à choisir ; Windows lui passe le chemin du fichier. -->
+      <Extensions>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="pdf">
+            <uap:SupportedFileTypes>
+              <uap:FileType>.pdf</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+      </Extensions>
     </Application>
   </Applications>
   <Capabilities>

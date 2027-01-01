@@ -7,6 +7,9 @@
     <Nullable>enable</Nullable>
     <NeutralLanguage>en</NeutralLanguage>
     <ApplicationIcon>Persienne.ico</ApplicationIcon>
+    <!-- Le nom que Windows montre dans « Ouvrir avec », à la place de celui de l'assembly. -->
+    <AssemblyTitle>Persienne</AssemblyTitle>
+    <Product>Persienne</Product>
   </PropertyGroup>
 
   <ItemGroup>
