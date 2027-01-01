@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Persienne.Ia;
@@ -48,21 +47,21 @@ public sealed class GuideStoreTests
         });
     }
 
-    // Les testeurs de Microsoft lisent l'anglais : la note cite les libellés qu'ils verront à l'écran.
+    // Les testeurs de Microsoft ont un Windows en anglais : la note cite les libellés que l'écran leur montre.
     [Theory]
     [MemberData(nameof(Guides))]
-    public void Each_guide_quotes_the_english_labels_to_the_store_tester(string document)
+    public void Each_guide_quotes_the_english_buttons_in_the_certification_note(string document)
     {
-        var note = Regex.Match(Lire(document), @"```text\r?\n(No account needed\..*?)```", RegexOptions.Singleline).Groups[1].Value;
-        var taille = (ModeleIa.Taille / 1_000_000).ToString(CultureInfo.InvariantCulture);
-        var libelles = XDocument.Parse(Lire("src", "Persienne.Gui", "Textes.resx")).Root!.Elements("data")
-            .Select(d => d.Element("value")!.Value.Replace("{0}", taille)).ToHashSet();
-        var cites = Regex.Matches(note, "\"([^\"]+)\"").Select(m => m.Groups[1].Value).ToList();
+        var textes = XDocument.Load(Path.Combine(Racine(), "src", "Persienne.Gui", "Textes.resx"))
+            .Root!.Elements("data")
+            .ToDictionary(d => d.Attribute("name")!.Value, d => d.Element("value")!.Value);
+        var note = Regex.Match(Lire(document), @"Notes for certification.*?```text\r?\n(.*?)```", RegexOptions.Singleline).Groups[1].Value;
+        var attendus = new[] { "OuvrirBouton", "Rectangle", "ExporterCopie", "Detecter", "TelechargerBouton", "ValiderRelecture" }
+            .Select(cle => string.Format(textes[cle], ModeleIa.Taille / 1_000_000));
 
-        Assert.NotEmpty(cites);
-        Assert.All(cites, cite => Assert.Contains(cite, libelles));
-        Assert.Contains($"{taille} MB AI model", note);
+        Assert.Equal(attendus, Regex.Matches(note, "\"([^\"]+)\"").Select(m => m.Groups[1].Value));
         Assert.Contains("follows the Windows display language", note);
+        Assert.Contains($"{ModeleIa.Taille / 1_000_000} MB AI model", note);
     }
 
     [Theory]
