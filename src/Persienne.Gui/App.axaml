@@ -563,6 +563,23 @@
       <Setter Property="Margin" Value="8,0,8,8" />
     </Style>
 
+    <!-- L'interrupteur enclenché prend l'accent du thème choisi, et non celui de Fluent. -->
+    <Style Selector="ToggleSwitch:checked /template/ Border#SwitchKnobBounds">
+      <Setter Property="Background" Value="{DynamicResource Accent}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+    </Style>
+    <Style Selector="ToggleSwitch:checked /template/ Grid#SwitchKnobOn > Ellipse">
+      <Setter Property="Fill" Value="{DynamicResource SurAccent}" />
+    </Style>
+
+    <!-- Une annonce sous la barre d'outils. -->
+    <Style Selector="Border.annonce">
+      <Setter Property="Background" Value="{DynamicResource Panneau}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Trait}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Padding" Value="14,8" />
+    </Style>
+
     <!-- Un choix par ligne (jeu de couleurs, langue), coché à droite. -->
     <Style Selector="RadioButton.choix">
       <Setter Property="Height" Value="38" />

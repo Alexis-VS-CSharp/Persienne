@@ -4,8 +4,7 @@ using Persienne.Core.Modele;
 namespace Persienne.Ia;
 
 /// <summary>
-/// Le modèle d'IA sur la machine : son dossier et son unique téléchargement, le seul accès réseau de Persienne,
-/// et sa suppression.
+/// Le modèle d'IA sur la machine : son dossier, son unique téléchargement et sa suppression.
 /// </summary>
 public static class ModeleIa
 {

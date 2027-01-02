@@ -32,6 +32,7 @@ public sealed class LangueTests : BancDeFenetre
     public async Task Window_speaks_the_language_and_nothing_is_cut(string langue, string suffixe)
     {
         var avant = CultureInfo.CurrentUICulture;
+        var (reseau, accord) = (MiseAJour.Reseau, MiseAJour.Fichier);
         try
         {
             foreach (var (largeur, hauteur) in new[] { (700, 600), (1100, 750) })
@@ -57,6 +58,7 @@ public sealed class LangueTests : BancDeFenetre
         finally
         {
             CultureInfo.CurrentUICulture = avant; // le fil de l'interface sert à tous les tests
+            (MiseAJour.Reseau, MiseAJour.Fichier) = (reseau, accord);
         }
     }
 
@@ -155,6 +157,36 @@ public sealed class LangueTests : BancDeFenetre
 
         await fenetre.OuvrirAsync(Scan());
         Relever(fenetre, "scan");
+        fenetre.Close();
+
+        // Les mises à jour, depuis la fenêtre du lancement : l'invitation, l'annonce, les trois réponses et le Store.
+        MiseAJour.Fichier = Path.Combine(Dossier, $"{Guid.NewGuid():N}");
+        MiseAJour.Reseau = FauxGitHub.Publie("v999.0.0");
+        fenetre = new FenetrePrincipale(Array.Empty<string>()) { Width = largeur, Height = hauteur };
+        fenetre.Show();
+        Relever(fenetre, "invitation");
+        Cliquer(fenetre.BoutonAccepterVerification);
+        await fenetre.RechercheDeVersion;
+        Relever(fenetre, "annonce");
+        Cliquer(fenetre.BoutonVoirMiseAJour);
+        Relever(fenetre, "version-disponible");
+        foreach (var (etat, github) in new[]
+        {
+            ("a-jour", FauxGitHub.Publie("v0.0.1")),
+            ("impossible", new FauxGitHub(_ => throw new HttpRequestException())),
+        })
+        {
+            MiseAJour.Reseau = github;
+            Cliquer(fenetre.BoutonRechercher);
+            await fenetre.RechercheDeVersion;
+            Relever(fenetre, etat);
+        }
+
+        Cliquer(fenetre.BoutonFermerReglages);
+        fenetre.Executable = @"C:\Program Files\WindowsApps\Persienne\Persienne.exe";
+        Cliquer(fenetre.BoutonReglages);
+        fenetre.DefilementReglages.ScrollToEnd();
+        Relever(fenetre, "store");
         fenetre.Close();
         return vus;
 

@@ -431,4 +431,52 @@ Uw documenten worden nooit verzonden: de detectie gebeurt volledig op deze compu
   <data name="Desinstallee" xml:space="preserve">
     <value>De lokale AI is verwijderd.</value>
   </data>
+  <data name="MisesAJour" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="MisesAJourStore" xml:space="preserve">
+    <value>Updates verlopen via de Microsoft Store.</value>
+  </data>
+  <data name="VerifierAuLancement" xml:space="preserve">
+    <value>Controleren bij het starten</value>
+  </data>
+  <data name="VerificationDetail" xml:space="preserve">
+    <value>Persienne vraagt aan GitHub wat de nieuwste versie is. Er worden geen documenten of identificatiegegevens verzonden.</value>
+  </data>
+  <data name="RechercherMiseAJour" xml:space="preserve">
+    <value>Naar updates zoeken</value>
+  </data>
+  <data name="RechercheEnCours" xml:space="preserve">
+    <value>Bezig met zoeken…</value>
+  </data>
+  <data name="AJour" xml:space="preserve">
+    <value>Persienne is up-to-date.</value>
+  </data>
+  <data name="VersionDisponible" xml:space="preserve">
+    <value>Versie {0} is beschikbaar.</value>
+  </data>
+  <data name="VerificationImpossible" xml:space="preserve">
+    <value>Controleren is niet mogelijk. Controleer de internetverbinding en probeer het opnieuw.</value>
+  </data>
+  <data name="OuvrirPageVersions" xml:space="preserve">
+    <value>Versiepagina openen</value>
+  </data>
+  <data name="PageNonOuverte" xml:space="preserve">
+    <value>De pagina kon niet worden geopend. Het adres: {0}</value>
+  </data>
+  <data name="InvitationVerification" xml:space="preserve">
+    <value>Bij elke start controleren of er een nieuwe versie is? Persienne vraagt het dan aan GitHub, zonder documenten of identificatiegegevens te verzenden.</value>
+  </data>
+  <data name="Accepter" xml:space="preserve">
+    <value>Accepteren</value>
+  </data>
+  <data name="Refuser" xml:space="preserve">
+    <value>Weigeren</value>
+  </data>
+  <data name="VoirMiseAJour" xml:space="preserve">
+    <value>Update bekijken</value>
+  </data>
+  <data name="ChoixNonEnregistre" xml:space="preserve">
+    <value>Deze keuze kon niet worden opgeslagen in ‘{0}’: {1}</value>
+  </data>
 </root>

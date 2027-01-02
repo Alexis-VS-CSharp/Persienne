@@ -50,7 +50,9 @@ public sealed partial class FenetrePrincipale : Window
         InitializeComponent();
         PreparerChoixDuTheme();
         PreparerReglages();
+        PreparerMiseAJour();
         ConfirmerPerte = DemanderConfirmation;
+        OuvrirPage = page => Launcher.LaunchUriAsync(page);
 
         BoutonOuvrir.Click += async (_, _) => await ChoisirDocument();
         BoutonOuvrirAccueil.Click += async (_, _) => await ChoisirDocument();
@@ -127,7 +129,10 @@ public sealed partial class FenetrePrincipale : Window
         Actualiser();
     }
 
-    /// <summary>La fenêtre du lancement, qui charge le PDF passé par le système (« Ouvrir avec »).</summary>
+    /// <summary>
+    /// La fenêtre du lancement, qui charge le PDF passé par le système (« Ouvrir avec ») et, avec l'accord de la
+    /// personne, vérifie s'il existe une version plus récente.
+    /// </summary>
     /// <param name="arguments">Ceux de la ligne de commande : le premier est le chemin du fichier.</param>
     internal FenetrePrincipale(IReadOnlyList<string>? arguments)
         : this()
@@ -136,6 +141,8 @@ public sealed partial class FenetrePrincipale : Window
         {
             Opened += (_, _) => OuvertureAuLancement = OuvrirAsync(chemin);
         }
+
+        Opened += (_, _) => MiseAJourAuLancement();
     }
 
     /// <summary>L'ouverture du fichier passé au lancement, commencée quand la fenêtre apparaît.</summary>

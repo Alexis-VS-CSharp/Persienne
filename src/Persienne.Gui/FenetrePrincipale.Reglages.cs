@@ -10,16 +10,7 @@ public sealed partial class FenetrePrincipale
 {
     private void PreparerReglages()
     {
-        var langues = Langues.Children.OfType<RadioButton>().ToList();
-
-        // Le choix enregistré, même s'il attend le prochain lancement ; sans choix, la langue en cours.
-        void MontrerLangue()
-        {
-            var code = LangueChoisie.Lire() ?? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-            langues.ForEach(l => l.IsChecked = (string?)l.Tag == code);
-        }
-
-        foreach (var langue in langues)
+        foreach (var langue in Langues.Children.OfType<RadioButton>())
         {
             langue.Click += (_, _) =>
             {
@@ -36,17 +27,30 @@ public sealed partial class FenetrePrincipale
         }
 
         NumeroVersion.Text = VersionInstallee.Numero;
-        BoutonReglages.Click += (_, _) =>
-        {
-            MontrerLangue();
-            MontrerModele();
-            Reglages.IsVisible = true;
-            Racine.IsVisible = false;
-            // Le focus quitte le document caché, sinon Entrée dans la recherche l'analyserait encore.
-            BoutonFermerReglages.Focus();
-        };
+        BoutonReglages.Click += (_, _) => OuvrirReglages();
         BoutonFermerReglages.Click += (_, _) => FermerReglages();
         BoutonDesinstaller.Click += async (_, _) => await DesinstallerAsync();
+    }
+
+    private void OuvrirReglages()
+    {
+        MontrerLangue();
+        MontrerModele();
+        MontrerMiseAJour();
+        Reglages.IsVisible = true;
+        Racine.IsVisible = false;
+        // Le focus quitte le document caché, sinon Entrée dans la recherche l'analyserait encore.
+        BoutonFermerReglages.Focus();
+    }
+
+    // Le choix enregistré, même s'il attend le prochain lancement ; sans choix, la langue en cours.
+    private void MontrerLangue()
+    {
+        var code = LangueChoisie.Lire() ?? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        foreach (var langue in Langues.Children.OfType<RadioButton>())
+        {
+            langue.IsChecked = (string?)langue.Tag == code;
+        }
     }
 
     private void MontrerModele()

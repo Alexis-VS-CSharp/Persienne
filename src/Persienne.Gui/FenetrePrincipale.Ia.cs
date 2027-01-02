@@ -25,7 +25,7 @@ public sealed partial class FenetrePrincipale
             return detecteur.Detecter(document, progres, annulation);
         };
 
-    /// <summary>L'accord explicite avant le seul accès réseau de l'application.</summary>
+    /// <summary>L'accord explicite avant de télécharger le modèle.</summary>
     internal Func<Task<bool>> ConfirmerTelechargement { get; set; }
 
     /// <summary>La question posée avant de supprimer le modèle.</summary>

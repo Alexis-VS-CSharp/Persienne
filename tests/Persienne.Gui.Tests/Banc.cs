@@ -1,3 +1,5 @@
+using System.Net;
+using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Input;
@@ -24,6 +26,43 @@ public static class Banc
         .UseSkia()
         .WithInterFont()
         .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+}
+
+/// <summary>
+/// Aucun test n'atteint le réseau ni les préférences de mise à jour de la machine, même ceux qui ouvrent la fenêtre
+/// du lancement.
+/// </summary>
+internal static class SansReseau
+{
+    [ModuleInitializer]
+    internal static void Preparer()
+    {
+        MiseAJour.Reseau = new FauxGitHub(_ => throw new HttpRequestException("Pas de réseau dans les tests."));
+        MiseAJour.Fichier = Path.Combine(Path.GetTempPath(), $"persienne-sans-reseau-{Guid.NewGuid():N}", "mise-a-jour");
+    }
+}
+
+/// <summary>L'API de GitHub, jouée sur place : elle garde les requêtes reçues.</summary>
+internal sealed class FauxGitHub(Func<HttpRequestMessage, Task<HttpResponseMessage>> repondre) : HttpMessageHandler
+{
+    public List<HttpRequestMessage> Requetes { get; } = [];
+
+    public static FauxGitHub Publie(string etiquette) => new(_ => Task.FromResult(Reponse(Publication(etiquette))));
+
+    public static string Publication(string etiquette) => $$"""{"tag_name":"{{etiquette}}","assets":[]}""";
+
+    public static HttpResponseMessage Reponse(string corps, HttpStatusCode code = HttpStatusCode.OK) =>
+        new(code) { Content = new StringContent(corps) };
+
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        lock (Requetes)
+        {
+            Requetes.Add(request);
+        }
+
+        return repondre(request);
+    }
 }
 
 public abstract class BancDeFenetre : IDisposable
