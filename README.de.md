@@ -296,8 +296,8 @@ Oben rechts öffnet die runde Schaltfläche **Einstellungen** den Einstellungsbi
 - **Updates**: siehe unten.
 
 **Nach einer neuen Version suchen.** Die Prüfung beim Start ist ausgeschaltet, solange Sie ihr
-nicht zustimmen. Beim ersten Start bietet ein Hinweisbalken sie einmal an: **Annehmen** oder
-**Ablehnen**. Mit dem Schalter **Beim Start prüfen** können Sie Ihre Wahl ändern. Die
+nicht zustimmen. Ab dem ersten Start bietet ein Hinweisbalken sie an: **Annehmen** oder
+**Ablehnen**. Er erscheint bei jedem Start erneut, bis Sie geantwortet haben. Mit dem Schalter **Beim Start prüfen** können Sie Ihre Wahl ändern. Die
 Schaltfläche **Nach Updates suchen** funktioniert auch, wenn diese Prüfung ausgeschaltet ist.
 Persienne fragt dann bei GitHub nach der neuesten Version, ohne Dokumente oder Kennungen zu
 senden. Findet die Prüfung beim Start eine neuere Version, meldet ein Hinweisbalken sie, mit der

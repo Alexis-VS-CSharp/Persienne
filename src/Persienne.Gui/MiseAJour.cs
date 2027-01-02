@@ -29,11 +29,14 @@ internal static class MiseAJour
     /// <summary>La vérification au lancement est désactivée tant que « oui » n'est pas écrit.</summary>
     internal static bool Acceptee => Preferences.Lire(Fichier) == "oui";
 
-    /// <summary>La question ne se pose qu'une fois : dès qu'elle est affichée, le fichier existe.</summary>
-    internal static bool DejaProposee => File.Exists(Fichier);
+    /// <summary>
+    /// La question revient tant qu'elle n'a pas reçu de réponse. « non » n'en est pas une : les versions précédentes
+    /// l'écrivaient au seul affichage de la question.
+    /// </summary>
+    internal static bool DejaRepondu => Preferences.Lire(Fichier) is "oui" or "refus";
 
     /// <exception cref="IOException">Ou <see cref="UnauthorizedAccessException"/> : à signaler à l'écran.</exception>
-    internal static void Enregistrer(bool accord) => Preferences.Ecrire(Fichier, accord ? "oui" : "non");
+    internal static void Enregistrer(bool accord) => Preferences.Ecrire(Fichier, accord ? "oui" : "refus");
 
     /// <summary>Où vont les fichiers téléchargés : pas /tmp, souvent trop petit ; remplaçable par les tests.</summary>
     internal static string Telechargements { get; set; } = Preferences.Chemin("telechargements");

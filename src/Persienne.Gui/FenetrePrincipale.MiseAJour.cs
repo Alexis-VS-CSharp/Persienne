@@ -74,17 +74,9 @@ public sealed partial class FenetrePrincipale
         {
             RechercheDeVersion = VerifierEnSilenceAsync();
         }
-        else if (!MiseAJour.DejaProposee)
+        else if (!MiseAJour.DejaRepondu)
         {
             Invitation.IsVisible = true;
-            try
-            {
-                MiseAJour.Enregistrer(false);
-            }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-            {
-                // Rien à dire au lancement : la question reviendra la prochaine fois, et la réponse, elle, sera signalée.
-            }
         }
     }
 

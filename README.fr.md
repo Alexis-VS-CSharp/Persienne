@@ -285,8 +285,8 @@ En haut à droite, le bouton rond **Réglages** ouvre l'écran des réglages. **
 - **Mises à jour** : voir ci-dessous.
 
 **Chercher une nouvelle version.** La vérification au lancement est désactivée tant que vous ne
-l'acceptez pas. Au premier lancement, un bandeau vous la propose une fois : **Accepter** ou
-**Refuser**. Vous pouvez changer d'avis avec l'interrupteur **Vérifier au lancement**. Le bouton
+l'acceptez pas. Dès le premier lancement, un bandeau vous la propose : **Accepter** ou
+**Refuser**. Il revient à chaque lancement tant que vous n'avez pas répondu. Vous pouvez changer d'avis avec l'interrupteur **Vérifier au lancement**. Le bouton
 **Rechercher une mise à jour** fonctionne même si cette vérification est désactivée. Persienne
 demande alors à GitHub quelle est la dernière version, sans envoyer ni document ni identifiant.
 Quand la vérification au lancement trouve une version plus récente, un bandeau l'annonce, avec le
