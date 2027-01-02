@@ -335,8 +335,7 @@ veröffentlicht.
 Derselbe Lauf erzeugt das Paket für den Microsoft Store, **store-windows**, das nicht auf der
 Seite mit den Versionen erscheint: Es wird unten auf der Seite des Laufs heruntergeladen und dann
 von Hand an den Store geschickt. Es wird gesondert getestet (**essai-store**). **Sein Scheitern
-blockiert die GitHub-Version nicht**: Prüfen Sie diesen Test vor jedem Versand. Das Vorgehen steht
-im [Leitfaden für den Microsoft Store](GUIDE-STORE.de.md).
+blockiert die GitHub-Version nicht**: Prüfen Sie diesen Test vor jedem Versand.
 
 ## Datenschutz
 

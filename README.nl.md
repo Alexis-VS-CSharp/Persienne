@@ -322,8 +322,7 @@ gepubliceerd.
 Dezelfde uitvoering maakt het pakket voor de Microsoft Store, **store-windows**, dat niet op de
 pagina met versies verschijnt: u downloadt het onderaan de pagina van de uitvoering en stuurt het
 daarna met de hand naar de Store. Het wordt apart getest (**essai-store**). **Een mislukking
-ervan blokkeert de GitHub-versie niet**: controleer deze test vóór elke verzending. De werkwijze
-staat in de [gids voor de Microsoft Store](GUIDE-STORE.nl.md).
+ervan blokkeert de GitHub-versie niet**: controleer deze test vóór elke verzending.
 
 ## Privacy
 

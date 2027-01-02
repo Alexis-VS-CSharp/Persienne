@@ -322,8 +322,7 @@ une machine x64 et en arm64 sur une machine ARM64. Si un essai échoue, rien n'e
 La même exécution fabrique le paquet du Microsoft Store, **store-windows**, qui n'apparaît pas
 sur la page des versions : il se télécharge au bas de la page de l'exécution, puis s'envoie à la
 main au Store. Il est essayé à part (**essai-store**). **Son échec ne bloque pas la version
-GitHub** : vérifiez cet essai avant tout envoi. La marche à suivre est dans le
-[guide du Microsoft Store](GUIDE-STORE.fr.md).
+GitHub** : vérifiez cet essai avant tout envoi.
 
 ## Confidentialité
 

@@ -2,7 +2,7 @@
 
 # Privacybeleid van Persienne
 
-Laatst bijgewerkt: 31 december 2026.
+Laatst bijgewerkt: 2 januari 2027.
 
 Dit beleid wordt gepubliceerd door de uitgever van Persienne (GitHub-account
 [Alexis-VS-CSharp](https://github.com/Alexis-VS-CSharp)). Het geldt voor de toepassing Persienne,
@@ -11,6 +11,8 @@ ongeacht hoe u die installeert, en voor de bijbehorende opdrachtregel.
 ## Samengevat
 
 - Uw documenten worden op uw computer verwerkt. Persienne verstuurt ze nergens heen.
+- De toepassing gebruikt internet maar voor twee dingen: haar AI-model downloaden, en op GitHub naar
+  een update zoeken en die downloaden. Het tweede gebeurt bij het starten pas als u ermee instemt.
 - Persienne heeft geen gebruikersaccount, geen telemetrie, geen gebruiksstatistieken en geen
   reclame.
 - De uitgever van Persienne ontvangt geen enkel gegeven van de toepassing.
@@ -26,7 +28,9 @@ De toepassing bewaart geen geschiedenis en geen kopie van uw documenten. De opdr
 uw verzoek een bestand schrijven met de gevonden passages: het bevat die passages in leesbare
 tekst. Het blijft op uw computer, en het is aan u om het te verwijderen.
 
-## De enige toegang tot internet: het AI-model
+## De twee toegangen tot internet
+
+### Het AI-model
 
 Om namen en adressen te vinden heeft Persienne een AI-model nodig (ongeveer 476 MB). Het wordt
 alleen gedownload als u daarom vraagt: in de toepassing, nadat u op **Downloaden** hebt geklikt;
@@ -38,14 +42,42 @@ verbinding. Persienne stuurt hun geen document en geen uittreksel uit een docume
 Face deze gegevens verwerkt, staat beschreven in zijn
 [privacybeleid](https://huggingface.co/privacy).
 
-Zodra het model is gedownload, werkt Persienne offline.
+### De updates
+
+De toepassing kan aan GitHub vragen of er een nieuwere versie van Persienne bestaat. De
+opdrachtregel doet dat nooit.
+
+- **Bij het starten**, alleen als u ermee instemt. Tot dan staat de controle uit: Persienne stelt u
+  de vraag één keer, en u kunt uw antwoord altijd wijzigen in de **Instellingen**, met
+  **Controleren bij het starten**.
+- **Op verzoek**, met de knop **Naar updates zoeken** in de Instellingen. Die raadpleegt GitHub ook,
+  zelfs als de controle bij het starten uit staat.
+- **Downloaden**: een nieuwere versie wordt pas gedownload nadat u op **Downloaden en installeren**
+  hebt geklikt, vanaf het adres dat haar publicatie op GitHub opgeeft (GitHub verwijst door naar
+  zijn bestandsservers).
+
+GitHub ziet dan uw **IP-adres** en de verbindingsgegevens, waaronder de naam van de toepassing,
+Persienne. Er wordt geen document, geen uittreksel uit een document en geen identificatiegegeven
+verzonden. Hoe GitHub deze gegevens verwerkt, staat in zijn [privacyverklaring](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+De knop **Versiepagina openen** opent, wanneer die wordt getoond, GitHub in uw browser.
+
+De versie uit de Microsoft Store zoekt niet naar updates en downloadt er geen: de Store zorgt
+daarvoor.
+
+Buiten deze twee toegangen werkt de toepassing offline.
 
 ## Wat op uw computer wordt opgeslagen
 
 In een map `Persienne` binnen uw toepassingsgegevens:
 
-- het AI-model, als u het hebt gedownload;
-- het kleurthema dat u hebt gekozen.
+- het AI-model, als u het hebt gedownload. U kunt het verwijderen in de Instellingen, onder
+  **Lokale AI**, met **Verwijderen**;
+- het kleurthema dat u hebt gekozen;
+- de taal die u in de Instellingen hebt gekozen;
+- uw keuze over het zoeken naar updates bij het starten;
+- het gedownloade updatebestand, in de submap `telechargements`. Onder Linux wordt het verwijderd
+  zodra de update is geïnstalleerd; onder Windows, of als de installatie niet lukt, blijft het daar
+  staan.
 
 U kunt deze map op elk moment verwijderen. De [README](README.nl.md) legt uit waar u ze vindt.
 

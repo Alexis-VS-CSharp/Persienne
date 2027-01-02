@@ -8,7 +8,7 @@ namespace Persienne.Tests;
 /// <summary>Tous les .resx de src/, y compris ceux à venir : les cinq langues disent les mêmes choses.</summary>
 public sealed class RessourcesTests
 {
-    private static readonly string Sources = Path.Combine(GuideStoreTests.Racine(), "src");
+    private static readonly string Sources = Path.Combine(ConfidentialiteTests.Racine(), "src");
 
     [Fact]
     public void Every_key_exists_in_the_five_languages_with_the_same_placeholders()
