@@ -72,8 +72,9 @@ The instructions that follow are about the files downloaded from GitHub.
 
 The installation is for your account only, without administrator rights.
 
-**Update.** Persienne does not update itself. Close it, download the new installer and run it: it
-replaces the old version, with nothing to uninstall first.
+**Update.** Persienne can do it from its [Settings](#the-settings). You can also do it by hand:
+close it, download the new installer and run it. It replaces the old version, with nothing to
+uninstall first.
 
 **Uninstall.** Close Persienne, open **Settings**, **Apps**, then
 **Installed apps** (or **Apps & features**), and uninstall
@@ -95,17 +96,20 @@ replaces the old version, with nothing to uninstall first.
 There is nothing else to install. To find Persienne again easily, right-click
 **Persienne.exe** and create a shortcut on the desktop, or pin it to the Start menu.
 
-**Update.** Download the new zip, extract it into a new folder, then delete the old one (and
-create your shortcut again). The AI model already downloaded is stored separately and stays in
-place.
+**Update.** From the [Settings](#the-settings), the update runs the installer: Persienne is then
+installed on the computer, and you have to delete the extracted folder yourself (and your old
+shortcut). To keep using it without installing, download the new zip, extract it into a new
+folder, then delete the old one (and create your shortcut again). In both cases, the AI model
+already downloaded is stored separately and stays in place.
 
 **Uninstall.** Delete the folder where you extracted Persienne, and your shortcut. The AI model
 stays on the PC.
 
 ### Delete the AI model on Windows
 
-Paste `%LOCALAPPDATA%` into the address bar of File Explorer, press Enter, then delete the
-`Persienne` folder.
+While Persienne is installed, the easiest way is the **Uninstall the local AI** button in the
+[Settings](#the-settings). Otherwise, paste `%LOCALAPPDATA%` into the address bar of File
+Explorer, press Enter, then delete the `Persienne` folder (it also holds your settings).
 
 ## Install on Linux
 
@@ -121,7 +125,8 @@ To find out which processor you have, open a terminal and run `uname -m`:
 32-bit ARM processors (answer `armv7l`, for example) are not supported.
 
 The packages are not signed, and there is no online repository: your update manager will never
-offer a new version of Persienne.
+offer a new version of Persienne. Persienne itself, however, can look
+for the new version and install it from its [Settings](#the-settings).
 
 **A limitation specific to Linux: you cannot drag a PDF into the window.** The welcome screen
 there says “Open a PDF”: use the **Open a PDF…** or **Open…** button.
@@ -187,9 +192,10 @@ It adds nothing to the applications menu.
 
 ### Delete the AI model on Linux
 
-Uninstalling leaves the AI model in place. To delete it, erase the
+Uninstalling Persienne leaves the AI model in place. Before uninstalling, the easiest way is the
+**Uninstall the local AI** button in the [Settings](#the-settings). Otherwise, erase the
 `~/.local/share/Persienne` folder (in your home folder; `.local` is a hidden folder, which
-Ctrl+H shows in most file managers).
+Ctrl+H shows in most file managers); it also holds your settings.
 
 ## The AI model (to download once)
 
@@ -203,8 +209,10 @@ download. The application guides you:
    progress. The **Stop** button stops everything; an interrupted download starts again from
    scratch the next time.
 
-**Your documents are never sent**: detection happens entirely on your computer. This download is
-the only time Persienne uses the Internet; after that, everything works offline.
+**Your documents are never sent**: detection happens entirely on your computer. Apart from this
+download, Persienne uses the Internet only for updates: looking for a new version (at startup
+if you accepted it, or when you ask) and downloading it when you click. See [The
+Settings](#the-settings). Detection itself works offline.
 
 ## Redact a PDF
 
@@ -240,14 +248,50 @@ the only time Persienne uses the Internet; after that, everything works offline.
 Under the page, a floating bar lets you change page and display size. On the left, the thumbnails
 lead to each page and show in black what will be redacted.
 
-At the top right, the round **Theme** button changes the colours of the window: **Light** or
-**Dark**, and six colour sets (**Shutter blue**, the starting one, **Olive**, **Wisteria**,
-**Basque red**, **Slate** and **High contrast**). Your choice is remembered at the next launch.
-The pages of the document stay white.
-
 Persienne does not save your work in progress: the list of areas is lost on closing. If some
 areas have not been exported, it asks you first (**Discard the areas** or
 **Back to the document**).
+
+### The Settings
+
+At the top right, the round **Settings** button opens the settings screen. **Close** takes you
+back to your document, as you left it.
+
+- **Theme**: **Light** or **Dark**, and six colour sets (**Shutter blue**, the starting one,
+  **Olive**, **Wisteria**, **Basque red**, **Slate** and **High contrast**). Your choice is
+  remembered at the next launch. The pages of the document stay white.
+- **Language**: **English**, **Français**, **Deutsch**, **Nederlands** or **Español**. At first,
+  Persienne follows the language of the computer. **The new language applies the next time you
+  start Persienne.**
+- **Local AI**: the screen says whether the AI model is installed. **Uninstall the local AI**
+  deletes its files (476 MB) after confirmation (**Uninstall** or **Keep it**). The rest of
+  Persienne does not change, and the next detection will offer to download the model again.
+- **Installed version**: the number of your Persienne.
+- **Updates**: see below.
+
+**Looking for a new version.** The check at startup is off until you accept it. At the first
+launch, a banner offers it once: **Accept** or **Decline**. You can change your mind with the
+**Check at startup** switch. The **Check for updates** button works even if this check is off.
+Persienne then asks GitHub for the latest version, without sending any document or identifier.
+When the check at startup finds a newer version, a banner announces it, with the **See the
+update** button. Without an Internet connection, Persienne starts as usual, with no error
+message.
+
+**Installing the new version.** Click **Download and install** (the button shows the size of the
+file). Nothing is downloaded before this click. What follows depends on your installation:
+
+- **Windows, with the installer**: the installer starts and Persienne closes. Follow its steps,
+  then open Persienne again from the Start menu. If some areas have not been exported, Persienne
+  first asks whether to discard them.
+- **Windows, with the zip**: the same, but the installer installs Persienne on this computer.
+  The extracted folder stays where it is: delete it yourself.
+- **AppImage**: the file is replaced. Close Persienne and open it again.
+- **.deb and .rpm**: the system asks for your password. Then close Persienne and open it again.
+- **Microsoft Store**: updates come through the Store; Persienne neither looks for nor installs
+  anything itself.
+
+If Persienne cannot offer a file suited to your installation, the **Open the releases page**
+button takes its place.
 
 ## Limitations to know
 

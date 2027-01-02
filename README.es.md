@@ -73,8 +73,9 @@ Las instrucciones siguientes se refieren a los archivos descargados desde GitHub
 
 La instalación se hace solo para su cuenta, sin permisos de administrador.
 
-**Actualizar.** Persienne no se actualiza solo. Ciérrelo, descargue el nuevo instalador y
-ejecútelo: sustituye a la versión anterior, sin desinstalar nada antes.
+**Actualizar.** Persienne puede hacerlo desde sus [Ajustes](#los-ajustes). También puede
+hacerlo a mano: ciérrelo, descargue el nuevo instalador y ejecútelo. Sustituye a la versión
+anterior, sin desinstalar nada antes.
 
 **Desinstalar.** Cierre Persienne, abra **Configuración**, **Aplicaciones** y después
 **Aplicaciones instaladas** (o **Aplicaciones y características**), y desinstale
@@ -96,17 +97,22 @@ ejecútelo: sustituye a la versión anterior, sin desinstalar nada antes.
 No hay que instalar nada más. Para encontrar Persienne fácilmente, haga clic derecho en
 **Persienne.exe** y cree un acceso directo en el escritorio, o ánclelo al menú Inicio.
 
-**Actualizar.** Descargue el nuevo zip, extráigalo en una carpeta nueva y después elimine la
-anterior (y vuelva a crear su acceso directo). El modelo de IA ya descargado se guarda aparte y
-permanece en su sitio.
+**Actualizar.** Desde los [Ajustes](#los-ajustes), la actualización abre el instalador:
+Persienne queda entonces instalado en el ordenador, y la carpeta descomprimida (y su antiguo
+acceso directo) tiene que borrarlos usted mismo. Para seguir sin instalar, descargue el nuevo
+zip, extráigalo en una carpeta nueva y después elimine la anterior (y vuelva a crear su acceso
+directo). En ambos casos, el modelo de IA ya descargado se guarda aparte y permanece en su
+sitio.
 
 **Desinstalar.** Elimine la carpeta donde extrajo Persienne, y su acceso directo. El modelo de IA
 permanece en el PC.
 
 ### Eliminar el modelo de IA en Windows
 
-Pegue `%LOCALAPPDATA%` en la barra de direcciones del Explorador de archivos, pulse Intro y
-después elimine la carpeta `Persienne`.
+Mientras Persienne está instalado, lo más sencillo es el botón **Desinstalar la IA local** de
+los [Ajustes](#los-ajustes). Si no, pegue `%LOCALAPPDATA%` en la barra de direcciones del
+Explorador de archivos, pulse Intro y después elimine la carpeta `Persienne` (contiene también
+sus ajustes).
 
 ## Instalar en Linux
 
@@ -122,7 +128,8 @@ Para saber qué procesador tiene, abra un terminal y ejecute `uname -m`:
 Los procesadores ARM de 32 bits (respuesta `armv7l`, por ejemplo) no son compatibles.
 
 Los paquetes no están firmados y no hay repositorio en línea: su gestor de actualizaciones nunca
-ofrecerá una versión nueva de Persienne.
+ofrecerá una versión nueva de Persienne. En cambio, el propio Persienne puede buscar
+la versión nueva e instalarla desde sus [Ajustes](#los-ajustes).
 
 **Una limitación propia de Linux: no se puede arrastrar un PDF a la ventana.** La pantalla de
 inicio muestra allí «Abra un PDF»: use el botón **Abrir un PDF…** o **Abrir…**.
@@ -187,9 +194,10 @@ No añade nada al menú de aplicaciones.
 
 ### Eliminar el modelo de IA en Linux
 
-La desinstalación deja el modelo de IA en su sitio. Para eliminarlo, borre la carpeta
-`~/.local/share/Persienne` (en su carpeta personal; `.local` es una carpeta oculta, que Ctrl+H
-muestra en la mayoría de los gestores de archivos).
+La desinstalación de Persienne deja el modelo de IA en su sitio. Antes de desinstalar, lo más
+sencillo es el botón **Desinstalar la IA local** de los [Ajustes](#los-ajustes). Si no, borre la
+carpeta `~/.local/share/Persienne` (en su carpeta personal; `.local` es una carpeta oculta, que
+Ctrl+H muestra en la mayoría de los gestores de archivos); contiene también sus ajustes.
 
 ## El modelo de IA (se descarga una vez)
 
@@ -203,8 +211,10 @@ está en ninguno de los archivos para descargar. La aplicación le guía:
    el progreso. El botón **Interrumpir** lo detiene todo; una descarga interrumpida vuelve a
    empezar desde cero la vez siguiente.
 
-**Sus documentos nunca se envían**: la detección se hace por completo en su ordenador. Esta
-descarga es el único momento en que Persienne usa Internet; después, todo funciona sin conexión.
+**Sus documentos nunca se envían**: la detección se hace por completo en su ordenador. Aparte
+de esta descarga, Persienne solo usa Internet para las actualizaciones: buscar una versión
+nueva (al iniciar si usted lo ha aceptado, o cuando lo pida) y descargarla cuando haga clic.
+Véase [Los ajustes](#los-ajustes). La detección en sí funciona sin conexión.
 
 ## Censurar un PDF
 
@@ -241,13 +251,50 @@ descarga es el único momento en que Persienne usa Internet; después, todo func
 Bajo la página, una barra flotante permite cambiar de página y de tamaño de visualización. A la
 izquierda, las miniaturas llevan a cada página y muestran en negro lo que se censurará.
 
-Arriba a la derecha, el botón redondo **Tema** cambia los colores de la ventana: **Claro** u
-**Oscuro**, y seis juegos de colores (**Azul persiana**, el inicial, **Olivo**, **Glicina**,
-**Rojo vasco**, **Pizarra** y **Alto contraste**). Su elección se recuerda en el siguiente inicio.
-Las páginas del documento siguen siendo blancas.
-
 Persienne no guarda su trabajo en curso: la lista de zonas se pierde al cerrar. Si quedan zonas
 sin exportar, le pregunta antes (**Descartar las zonas** o **Volver al documento**).
+
+### Los ajustes
+
+Arriba a la derecha, el botón redondo **Ajustes** abre la pantalla de ajustes. **Cerrar** le
+devuelve a su documento, tal como lo dejó.
+
+- **Tema**: **Claro** u **Oscuro**, y seis juegos de colores (**Azul persiana**, el inicial,
+  **Olivo**, **Glicina**, **Rojo vasco**, **Pizarra** y **Alto contraste**). Su elección se
+  recuerda en el siguiente inicio. Las páginas del documento siguen siendo blancas.
+- **Idioma**: **English**, **Français**, **Deutsch**, **Nederlands** o **Español**. Al
+  principio, Persienne usa el idioma del ordenador. **El nuevo idioma se aplicará la próxima vez
+  que inicie Persienne.**
+- **IA local**: la pantalla indica si el modelo de IA está instalado. **Desinstalar la IA
+  local** elimina sus archivos (476 MB) tras una confirmación (**Desinstalar** o
+  **Conservar**). El resto de Persienne no cambia, y la siguiente detección ofrecerá descargar de
+  nuevo el modelo.
+- **Versión instalada**: el número de su Persienne.
+- **Actualizaciones**: véase a continuación.
+
+**Buscar una versión nueva.** La comprobación al iniciar está desactivada mientras usted no la
+acepte. En el primer inicio, una franja la propone una sola vez: **Aceptar** o **Rechazar**.
+Puede cambiar de opinión con el interruptor **Comprobar al iniciar**. El botón **Buscar
+actualizaciones** funciona aunque esta comprobación esté desactivada. Persienne pregunta entonces
+a GitHub cuál es la última versión, sin enviar documentos ni identificadores. Cuando la
+comprobación al iniciar encuentra una versión más reciente, una franja la anuncia, con el botón
+**Ver la actualización**. Sin Internet, Persienne se inicia como siempre, sin mensaje de error.
+
+**Instalar la versión nueva.** Haga clic en **Descargar e instalar** (el botón indica el tamaño
+del archivo). No se descarga nada antes de ese clic. Lo que sigue depende de su instalación:
+
+- **Windows, con el instalador**: el instalador se abre y Persienne se cierra. Siga sus pasos y
+  vuelva a abrir Persienne desde el menú Inicio. Si quedan zonas sin exportar, Persienne pregunta
+  primero si hay que descartarlas.
+- **Windows, con el zip**: lo mismo, pero el instalador instala Persienne en este ordenador. La
+  carpeta descomprimida se conserva: bórrela usted mismo.
+- **AppImage**: el archivo se sustituye. Cierre Persienne y vuelva a abrirlo.
+- **.deb y .rpm**: el sistema le pide su contraseña. Después cierre Persienne y vuelva a abrirlo.
+- **Microsoft Store**: las actualizaciones llegan a través de la Store; Persienne no busca ni
+  instala nada por sí mismo.
+
+Si Persienne no puede ofrecer un archivo adecuado a su instalación, aparece en su lugar el botón
+**Abrir la página de versiones**.
 
 ## Los límites que conviene conocer
 

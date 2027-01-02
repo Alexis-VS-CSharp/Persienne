@@ -72,9 +72,9 @@ De volgende aanwijzingen gaan over de bestanden die u van GitHub downloadt.
 
 De installatie gebeurt alleen voor uw account, zonder beheerdersrechten.
 
-**Bijwerken.** Persienne werkt zichzelf niet bij. Sluit het, download het nieuwe
-installatieprogramma en start het: het vervangt de oude versie, zonder dat u eerst iets hoeft te
-verwijderen.
+**Bijwerken.** Persienne kan dat zelf doen vanuit de [Instellingen](#de-instellingen). U kunt
+het ook met de hand doen: sluit Persienne, download het nieuwe installatieprogramma en start het.
+Het vervangt de oude versie, zonder dat u eerst iets hoeft te verwijderen.
 
 **Verwijderen.** Sluit Persienne, open **Instellingen**, **Apps** en daarna
 **Geïnstalleerde apps** (of **Apps en onderdelen**), en verwijder
@@ -97,17 +97,22 @@ Er hoeft niets anders te worden geïnstalleerd. Om Persienne gemakkelijk terug t
 met de rechtermuisknop op **Persienne.exe** en maakt u een snelkoppeling op het bureaublad, of
 maakt u het vast aan het menu Start.
 
-**Bijwerken.** Download het nieuwe zipbestand, pak het uit in een nieuwe map en verwijder daarna
-de oude (en maak uw snelkoppeling opnieuw). Het al gedownloade AI-model wordt apart bewaard en
-blijft staan.
+**Bijwerken.** Vanuit de [Instellingen](#de-instellingen) start de update het
+installatieprogramma: Persienne wordt dan op de computer geïnstalleerd, en de uitgepakte map (en
+uw oude snelkoppeling) moet u zelf verwijderen. Wilt u het zonder installatie blijven gebruiken,
+download dan het nieuwe zipbestand, pak het uit in een nieuwe map en verwijder daarna de oude
+(en maak uw snelkoppeling opnieuw). In beide gevallen wordt het al gedownloade AI-model apart
+bewaard en blijft het staan.
 
 **Verwijderen.** Verwijder de map waarin u Persienne hebt uitgepakt, en uw snelkoppeling. Het
 AI-model blijft op de pc.
 
 ### Het AI-model verwijderen onder Windows
 
-Plak `%LOCALAPPDATA%` in de adresbalk van Verkenner, druk op Enter en verwijder daarna de map
-`Persienne`.
+Zolang Persienne geïnstalleerd is, is de knop **Lokale AI
+verwijderen** in de [Instellingen](#de-instellingen) de eenvoudigste weg. Plak anders `%LOCALAPPDATA%` in de
+adresbalk van Verkenner, druk op Enter en verwijder daarna de map `Persienne` (die bevat ook uw
+instellingen).
 
 ## Installeren op Linux
 
@@ -124,7 +129,8 @@ Om te weten welke processor u hebt, opent u een terminal en voert u `uname -m` u
 32-bits ARM-processors (antwoord `armv7l`, bijvoorbeeld) worden niet ondersteund.
 
 De pakketten zijn niet ondertekend en er is geen online repository: uw updatebeheer zal nooit een
-nieuwe versie van Persienne aanbieden.
+nieuwe versie van Persienne aanbieden. Persienne zelf kan wel vanuit de
+[Instellingen](#de-instellingen) naar de nieuwe versie zoeken en die installeren.
 
 **Een beperking die alleen voor Linux geldt: u kunt geen pdf in het venster slepen.** Het
 welkomstscherm toont daar “Open een pdf”: gebruik de knop **Een pdf openen…** of **Openen…**.
@@ -189,9 +195,11 @@ Ze voegt niets toe aan het toepassingenmenu.
 
 ### Het AI-model verwijderen onder Linux
 
-Bij het verwijderen van Persienne blijft het AI-model staan. Om het te wissen, verwijdert u de map
-`~/.local/share/Persienne` (in uw persoonlijke map; `.local` is een verborgen map, die met Ctrl+H
-in de meeste bestandsbeheerders zichtbaar wordt).
+Bij het verwijderen van Persienne blijft het AI-model staan. Vóór het verwijderen is de knop
+**Lokale AI verwijderen** in de [Instellingen](#de-instellingen) de eenvoudigste weg.
+Verwijder anders de map `~/.local/share/Persienne` (in uw persoonlijke map; `.local` is een
+verborgen map, die met Ctrl+H in de meeste bestandsbeheerders zichtbaar wordt); die bevat ook uw
+instellingen.
 
 ## Het AI-model (eenmalig te downloaden)
 
@@ -205,8 +213,11 @@ downloaden bestanden zit. De toepassing wijst u de weg:
    toont de voortgang. De knop **Stoppen** stopt alles; een onderbroken download begint de
    volgende keer weer van voren af aan.
 
-**Uw documenten worden nooit verzonden**: de detectie gebeurt volledig op uw computer. Deze
-download is het enige moment waarop Persienne het internet gebruikt; daarna werkt alles offline.
+**Uw documenten worden nooit verzonden**: de detectie gebeurt volledig op uw computer. Buiten
+deze download gebruikt Persienne het internet alleen voor updates: om naar een nieuwe versie te
+zoeken (bij het starten als u dat hebt geaccepteerd, of wanneer u erom vraagt) en om die te
+downloaden wanneer u erop klikt. Zie [De instellingen](#de-instellingen). De detectie zelf
+werkt offline.
 
 ## Een pdf lakken
 
@@ -244,14 +255,52 @@ download is het enige moment waarop Persienne het internet gebruikt; daarna werk
 Onder de pagina kunt u met een zwevende balk van pagina en weergavegrootte veranderen. Links
 brengen de miniaturen u naar elke pagina en tonen ze in het zwart wat zal worden gelakt.
 
-Rechtsboven wijzigt de ronde knop **Thema** de kleuren van het venster: **Licht** of **Donker**,
-en zes kleurenreeksen (**Luikblauw**, die van het begin, **Olijf**, **Blauweregen**,
-**Baskisch rood**, **Leisteen** en **Hoog contrast**). Uw keuze wordt bij de volgende start
-onthouden. De pagina's van het document blijven wit.
-
 Persienne slaat uw lopende werk niet op: de lijst met zones gaat bij het sluiten verloren. Zijn er
 zones die nog niet zijn geëxporteerd, dan vraagt het u dat eerst (**Zones verwerpen** of
 **Terug naar het document**).
+
+### De instellingen
+
+Rechtsboven opent de ronde knop **Instellingen** het instellingenscherm. **Sluiten** brengt u
+terug naar uw document, zoals u het achterliet.
+
+- **Thema**: **Licht** of **Donker**, en zes kleurenreeksen (**Luikblauw**, die van het begin,
+  **Olijf**, **Blauweregen**, **Baskisch rood**, **Leisteen** en **Hoog contrast**). Uw keuze
+  wordt bij de volgende start onthouden. De pagina's van het document blijven wit.
+- **Taal**: **English**, **Français**, **Deutsch**, **Nederlands** of **Español**. In het begin
+  volgt Persienne de taal van de computer. **De nieuwe taal geldt vanaf de volgende keer dat u
+  Persienne start.**
+- **Lokale AI**: het scherm toont of het AI-model geïnstalleerd is. **Lokale AI verwijderen**
+  wist na een bevestiging (**Verwijderen** of **Behouden**) de bestanden ervan (476 MB). De rest
+  van Persienne verandert niet, en de volgende detectie stelt voor het model opnieuw te
+  downloaden.
+- **Geïnstalleerde versie**: het nummer van uw Persienne.
+- **Updates**: zie hieronder.
+
+**Naar een nieuwe versie zoeken.** De controle bij het starten staat uit zolang u die niet
+accepteert. Bij de eerste start stelt een balk die eenmaal voor: **Accepteren** of **Weigeren**.
+Met de schakelaar **Controleren bij het starten** kunt u uw keuze wijzigen. De knop **Naar
+updates zoeken** werkt ook als deze controle uit staat. Persienne vraagt dan aan GitHub wat de
+nieuwste versie is, zonder documenten of identificatiegegevens te verzenden. Vindt de controle
+bij het starten een nieuwere versie, dan meldt een balk dat, met de knop **Update bekijken**.
+Zonder internet start Persienne zoals gewoonlijk, zonder foutmelding.
+
+**De nieuwe versie installeren.** Klik op **Downloaden en installeren** (de grootte van het
+bestand staat op de knop). Vóór die klik wordt er niets gedownload. Wat volgt, hangt af van uw
+installatie:
+
+- **Windows, met het installatieprogramma**: het installatieprogramma start en Persienne sluit.
+  Volg de stappen en open Persienne daarna weer via het menu Start. Zijn er zones die nog niet
+  zijn geëxporteerd, dan vraagt Persienne eerst of die moeten worden verworpen.
+- **Windows, met het zipbestand**: hetzelfde, maar het installatieprogramma installeert
+  Persienne op deze computer. De uitgepakte map blijft staan: verwijder die zelf.
+- **AppImage**: het bestand wordt vervangen. Sluit Persienne en open het opnieuw.
+- **.deb en .rpm**: het systeem vraagt om uw wachtwoord. Sluit Persienne daarna en open het
+  opnieuw.
+- **Microsoft Store**: updates verlopen via de Store; Persienne zoekt en installeert zelf niets.
+
+Kan Persienne geen bestand aanbieden dat bij uw installatie past, dan verschijnt in de plaats de
+knop **Versiepagina openen**.
 
 ## De beperkingen die u moet kennen
 
