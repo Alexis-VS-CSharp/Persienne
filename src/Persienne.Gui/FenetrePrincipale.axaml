@@ -83,6 +83,23 @@
             </DockPanel>
           </Border>
 
+          <!-- Sous la barre d'outils, sans rien bloquer : la question du premier lancement, puis l'annonce d'une version. -->
+          <Border x:Name="Invitation" DockPanel.Dock="Top" Classes="annonce" IsVisible="False">
+            <DockPanel>
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0" VerticalAlignment="Center">
+                <Button x:Name="BoutonAccepterVerification" Classes="fort" Content="{local:T Accepter}" />
+                <Button x:Name="BoutonRefuserVerification" Content="{local:T Refuser}" />
+              </StackPanel>
+              <TextBlock Text="{local:T InvitationVerification}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            </DockPanel>
+          </Border>
+          <Border x:Name="Annonce" DockPanel.Dock="Top" Classes="annonce" IsVisible="False">
+            <DockPanel>
+              <Button x:Name="BoutonVoirMiseAJour" DockPanel.Dock="Right" Content="{local:T VoirMiseAJour}" Margin="12,0,0,0" />
+              <TextBlock x:Name="TexteAnnonce" TextWrapping="Wrap" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </DockPanel>
+          </Border>
+
           <Border x:Name="Volet" DockPanel.Dock="Left" Width="92" Background="{DynamicResource Surface}"
                   BorderBrush="{DynamicResource Trait}" BorderThickness="0,0,1,0">
             <ListBox x:Name="Vignettes" Padding="0,14" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{local:T Pages}">
@@ -343,6 +360,24 @@
                 <StackPanel>
                   <TextBlock Classes="titre" Text="{local:T VersionInstallee}" />
                   <SelectableTextBlock x:Name="NumeroVersion" Margin="8,0" />
+                </StackPanel>
+              </Border>
+              <Border x:Name="SectionMisesAJour" Classes="section">
+                <StackPanel>
+                  <TextBlock Classes="titre" Text="{local:T MisesAJour}" />
+                  <TextBlock x:Name="MisesAJourStore" Margin="8,0" Text="{local:T MisesAJourStore}" TextWrapping="Wrap" IsVisible="False" />
+                  <StackPanel x:Name="MisesAJourDirectes" Margin="8,0" Spacing="8">
+                    <DockPanel>
+                      <ToggleSwitch x:Name="VerifierAuLancement" DockPanel.Dock="Right" MinWidth="0" Margin="12,0,0,0"
+                                    OnContent="{x:Null}" OffContent="{x:Null}" AutomationProperties.Name="{local:T VerifierAuLancement}" />
+                      <TextBlock Text="{local:T VerifierAuLancement}" TextWrapping="Wrap" FontWeight="Medium" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <TextBlock Classes="precision" Text="{local:T VerificationDetail}" TextWrapping="Wrap" />
+                    <Button x:Name="BoutonRechercher" Content="{local:T RechercherMiseAJour}" HorizontalAlignment="Left" />
+                    <TextBlock x:Name="ResultatRecherche" TextWrapping="Wrap" IsVisible="False" />
+                    <Button x:Name="BoutonPageVersions" Classes="fort" Content="{local:T OuvrirPageVersions}" HorizontalAlignment="Left"
+                            IsVisible="False" />
+                  </StackPanel>
                 </StackPanel>
               </Border>
             </StackPanel>

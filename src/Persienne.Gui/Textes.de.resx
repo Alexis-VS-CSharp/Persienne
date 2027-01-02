@@ -431,4 +431,52 @@ Ihre Dokumente werden nie gesendet: Die Erkennung läuft vollständig auf diesem
   <data name="Desinstallee" xml:space="preserve">
     <value>Die lokale KI wurde deinstalliert.</value>
   </data>
+  <data name="MisesAJour" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="MisesAJourStore" xml:space="preserve">
+    <value>Updates kommen über den Microsoft Store.</value>
+  </data>
+  <data name="VerifierAuLancement" xml:space="preserve">
+    <value>Beim Start prüfen</value>
+  </data>
+  <data name="VerificationDetail" xml:space="preserve">
+    <value>Persienne fragt bei GitHub nach der neuesten Version. Es werden weder Dokumente noch Kennungen gesendet.</value>
+  </data>
+  <data name="RechercherMiseAJour" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="RechercheEnCours" xml:space="preserve">
+    <value>Suche läuft…</value>
+  </data>
+  <data name="AJour" xml:space="preserve">
+    <value>Persienne ist auf dem neuesten Stand.</value>
+  </data>
+  <data name="VersionDisponible" xml:space="preserve">
+    <value>Version {0} ist verfügbar.</value>
+  </data>
+  <data name="VerificationImpossible" xml:space="preserve">
+    <value>Prüfung nicht möglich. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.</value>
+  </data>
+  <data name="OuvrirPageVersions" xml:space="preserve">
+    <value>Versionsseite öffnen</value>
+  </data>
+  <data name="PageNonOuverte" xml:space="preserve">
+    <value>Die Seite konnte nicht geöffnet werden. Ihre Adresse: {0}</value>
+  </data>
+  <data name="InvitationVerification" xml:space="preserve">
+    <value>Bei jedem Start nach einer neuen Version suchen? Persienne fragt dann bei GitHub nach, ohne Dokumente oder Kennungen zu senden.</value>
+  </data>
+  <data name="Accepter" xml:space="preserve">
+    <value>Annehmen</value>
+  </data>
+  <data name="Refuser" xml:space="preserve">
+    <value>Ablehnen</value>
+  </data>
+  <data name="VoirMiseAJour" xml:space="preserve">
+    <value>Update ansehen</value>
+  </data>
+  <data name="ChoixNonEnregistre" xml:space="preserve">
+    <value>Diese Wahl konnte nicht in „{0}“ gespeichert werden: {1}</value>
+  </data>
 </root>

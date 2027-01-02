@@ -431,4 +431,52 @@ Vos documents ne sont jamais envoyés : la détection se fait entièrement sur c
   <data name="Desinstallee" xml:space="preserve">
     <value>L’IA locale a été désinstallée.</value>
   </data>
+  <data name="MisesAJour" xml:space="preserve">
+    <value>Mises à jour</value>
+  </data>
+  <data name="MisesAJourStore" xml:space="preserve">
+    <value>Les mises à jour passent par le Microsoft Store.</value>
+  </data>
+  <data name="VerifierAuLancement" xml:space="preserve">
+    <value>Vérifier au lancement</value>
+  </data>
+  <data name="VerificationDetail" xml:space="preserve">
+    <value>Persienne demande à GitHub quelle est la dernière version. Aucun document ni identifiant n’est envoyé.</value>
+  </data>
+  <data name="RechercherMiseAJour" xml:space="preserve">
+    <value>Rechercher une mise à jour</value>
+  </data>
+  <data name="RechercheEnCours" xml:space="preserve">
+    <value>Recherche en cours…</value>
+  </data>
+  <data name="AJour" xml:space="preserve">
+    <value>Persienne est à jour.</value>
+  </data>
+  <data name="VersionDisponible" xml:space="preserve">
+    <value>La version {0} est disponible.</value>
+  </data>
+  <data name="VerificationImpossible" xml:space="preserve">
+    <value>Vérification impossible. Vérifiez la connexion à Internet, puis réessayez.</value>
+  </data>
+  <data name="OuvrirPageVersions" xml:space="preserve">
+    <value>Ouvrir la page des versions</value>
+  </data>
+  <data name="PageNonOuverte" xml:space="preserve">
+    <value>La page n’a pas pu s’ouvrir. Son adresse : {0}</value>
+  </data>
+  <data name="InvitationVerification" xml:space="preserve">
+    <value>Vérifier à chaque lancement s’il existe une nouvelle version ? Persienne interrogera GitHub, sans envoyer ni document ni identifiant.</value>
+  </data>
+  <data name="Accepter" xml:space="preserve">
+    <value>Accepter</value>
+  </data>
+  <data name="Refuser" xml:space="preserve">
+    <value>Refuser</value>
+  </data>
+  <data name="VoirMiseAJour" xml:space="preserve">
+    <value>Voir la mise à jour</value>
+  </data>
+  <data name="ChoixNonEnregistre" xml:space="preserve">
+    <value>Ce choix n’a pas pu être enregistré dans « {0} » : {1}</value>
+  </data>
 </root>
