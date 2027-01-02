@@ -72,6 +72,17 @@ public sealed class EmpaquetageTests
             Regex.Matches(installeur, @"^(\w\w)\.Description=.+$", RegexOptions.Multiline).Select(m => m.Groups[1].Value));
     }
 
+    // Windows retient le nom lu au premier lancement, et le garde quand le programme est remplacé au même endroit.
+    [Fact]
+    public void The_installer_makes_Windows_forget_the_name_it_kept_from_an_older_version()
+    {
+        Assert.Contains(
+            """
+            Root: HKA; Subkey: "Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache"; ValueType: none; ValueName: "{app}\Persienne.exe.FriendlyAppName"; Flags: deletevalue dontcreatekey
+            """,
+            Lire("packaging/windows/persienne.iss"));
+    }
+
     [Fact]
     public void The_release_notes_say_everything_in_five_languages_English_first()
     {

@@ -52,11 +52,15 @@ defaut_pdf() {
 fenetre() {
   [ "$(powershell -NoProfile -Command '(Get-Process Persienne -ErrorAction SilentlyContinue).MainWindowTitle' | tr -d '\r')" = Persienne ]
 }
+# Le nom que Windows garde d'une version installée au même endroit : l'installation doit le faire oublier.
+nom_retenu='HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache'
+valeur_nom="$(cygpath -w "$application/Persienne.exe").FriendlyAppName"
 
 mkdir -p "$(dirname "$temoin")"
 touch "$temoin"
 
 avant=$(defaut_pdf)
+reg add "$nom_retenu" /v "$valeur_nom" /d Persienne.Gui /f >/dev/null
 silencieux "$installeur" /TASKS=bureau || echec "l'installation a échoué."
 for fichier in "$application/Persienne.exe" "$menu" "$bureau"; do
   [ -f "$fichier" ] || echec "« $fichier » manque après l'installation."
@@ -68,6 +72,9 @@ done
 reg query 'HKCU\Software\Classes\Persienne.pdf\shell\open\command' /ve | grep -qF 'Persienne.exe" "%1"' ||
   echec "la commande d'ouverture des PDF ne transmet pas le fichier entre guillemets."
 [ "$(defaut_pdf)" = "$avant" ] || echec "l'installation a changé la valeur par défaut de .pdf."
+if reg query "$nom_retenu" /v "$valeur_nom" >/dev/null 2>&1; then
+  echec "l'installation a laissé l'ancien nom que Windows avait retenu."
+fi
 
 # Sa sortie dans le journal : une erreur de démarrage s'y lira, et l'étape n'attendra pas un Persienne resté ouvert.
 "$application/Persienne.exe" >"$journal" 2>&1 &

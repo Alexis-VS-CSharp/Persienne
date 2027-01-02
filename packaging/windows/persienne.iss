@@ -60,6 +60,9 @@ Name: "{autoprograms}\Persienne"; Filename: "{app}\Persienne.exe"
 Name: "{autodesktop}\Persienne"; Filename: "{app}\Persienne.exe"; Tasks: bureau
 
 [Registry]
+; Windows retient le nom du programme à son premier lancement et le garde après une mise à jour :
+; les versions jusqu'à la 1.0.1 s'appelaient « Persienne.Gui ». L'oublier le fait relire dans l'exécutable.
+Root: HKA; Subkey: "Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache"; ValueType: none; ValueName: "{app}\Persienne.exe.FriendlyAppName"; Flags: deletevalue dontcreatekey
 ; Persienne se propose dans « Ouvrir avec » et dans les « Applications par défaut », sans jamais s'imposer :
 ; la valeur par défaut de .pdf n'est pas écrite. HKA : le registre du compte, comme l'installation.
 Root: HKA; Subkey: "Software\Classes\Persienne.pdf"; Flags: uninsdeletekey
