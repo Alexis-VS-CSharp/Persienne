@@ -37,6 +37,22 @@ public class ReadmeTests
         }
     }
 
+    [Theory]
+    [InlineData("README.md", "en-us")]
+    [InlineData("README.fr.md", "fr")]
+    [InlineData("README.de.md", "de")]
+    [InlineData("README.nl.md", "nl")]
+    [InlineData("README.es.md", "es")]
+    public void Every_readme_offers_the_store_badge_before_the_direct_downloads(string fichier, string langue)
+    {
+        var texte = Lire(fichier);
+        var bouton = texte.IndexOf("<a href=\"https://apps.microsoft.com/detail/9nw4k8wnr379\">", StringComparison.Ordinal);
+        var versions = texte.IndexOf("/releases>", StringComparison.Ordinal);
+
+        Assert.True(bouton >= 0 && bouton < versions, $"{fichier} : pas de bouton Microsoft Store avant les téléchargements.");
+        Assert.Contains($"src=\"https://get.microsoft.com/images/{langue}%20dark.svg\"", texte);
+    }
+
     /// <summary>Cibles des liens Markdown, et des attributs src et srcset de la bannière.</summary>
     private static IEnumerable<string> Liens(string texte) =>
         Regex.Matches(texte, @"\]\(([^)\s]+)\)|(?:src|srcset)=""([^""]+)""")

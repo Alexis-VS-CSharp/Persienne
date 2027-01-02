@@ -17,9 +17,13 @@ definitiva: no es un simple dibujo puesto encima. **Su archivo original nunca se
 
 ## Descargar Persienne
 
-**En Windows se está preparando una vía sin advertencias: Microsoft Store.** Todavía no está
-disponible; consulte [Desde Microsoft Store](#desde-microsoft-store). Mientras tanto, use los
-archivos siguientes.
+<p>
+  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Consíguelo en Microsoft Store" height="56"></a>
+</p>
+
+**En Windows, instale Persienne desde Microsoft Store (recomendado)**, sin ninguna pantalla de
+advertencia; consulte [Desde Microsoft Store](#desde-microsoft-store). Las descargas directas
+siguientes se siguen ofreciendo, para Windows y para Linux.
 
 Abra la página de versiones: <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
 Si la página no se encuentra, inicie sesión en GitHub con una cuenta que tenga acceso a este
@@ -50,18 +54,18 @@ Necesita un PC con Windows de 64 bits. Para saber qué procesador tiene, abra **
 
 ### Desde Microsoft Store
 
-**Cuando Persienne haya sido aceptado** en la tienda, podrá instalarlo desde la aplicación
-**Microsoft Store** de Windows (como mínimo Windows 10 versión 1809):
+En Windows, es la vía recomendada. Haga clic en el botón de arriba, o busque Persienne en la
+aplicación **Microsoft Store** de Windows (como mínimo Windows 10 versión 1809):
 
 - sin la pantalla «Windows protegió su PC», porque Microsoft firma la aplicación;
-- la tienda elegirá la versión adecuada para su procesador y actualizará Persienne;
+- la tienda elige la versión adecuada para su procesador y actualiza Persienne;
 - al desinstalar esta versión **puede que también se elimine el modelo de IA** descargado, que
   entonces habría que descargar de nuevo tras reinstalar (este comportamiento no se ha
   comprobado).
 
 Las instrucciones siguientes se refieren a los archivos descargados desde GitHub.
 
-### Con el instalador (recomendado)
+### Con el instalador
 
 1. Descargue **Persienne-windows-x64-setup.exe** o **Persienne-windows-arm64-setup.exe**.
 2. En su carpeta «Descargas», haga doble clic en el archivo. Si Windows muestra

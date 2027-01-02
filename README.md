@@ -17,9 +17,13 @@ drawing placed on top. **Your original file is never modified.**
 
 ## Download Persienne
 
-**On Windows, a way without warnings is on its way: the Microsoft Store.** It is not available
-yet; see [From the Microsoft Store](#from-the-microsoft-store). In the meantime, use the files
-below.
+<p>
+  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" height="56"></a>
+</p>
+
+**On Windows, install Persienne from the Microsoft Store (recommended)**, without any warning
+screen; see [From the Microsoft Store](#from-the-microsoft-store). The direct downloads below
+remain available, for Windows and for Linux.
 
 Open the releases page: <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
 If the page cannot be found, sign in to GitHub with an account that has access to this
@@ -50,17 +54,17 @@ You need a PC running 64-bit Windows. To find out which processor it has, open
 
 ### From the Microsoft Store
 
-**Once Persienne is accepted** on the Store, you will be able to install it from the
+On Windows, this is the recommended way. Click the button above, or search for Persienne in the
 **Microsoft Store** app in Windows (Windows 10 version 1809 at least):
 
 - without the “Windows protected your PC” screen, because Microsoft signs the application;
-- the Store will choose the version suited to your processor and will update Persienne;
+- the Store chooses the version suited to your processor and updates Persienne;
 - uninstalling this version may **also delete the downloaded AI model**, which you would then
   have to download again after reinstalling (this behaviour has not been checked).
 
 The instructions that follow are about the files downloaded from GitHub.
 
-### With the installer (recommended)
+### With the installer
 
 1. Download **Persienne-windows-x64-setup.exe** or **Persienne-windows-arm64-setup.exe**.
 2. In your “Downloads” folder, double-click the file. If Windows shows

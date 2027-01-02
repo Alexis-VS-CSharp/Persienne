@@ -18,9 +18,13 @@ jamais modifié.**
 
 ## Télécharger Persienne
 
-**Sous Windows, une voie sans avertissement se prépare : le Microsoft Store.** Elle n'est pas
-encore disponible ; voyez [Depuis le Microsoft Store](#depuis-le-microsoft-store). En attendant,
-utilisez les fichiers ci-dessous.
+<p>
+  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/fr%20dark.svg" alt="Obtenir sur Microsoft Store" height="56"></a>
+</p>
+
+**Sous Windows, installez Persienne depuis le Microsoft Store (conseillé)**, sans écran
+d'avertissement ; voyez [Depuis le Microsoft Store](#depuis-le-microsoft-store). Les
+téléchargements directs ci-dessous restent proposés, pour Windows comme pour Linux.
 
 Ouvrez la page des versions : <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
 Si la page est introuvable, connectez-vous à GitHub avec un compte qui a accès à ce dépôt. Si
@@ -52,17 +56,17 @@ Il vous faut un PC sous Windows 64 bits. Pour savoir quel processeur il a, ouvre
 
 ### Depuis le Microsoft Store
 
-**Une fois Persienne accepté sur le Store**, vous pourrez l'installer depuis l'application
-**Microsoft Store** de Windows (Windows 10 version 1809 au minimum) :
+Sous Windows, c'est la voie conseillée. Cliquez sur le bouton ci-dessus, ou cherchez Persienne
+dans l'application **Microsoft Store** de Windows (Windows 10 version 1809 au minimum) :
 
 - sans l'écran « Windows a protégé votre ordinateur », car Microsoft signe l'application ;
-- le Store choisira la version adaptée à votre processeur et mettra Persienne à jour ;
+- le Store choisit la version adaptée à votre processeur et met Persienne à jour ;
 - désinstaller cette version pourra **supprimer aussi le modèle d'IA** téléchargé, qu'il faudrait
   alors télécharger de nouveau après une réinstallation (ce comportement n'a pas été vérifié).
 
 Les consignes qui suivent concernent les fichiers téléchargés depuis GitHub.
 
-### Avec l'installeur (conseillé)
+### Avec l'installeur
 
 1. Téléchargez **Persienne-windows-x64-setup.exe** ou **Persienne-windows-arm64-setup.exe**.
 2. Dans votre dossier « Téléchargements », double-cliquez sur le fichier. Si Windows affiche
