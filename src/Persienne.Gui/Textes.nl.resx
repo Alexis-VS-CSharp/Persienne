@@ -479,4 +479,46 @@ Uw documenten worden nooit verzonden: de detectie gebeurt volledig op deze compu
   <data name="ChoixNonEnregistre" xml:space="preserve">
     <value>Deze keuze kon niet worden opgeslagen in ‘{0}’: {1}</value>
   </data>
+  <data name="TelechargerInstaller" xml:space="preserve">
+    <value>Downloaden en installeren ({0} MB)</value>
+  </data>
+  <data name="PrecisionZip" xml:space="preserve">
+    <value>Het installatieprogramma installeert Persienne op deze computer. De uitgepakte map blijft staan: verwijder die zelf.</value>
+  </data>
+  <data name="TelechargementVersion" xml:space="preserve">
+    <value>Nieuwe versie wordt gedownload…</value>
+  </data>
+  <data name="InstallationEnCours" xml:space="preserve">
+    <value>Bezig met installeren…</value>
+  </data>
+  <data name="MiseAJourInterrompue" xml:space="preserve">
+    <value>Download onderbroken. Er is niets geïnstalleerd.</value>
+  </data>
+  <data name="TelechargementEchoue" xml:space="preserve">
+    <value>De nieuwe versie kon niet worden gedownload: {0} Er is niets geïnstalleerd.</value>
+  </data>
+  <data name="EmpreinteAbsente" xml:space="preserve">
+    <value>GitHub geeft geen SHA-256-vingerafdruk voor “{0}”: er is niets geïnstalleerd. Gebruik de versiepagina.</value>
+  </data>
+  <data name="EmpreinteDifferente" xml:space="preserve">
+    <value>“{0}” komt niet overeen met de gepubliceerde vingerafdruk: het bestand is verwijderd en er is niets geïnstalleerd.</value>
+  </data>
+  <data name="AdresseRefusee" xml:space="preserve">
+    <value>Er is niets gedownload: dit adres is niet beveiligd (HTTPS): {0}</value>
+  </data>
+  <data name="MiseAJourReportee" xml:space="preserve">
+    <value>Update uitgesteld. Het installatieprogramma staat hier: {0}</value>
+  </data>
+  <data name="MiseAJourEchouee" xml:space="preserve">
+    <value>De update kon niet worden geïnstalleerd: {0} De huidige versie blijft staan. Gedownload bestand: {1}</value>
+  </data>
+  <data name="PaquetNonInstalle" xml:space="preserve">
+    <value>De update kon niet worden geïnstalleerd ({0}). De huidige versie blijft staan. Gedownload bestand: {1} — om het te installeren: {2}</value>
+  </data>
+  <data name="CodeDeSortie" xml:space="preserve">
+    <value>afsluitcode {0}</value>
+  </data>
+  <data name="Relancez" xml:space="preserve">
+    <value>Update geïnstalleerd. Sluit Persienne en open het opnieuw.</value>
+  </data>
 </root>

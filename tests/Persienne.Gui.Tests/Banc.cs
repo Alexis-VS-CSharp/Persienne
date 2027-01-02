@@ -38,7 +38,9 @@ internal static class SansReseau
     internal static void Preparer()
     {
         MiseAJour.Reseau = new FauxGitHub(_ => throw new HttpRequestException("Pas de réseau dans les tests."));
-        MiseAJour.Fichier = Path.Combine(Path.GetTempPath(), $"persienne-sans-reseau-{Guid.NewGuid():N}", "mise-a-jour");
+        var dossier = Path.Combine(Path.GetTempPath(), $"persienne-sans-reseau-{Guid.NewGuid():N}");
+        MiseAJour.Fichier = Path.Combine(dossier, "mise-a-jour");
+        MiseAJour.Telechargements = Path.Combine(dossier, "telechargements");
     }
 }
 

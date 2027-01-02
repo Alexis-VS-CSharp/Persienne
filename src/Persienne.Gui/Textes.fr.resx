@@ -479,4 +479,46 @@ Vos documents ne sont jamais envoyés : la détection se fait entièrement sur c
   <data name="ChoixNonEnregistre" xml:space="preserve">
     <value>Ce choix n’a pas pu être enregistré dans « {0} » : {1}</value>
   </data>
+  <data name="TelechargerInstaller" xml:space="preserve">
+    <value>Télécharger et installer ({0} Mo)</value>
+  </data>
+  <data name="PrecisionZip" xml:space="preserve">
+    <value>L’installeur installe Persienne sur cet ordinateur. Le dossier décompressé reste en place : supprimez-le à la main.</value>
+  </data>
+  <data name="TelechargementVersion" xml:space="preserve">
+    <value>Téléchargement de la nouvelle version…</value>
+  </data>
+  <data name="InstallationEnCours" xml:space="preserve">
+    <value>Installation en cours…</value>
+  </data>
+  <data name="MiseAJourInterrompue" xml:space="preserve">
+    <value>Téléchargement interrompu. Rien n’a été installé.</value>
+  </data>
+  <data name="TelechargementEchoue" xml:space="preserve">
+    <value>La nouvelle version n’a pas pu être téléchargée : {0} Rien n’a été installé.</value>
+  </data>
+  <data name="EmpreinteAbsente" xml:space="preserve">
+    <value>GitHub ne donne pas d’empreinte SHA-256 pour « {0} » : rien n’a été installé. Passez par la page des versions.</value>
+  </data>
+  <data name="EmpreinteDifferente" xml:space="preserve">
+    <value>« {0} » ne correspond pas à l’empreinte publiée : le fichier a été supprimé et rien n’a été installé.</value>
+  </data>
+  <data name="AdresseRefusee" xml:space="preserve">
+    <value>Rien n’a été téléchargé : cette adresse n’est pas sécurisée (HTTPS) : {0}</value>
+  </data>
+  <data name="MiseAJourReportee" xml:space="preserve">
+    <value>Mise à jour reportée. L’installeur est conservé ici : {0}</value>
+  </data>
+  <data name="MiseAJourEchouee" xml:space="preserve">
+    <value>La mise à jour n’a pas pu s’installer : {0} La version actuelle reste en place. Fichier téléchargé : {1}</value>
+  </data>
+  <data name="PaquetNonInstalle" xml:space="preserve">
+    <value>La mise à jour n’a pas pu s’installer ({0}). La version actuelle reste en place. Fichier téléchargé : {1} — pour l’installer : {2}</value>
+  </data>
+  <data name="CodeDeSortie" xml:space="preserve">
+    <value>code de sortie {0}</value>
+  </data>
+  <data name="Relancez" xml:space="preserve">
+    <value>Mise à jour installée. Fermez puis relancez Persienne.</value>
+  </data>
 </root>

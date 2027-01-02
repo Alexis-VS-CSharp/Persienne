@@ -1,5 +1,7 @@
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Persienne.Core.Modele;
 
 namespace Persienne.Gui;
 
@@ -32,6 +34,75 @@ internal static class MiseAJour
 
     /// <exception cref="IOException">Ou <see cref="UnauthorizedAccessException"/> : à signaler à l'écran.</exception>
     internal static void Enregistrer(bool accord) => Preferences.Ecrire(Fichier, accord ? "oui" : "non");
+
+    /// <summary>Où vont les fichiers téléchargés : pas /tmp, souvent trop petit ; remplaçable par les tests.</summary>
+    internal static string Telechargements { get; set; } = Preferences.Chemin("telechargements");
+
+    /// <summary>
+    /// Télécharge un fichier publié et rend son chemin. Il n'y prend son nom qu'une fois son SHA-256 reconnu : un
+    /// fichier partiel, ou qui ne correspond pas, est supprimé. La progression va de 0 à 1.
+    /// </summary>
+    /// <exception cref="PersienneException">Le message à montrer.</exception>
+    internal static async Task<string> Telecharger(FichierPublie fichier, IProgress<double>? progres, CancellationToken annulation)
+    {
+        if (fichier.Digest is not { } attendue || !attendue.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new PersienneException(Textes.Formater("EmpreinteAbsente", fichier.Nom));
+        }
+
+        if (fichier.Adresse.Scheme != Uri.UriSchemeHttps)
+        {
+            throw new PersienneException(Textes.Formater("AdresseRefusee", fichier.Adresse));
+        }
+
+        var chemin = Path.GetFullPath(Path.Combine(Telechargements, fichier.Nom));
+        var partiel = chemin + ".partiel";
+        try
+        {
+            Directory.CreateDirectory(Telechargements);
+            // Le délai par défaut (100 s) ne borne que l'attente des en-têtes avec ResponseHeadersRead.
+            using var client = new HttpClient(Reseau, disposeHandler: false);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("Persienne");
+            using var reponse = await client.GetAsync(fichier.Adresse, HttpCompletionOption.ResponseHeadersRead, annulation);
+            reponse.EnsureSuccessStatusCode();
+            using var empreinte = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+            await using (var entree = await reponse.Content.ReadAsStreamAsync(annulation))
+            await using (var sortie = File.Create(partiel))
+            {
+                var tampon = new byte[1 << 20];
+                long recu = 0;
+                int lus;
+                while ((lus = await entree.ReadAsync(tampon, annulation)) > 0)
+                {
+                    empreinte.AppendData(tampon, 0, lus);
+                    await sortie.WriteAsync(tampon.AsMemory(0, lus), annulation);
+                    recu += lus;
+                    progres?.Report(Math.Min(1, (double)recu / Math.Max(1, fichier.Taille)));
+                }
+            }
+
+            if (!Convert.ToHexString(empreinte.GetHashAndReset()).Equals(attendue["sha256:".Length..], StringComparison.OrdinalIgnoreCase))
+            {
+                File.Delete(chemin); // un téléchargement précédent de même nom n'a plus à être proposé
+                throw new PersienneException(Textes.Formater("EmpreinteDifferente", fichier.Nom));
+            }
+
+            File.Move(partiel, chemin, overwrite: true);
+            return chemin;
+        }
+        catch (Exception e) when (e is HttpRequestException or IOException or UnauthorizedAccessException
+            || (e is OperationCanceledException && !annulation.IsCancellationRequested))
+        {
+            throw new PersienneException(Textes.Formater("TelechargementEchoue", e.Message), e);
+        }
+        finally
+        {
+            if (File.Exists(partiel))
+            {
+                File.Delete(partiel);
+            }
+        }
+    }
 
     /// <summary>La version du Microsoft Store, installée sous « WindowsApps », est mise à jour par le Store.</summary>
     internal static bool DuStore(string? executable) =>

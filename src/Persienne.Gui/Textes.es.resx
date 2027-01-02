@@ -479,4 +479,46 @@ Sus documentos nunca se envían: la detección se hace por completo en este equi
   <data name="ChoixNonEnregistre" xml:space="preserve">
     <value>No se pudo guardar esta elección en «{0}»: {1}</value>
   </data>
+  <data name="TelechargerInstaller" xml:space="preserve">
+    <value>Descargar e instalar ({0} MB)</value>
+  </data>
+  <data name="PrecisionZip" xml:space="preserve">
+    <value>El instalador instala Persienne en este ordenador. La carpeta descomprimida se conserva: bórrela usted mismo.</value>
+  </data>
+  <data name="TelechargementVersion" xml:space="preserve">
+    <value>Descargando la nueva versión…</value>
+  </data>
+  <data name="InstallationEnCours" xml:space="preserve">
+    <value>Instalando…</value>
+  </data>
+  <data name="MiseAJourInterrompue" xml:space="preserve">
+    <value>Descarga interrumpida. No se ha instalado nada.</value>
+  </data>
+  <data name="TelechargementEchoue" xml:space="preserve">
+    <value>No se ha podido descargar la nueva versión: {0} No se ha instalado nada.</value>
+  </data>
+  <data name="EmpreinteAbsente" xml:space="preserve">
+    <value>GitHub no da la huella SHA-256 de «{0}»: no se ha instalado nada. Use la página de versiones.</value>
+  </data>
+  <data name="EmpreinteDifferente" xml:space="preserve">
+    <value>«{0}» no coincide con la huella publicada: el archivo se ha borrado y no se ha instalado nada.</value>
+  </data>
+  <data name="AdresseRefusee" xml:space="preserve">
+    <value>No se ha descargado nada: esta dirección no es segura (HTTPS): {0}</value>
+  </data>
+  <data name="MiseAJourReportee" xml:space="preserve">
+    <value>Actualización aplazada. El instalador se conserva aquí: {0}</value>
+  </data>
+  <data name="MiseAJourEchouee" xml:space="preserve">
+    <value>No se ha podido instalar la actualización: {0} La versión actual se conserva. Archivo descargado: {1}</value>
+  </data>
+  <data name="PaquetNonInstalle" xml:space="preserve">
+    <value>No se ha podido instalar la actualización ({0}). La versión actual se conserva. Archivo descargado: {1} — para instalarlo: {2}</value>
+  </data>
+  <data name="CodeDeSortie" xml:space="preserve">
+    <value>código de salida {0}</value>
+  </data>
+  <data name="Relancez" xml:space="preserve">
+    <value>Actualización instalada. Cierre Persienne y vuelva a abrirlo.</value>
+  </data>
 </root>
