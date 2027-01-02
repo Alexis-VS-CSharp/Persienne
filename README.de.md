@@ -18,9 +18,13 @@ verändert.**
 
 ## Persienne herunterladen
 
-**Unter Windows ist ein Weg ohne Warnung in Vorbereitung: der Microsoft Store.** Er ist noch
-nicht verfügbar; siehe [Aus dem Microsoft Store](#aus-dem-microsoft-store). Verwenden Sie bis
-dahin die folgenden Dateien.
+<p>
+  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/de%20dark.svg" alt="Im Microsoft Store herunterladen" height="56"></a>
+</p>
+
+**Unter Windows installieren Sie Persienne am besten aus dem Microsoft Store (empfohlen)**, ohne
+Warnbildschirm; siehe [Aus dem Microsoft Store](#aus-dem-microsoft-store). Die folgenden
+direkten Downloads werden weiterhin angeboten, für Windows wie für Linux.
 
 Öffnen Sie die Seite mit den Versionen: <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
 Wird die Seite nicht gefunden, melden Sie sich bei GitHub mit einem Konto an, das Zugriff auf
@@ -51,8 +55,8 @@ Sie **Einstellungen**, **System**, **Info**, und lesen Sie die Zeile **Systemtyp
 
 ### Aus dem Microsoft Store
 
-**Sobald Persienne angenommen ist**, können Sie es im Store über die App
-**Microsoft Store** von Windows installieren (mindestens Windows 10 Version 1809):
+Unter Windows ist dies der empfohlene Weg. Klicken Sie auf die Schaltfläche oben, oder suchen
+Sie Persienne in der App **Microsoft Store** von Windows (mindestens Windows 10 Version 1809):
 
 - ohne den Bildschirm „Der Computer wurde durch Windows geschützt“, weil Microsoft die Anwendung
   signiert;
@@ -63,7 +67,7 @@ Sie **Einstellungen**, **System**, **Info**, und lesen Sie die Zeile **Systemtyp
 
 Die folgenden Anweisungen betreffen die von GitHub heruntergeladenen Dateien.
 
-### Mit dem Installationsprogramm (empfohlen)
+### Mit dem Installationsprogramm
 
 1. Laden Sie **Persienne-windows-x64-setup.exe** oder **Persienne-windows-arm64-setup.exe**
    herunter.

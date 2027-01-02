@@ -17,9 +17,13 @@ tekening die erbovenop is gelegd. **Uw oorspronkelijke bestand wordt nooit gewij
 
 ## Persienne downloaden
 
-**Voor Windows is een weg zonder waarschuwing in voorbereiding: de Microsoft Store.** Die is nog
-niet beschikbaar; zie [Uit de Microsoft Store](#uit-de-microsoft-store). Gebruik intussen de
-onderstaande bestanden.
+<p>
+  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/nl%20dark.svg" alt="Downloaden via Microsoft Store" height="56"></a>
+</p>
+
+**Installeer Persienne op Windows uit de Microsoft Store (aanbevolen)**, zonder
+waarschuwingsscherm; zie [Uit de Microsoft Store](#uit-de-microsoft-store). De onderstaande
+rechtstreekse downloads blijven beschikbaar, voor Windows en voor Linux.
 
 Open de pagina met versies: <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
 Wordt de pagina niet gevonden, meld u dan bij GitHub aan met een account dat toegang heeft tot
@@ -50,7 +54,7 @@ U hebt een pc met 64-bits Windows nodig. Om te weten welke processor hij heeft, 
 
 ### Uit de Microsoft Store
 
-**Zodra Persienne is aanvaard** in de Store, kunt u het installeren vanuit de app
+Op Windows is dit de aanbevolen weg. Klik op de knop hierboven, of zoek Persienne in de app
 **Microsoft Store** van Windows (minstens Windows 10 versie 1809):
 
 - zonder het scherm “Windows heeft uw pc beschermd”, omdat Microsoft de toepassing ondertekent;
@@ -60,7 +64,7 @@ U hebt een pc met 64-bits Windows nodig. Om te weten welke processor hij heeft, 
 
 De volgende aanwijzingen gaan over de bestanden die u van GitHub downloadt.
 
-### Met het installatieprogramma (aanbevolen)
+### Met het installatieprogramma
 
 1. Download **Persienne-windows-x64-setup.exe** of **Persienne-windows-arm64-setup.exe**.
 2. Dubbelklik in uw map “Downloads” op het bestand. Toont Windows
