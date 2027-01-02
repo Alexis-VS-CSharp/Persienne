@@ -11,10 +11,12 @@ public sealed partial class FenetrePrincipale
     private bool _relectureValidee; // la liste n'a pas changé depuis la validation
     private CancellationTokenSource? _annulation;
 
-    // Les quatre accès au modèle, remplaçables par les tests, qui tournent sans lui.
+    // Les accès au modèle, remplaçables par les tests, qui tournent sans lui.
     internal Func<bool> ModeleInstalle { get; set; } = () => ModeleIa.EstInstalle;
 
     internal Func<IProgress<double>, CancellationToken, Task> InstallerModele { get; set; } = ModeleIa.Installer;
+
+    internal Action DesinstallerModele { get; set; } = ModeleIa.Desinstaller;
 
     internal Func<DocumentPdf, IProgress<double>, CancellationToken, IReadOnlyList<Proposition>> DetecterIa { get; set; } =
         (document, progres, annulation) =>
@@ -25,6 +27,9 @@ public sealed partial class FenetrePrincipale
 
     /// <summary>L'accord explicite avant le seul accès réseau de l'application.</summary>
     internal Func<Task<bool>> ConfirmerTelechargement { get; set; }
+
+    /// <summary>La question posée avant de supprimer le modèle.</summary>
+    internal Func<Task<bool>> ConfirmerDesinstallation { get; set; }
 
     private bool RelectureAttendue => _relectureRequise && !_relectureValidee;
 

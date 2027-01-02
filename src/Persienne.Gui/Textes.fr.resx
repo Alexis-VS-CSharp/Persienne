@@ -407,4 +407,28 @@ Vos documents ne sont jamais envoyés : la détection se fait entièrement sur c
   <data name="TexteIllisible" xml:space="preserve">
     <value>Le texte de la page {0} n'a pas pu être lu ({1}) : utilisez l'outil Rectangle.</value>
   </data>
+  <data name="ModeleInstalle" xml:space="preserve">
+    <value>Le modèle d’IA est installé ({0} Mo).</value>
+  </data>
+  <data name="ModeleAbsent" xml:space="preserve">
+    <value>Le modèle d’IA n’est pas installé ({0} Mo à télécharger). « Détecter les noms et adresses » proposera de le télécharger.</value>
+  </data>
+  <data name="Desinstaller" xml:space="preserve">
+    <value>Désinstaller l’IA locale</value>
+  </data>
+  <data name="DesinstallerTitre" xml:space="preserve">
+    <value>Désinstaller l’IA locale ?</value>
+  </data>
+  <data name="DesinstallerQuestion" xml:space="preserve">
+    <value>Les fichiers du modèle d’IA ({0} Mo) seront supprimés. Pour détecter de nouveau les noms et adresses, il faudra les télécharger à nouveau.</value>
+  </data>
+  <data name="DesinstallerBouton" xml:space="preserve">
+    <value>Désinstaller</value>
+  </data>
+  <data name="Conserver" xml:space="preserve">
+    <value>Conserver</value>
+  </data>
+  <data name="Desinstallee" xml:space="preserve">
+    <value>L’IA locale a été désinstallée.</value>
+  </data>
 </root>

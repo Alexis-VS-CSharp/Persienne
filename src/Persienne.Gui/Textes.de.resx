@@ -407,4 +407,28 @@ Ihre Dokumente werden nie gesendet: Die Erkennung läuft vollständig auf diesem
   <data name="TexteIllisible" xml:space="preserve">
     <value>Der Text der Seite {0} konnte nicht gelesen werden ({1}): Verwenden Sie das Werkzeug Rechteck.</value>
   </data>
+  <data name="ModeleInstalle" xml:space="preserve">
+    <value>Das KI-Modell ist installiert ({0} MB).</value>
+  </data>
+  <data name="ModeleAbsent" xml:space="preserve">
+    <value>Das KI-Modell ist nicht installiert ({0} MB herunterzuladen). „Namen und Adressen erkennen“ bietet den Download an.</value>
+  </data>
+  <data name="Desinstaller" xml:space="preserve">
+    <value>Lokale KI deinstallieren</value>
+  </data>
+  <data name="DesinstallerTitre" xml:space="preserve">
+    <value>Lokale KI deinstallieren?</value>
+  </data>
+  <data name="DesinstallerQuestion" xml:space="preserve">
+    <value>Die Dateien des KI-Modells ({0} MB) werden gelöscht. Um wieder Namen und Adressen zu erkennen, müssen Sie sie erneut herunterladen.</value>
+  </data>
+  <data name="DesinstallerBouton" xml:space="preserve">
+    <value>Deinstallieren</value>
+  </data>
+  <data name="Conserver" xml:space="preserve">
+    <value>Behalten</value>
+  </data>
+  <data name="Desinstallee" xml:space="preserve">
+    <value>Die lokale KI wurde deinstalliert.</value>
+  </data>
 </root>

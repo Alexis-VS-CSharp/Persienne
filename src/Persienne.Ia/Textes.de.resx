@@ -33,4 +33,7 @@
   <data name="InstallationImpossible" xml:space="preserve">
     <value>Das Modell konnte nicht in „{0}“ installiert werden: {1}</value>
   </data>
+  <data name="DesinstallationImpossible" xml:space="preserve">
+    <value>Das KI-Modell konnte nicht vollständig aus „{0}“ entfernt werden: {1} Schließen Sie alle anderen Persienne-Fenster und versuchen Sie es erneut.</value>
+  </data>
 </root>
