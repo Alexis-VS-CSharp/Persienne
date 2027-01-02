@@ -170,6 +170,15 @@ public sealed class LangueTests : BancDeFenetre
         Relever(fenetre, "annonce");
         Cliquer(fenetre.BoutonVoirMiseAJour);
         Relever(fenetre, "version-disponible");
+        // Le bouton de téléchargement et la précision du zip, la plus longue.
+        fenetre.Processeur = System.Runtime.InteropServices.Architecture.X64;
+        fenetre.DetecterInstallation = () => Task.FromResult(new Installation(ModeInstallation.WindowsZip));
+        MiseAJour.Reseau = new FauxGitHub(_ => Task.FromResult(FauxGitHub.Reponse(
+            """{"tag_name":"v999.0.0","assets":[{"name":"Persienne-windows-x64-setup.exe","browser_download_url":"https://exemple.fr/s.exe","size":90000000}]}""")));
+        Cliquer(fenetre.BoutonRechercher);
+        await fenetre.RechercheDeVersion;
+        fenetre.DefilementReglages.ScrollToEnd();
+        Relever(fenetre, "telechargement-zip");
         foreach (var (etat, github) in new[]
         {
             ("a-jour", FauxGitHub.Publie("v0.0.1")),

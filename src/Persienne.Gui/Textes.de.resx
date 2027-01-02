@@ -479,4 +479,46 @@ Ihre Dokumente werden nie gesendet: Die Erkennung läuft vollständig auf diesem
   <data name="ChoixNonEnregistre" xml:space="preserve">
     <value>Diese Wahl konnte nicht in „{0}“ gespeichert werden: {1}</value>
   </data>
+  <data name="TelechargerInstaller" xml:space="preserve">
+    <value>Herunterladen und installieren ({0} MB)</value>
+  </data>
+  <data name="PrecisionZip" xml:space="preserve">
+    <value>Das Installationsprogramm installiert Persienne auf diesem Computer. Der entpackte Ordner bleibt erhalten: Löschen Sie ihn selbst.</value>
+  </data>
+  <data name="TelechargementVersion" xml:space="preserve">
+    <value>Neue Version wird heruntergeladen…</value>
+  </data>
+  <data name="InstallationEnCours" xml:space="preserve">
+    <value>Installation läuft…</value>
+  </data>
+  <data name="MiseAJourInterrompue" xml:space="preserve">
+    <value>Download abgebrochen. Es wurde nichts installiert.</value>
+  </data>
+  <data name="TelechargementEchoue" xml:space="preserve">
+    <value>Die neue Version konnte nicht heruntergeladen werden: {0} Es wurde nichts installiert.</value>
+  </data>
+  <data name="EmpreinteAbsente" xml:space="preserve">
+    <value>GitHub nennt keinen SHA-256-Fingerabdruck für „{0}“: Es wurde nichts installiert. Nutzen Sie die Versionsseite.</value>
+  </data>
+  <data name="EmpreinteDifferente" xml:space="preserve">
+    <value>„{0}“ passt nicht zum veröffentlichten Fingerabdruck: Die Datei wurde gelöscht und nichts installiert.</value>
+  </data>
+  <data name="AdresseRefusee" xml:space="preserve">
+    <value>Nichts wurde heruntergeladen: Diese Adresse ist nicht sicher (HTTPS): {0}</value>
+  </data>
+  <data name="MiseAJourReportee" xml:space="preserve">
+    <value>Aktualisierung verschoben. Das Installationsprogramm liegt hier: {0}</value>
+  </data>
+  <data name="MiseAJourEchouee" xml:space="preserve">
+    <value>Die Aktualisierung konnte nicht installiert werden: {0} Die jetzige Version bleibt erhalten. Heruntergeladene Datei: {1}</value>
+  </data>
+  <data name="PaquetNonInstalle" xml:space="preserve">
+    <value>Die Aktualisierung konnte nicht installiert werden ({0}). Die jetzige Version bleibt erhalten. Heruntergeladene Datei: {1} — zum Installieren: {2}</value>
+  </data>
+  <data name="CodeDeSortie" xml:space="preserve">
+    <value>Rückgabecode {0}</value>
+  </data>
+  <data name="Relancez" xml:space="preserve">
+    <value>Aktualisierung installiert. Schließen Sie Persienne und öffnen Sie es erneut.</value>
+  </data>
 </root>

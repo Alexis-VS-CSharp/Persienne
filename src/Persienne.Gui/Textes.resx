@@ -479,4 +479,46 @@ Your documents are never sent: detection takes place entirely on this computer.<
   <data name="ChoixNonEnregistre" xml:space="preserve">
     <value>This choice could not be saved in “{0}”: {1}</value>
   </data>
+  <data name="TelechargerInstaller" xml:space="preserve">
+    <value>Download and install ({0} MB)</value>
+  </data>
+  <data name="PrecisionZip" xml:space="preserve">
+    <value>The installer installs Persienne on this computer. The extracted folder stays where it is: delete it yourself.</value>
+  </data>
+  <data name="TelechargementVersion" xml:space="preserve">
+    <value>Downloading the new version…</value>
+  </data>
+  <data name="InstallationEnCours" xml:space="preserve">
+    <value>Installing…</value>
+  </data>
+  <data name="MiseAJourInterrompue" xml:space="preserve">
+    <value>Download stopped. Nothing was installed.</value>
+  </data>
+  <data name="TelechargementEchoue" xml:space="preserve">
+    <value>The new version could not be downloaded: {0} Nothing was installed.</value>
+  </data>
+  <data name="EmpreinteAbsente" xml:space="preserve">
+    <value>GitHub gives no SHA-256 fingerprint for “{0}”: nothing was installed. Use the releases page.</value>
+  </data>
+  <data name="EmpreinteDifferente" xml:space="preserve">
+    <value>“{0}” does not match the published fingerprint: the file was deleted and nothing was installed.</value>
+  </data>
+  <data name="AdresseRefusee" xml:space="preserve">
+    <value>Nothing was downloaded: this address is not secure (HTTPS): {0}</value>
+  </data>
+  <data name="MiseAJourReportee" xml:space="preserve">
+    <value>Update postponed. The installer is kept here: {0}</value>
+  </data>
+  <data name="MiseAJourEchouee" xml:space="preserve">
+    <value>The update could not be installed: {0} The current version stays in place. Downloaded file: {1}</value>
+  </data>
+  <data name="PaquetNonInstalle" xml:space="preserve">
+    <value>The update could not be installed ({0}). The current version stays in place. Downloaded file: {1} — to install it: {2}</value>
+  </data>
+  <data name="CodeDeSortie" xml:space="preserve">
+    <value>exit code {0}</value>
+  </data>
+  <data name="Relancez" xml:space="preserve">
+    <value>Update installed. Close Persienne and open it again.</value>
+  </data>
 </root>

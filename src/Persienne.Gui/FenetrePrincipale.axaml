@@ -375,6 +375,8 @@
                     <TextBlock Classes="precision" Text="{local:T VerificationDetail}" TextWrapping="Wrap" />
                     <Button x:Name="BoutonRechercher" Content="{local:T RechercherMiseAJour}" HorizontalAlignment="Left" />
                     <TextBlock x:Name="ResultatRecherche" TextWrapping="Wrap" IsVisible="False" />
+                    <TextBlock x:Name="PrecisionZip" Classes="precision" Text="{local:T PrecisionZip}" TextWrapping="Wrap" IsVisible="False" />
+                    <Button x:Name="BoutonTelecharger" Classes="fort" HorizontalAlignment="Left" IsVisible="False" />
                     <Button x:Name="BoutonPageVersions" Classes="fort" Content="{local:T OuvrirPageVersions}" HorizontalAlignment="Left"
                             IsVisible="False" />
                   </StackPanel>

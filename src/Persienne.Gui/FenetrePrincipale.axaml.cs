@@ -51,8 +51,10 @@ public sealed partial class FenetrePrincipale : Window
         PreparerChoixDuTheme();
         PreparerReglages();
         PreparerMiseAJour();
+        PreparerInstallation();
         ConfirmerPerte = DemanderConfirmation;
         OuvrirPage = page => Launcher.LaunchUriAsync(page);
+        DetecterInstallation = DetecterCetteInstallation;
 
         BoutonOuvrir.Click += async (_, _) => await ChoisirDocument();
         BoutonOuvrirAccueil.Click += async (_, _) => await ChoisirDocument();

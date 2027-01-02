@@ -94,6 +94,7 @@ public sealed partial class FenetrePrincipale
         MisesAJourStore.IsVisible = store;
         MisesAJourDirectes.IsVisible = !store;
         VerifierAuLancement.IsChecked = MiseAJour.Acceptee;
+        BoutonTelecharger.IsEnabled = !_occupe;
     }
 
     private bool EnregistrerAccord(bool accord)
@@ -116,7 +117,7 @@ public sealed partial class FenetrePrincipale
         // Hors du fil d'interface : ni la fenêtre ni l'ouverture d'un PDF n'attendent le réseau.
         if (await Task.Run(MiseAJour.Derniere) is { } publication && MiseAJour.PlusRecente(publication.Version, VersionInstallee.Numero))
         {
-            MontrerNouvelleVersion(publication);
+            MontrerNouvelleVersion(publication, await Task.Run(DetecterInstallation));
         }
     }
 
@@ -125,18 +126,21 @@ public sealed partial class FenetrePrincipale
         BoutonRechercher.IsEnabled = false;
         Repondre(Textes.Lire("RechercheEnCours"));
         var publication = await Task.Run(MiseAJour.Derniere);
+        var nouvelle = publication is not null && MiseAJour.PlusRecente(publication.Version, VersionInstallee.Numero);
+        var installation = nouvelle ? await Task.Run(DetecterInstallation) : null;
         BoutonRechercher.IsEnabled = true;
         if (publication is null)
         {
             Repondre(Textes.Lire("VerificationImpossible"));
         }
-        else if (MiseAJour.PlusRecente(publication.Version, VersionInstallee.Numero))
+        else if (installation is not null)
         {
-            MontrerNouvelleVersion(publication);
+            MontrerNouvelleVersion(publication, installation);
         }
         else
         {
-            Annonce.IsVisible = BoutonPageVersions.IsVisible = false;
+            _aInstaller = null;
+            Annonce.IsVisible = BoutonPageVersions.IsVisible = BoutonTelecharger.IsVisible = PrecisionZip.IsVisible = false;
             Repondre(Textes.Lire("AJour"));
         }
     }
@@ -147,11 +151,18 @@ public sealed partial class FenetrePrincipale
         ResultatRecherche.IsVisible = true;
     }
 
-    private void MontrerNouvelleVersion(Publication publication)
+    private void MontrerNouvelleVersion(Publication publication, Installation installation)
     {
+        if (_miseAJourInstallee)
+        {
+            Repondre(Textes.Lire("Relancez"));
+            return;
+        }
+
         var disponible = Textes.Formater("VersionDisponible", publication.Version);
         Repondre(disponible);
         TexteAnnonce.Text = disponible;
-        Annonce.IsVisible = BoutonPageVersions.IsVisible = true;
+        Annonce.IsVisible = true;
+        Proposer(installation, publication);
     }
 }
