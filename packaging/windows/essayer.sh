@@ -41,8 +41,13 @@ inscrite() { # <entrée de associations>
   # Sans guillemets : l'option et son nom sont deux arguments.
   reg query "${1%|*}" ${1#*|} >/dev/null 2>&1
 }
-# La valeur par défaut de .pdf pour ce compte, vide si elle n'existe pas.
-defaut_pdf() { reg query 'HKCU\Software\Classes\.pdf' /ve 2>/dev/null | grep REG_ || true; }
+# La valeur par défaut de .pdf pour ce compte, vide si elle n'existe pas. Pas « reg query /ve » : il répond
+# « (value not set) » dès que la clé existe, et l'installeur la crée pour s'inscrire dans « Ouvrir avec ».
+# tr : une clé sans valeur donne une ligne vide, une clé absente rien du tout.
+defaut_pdf() {
+  powershell -NoProfile -Command "[Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Classes\.pdf', '', '')" |
+    tr -d '\r'
+}
 # Le titre de la fenêtre, et non le seul processus : une boîte d'erreur au démarrage le garderait en vie.
 fenetre() {
   [ "$(powershell -NoProfile -Command '(Get-Process Persienne -ErrorAction SilentlyContinue).MainWindowTitle' | tr -d '\r')" = Persienne ]

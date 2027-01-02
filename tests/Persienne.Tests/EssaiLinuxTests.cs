@@ -83,6 +83,31 @@ public sealed class EssaiLinuxTests : IDisposable
             echo 512
             """);
 
+        string[] arguments = [format, "image", _dossier];
+
+        return await Lancer(
+            _dossier,
+            "packaging/linux/essayer.sh",
+            architecture is null ? arguments : [.. arguments, architecture],
+            new() { ["TITRE"] = titre });
+    }
+
+    private void Outil(string nom, string script) => Ecrire(Path.Combine(_dossier, nom), script);
+
+    /// <summary>Un faux programme : un script bash, exécutable.</summary>
+    internal static void Ecrire(string chemin, string script)
+    {
+        File.WriteAllText(chemin, $"#!/usr/bin/env bash\n{script}\n");
+        if (!OperatingSystem.IsWindows())
+        {
+            File.SetUnixFileMode(chemin, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        }
+    }
+
+    /// <summary>Lance un script du dépôt, les faux programmes de « outils » passant avant les vrais.</summary>
+    internal static async Task<(int Code, string Journal)> Lancer(
+        string outils, string script, string[] arguments, Dictionary<string, string> environnement)
+    {
         var racine = new DirectoryInfo(AppContext.BaseDirectory);
         while (!File.Exists(Path.Combine(racine.FullName, "Persienne.slnx")))
         {
@@ -90,14 +115,16 @@ public sealed class EssaiLinuxTests : IDisposable
         }
 
         var lancement = new ProcessStartInfo("bash") { RedirectStandardOutput = true, RedirectStandardError = true };
-        string[] arguments = [Path.Combine(racine.FullName, "packaging/linux/essayer.sh"), format, "image", _dossier];
-        foreach (var argument in architecture is null ? arguments : [.. arguments, architecture])
+        foreach (var argument in (string[])[Path.Combine(racine.FullName, script), .. arguments])
         {
             lancement.ArgumentList.Add(argument);
         }
 
-        lancement.Environment["PATH"] = $"{_dossier}:{Environment.GetEnvironmentVariable("PATH")}";
-        lancement.Environment["TITRE"] = titre;
+        lancement.Environment["PATH"] = $"{outils}:{Environment.GetEnvironmentVariable("PATH")}";
+        foreach (var (nom, valeur) in environnement)
+        {
+            lancement.Environment[nom] = valeur;
+        }
 
         using var processus = Process.Start(lancement)!;
         var sortie = processus.StandardOutput.ReadToEndAsync();
@@ -105,15 +132,5 @@ public sealed class EssaiLinuxTests : IDisposable
         await processus.WaitForExitAsync().WaitAsync(TimeSpan.FromMinutes(1));
 
         return (processus.ExitCode, await sortie + await erreur);
-    }
-
-    private void Outil(string nom, string script)
-    {
-        var chemin = Path.Combine(_dossier, nom);
-        File.WriteAllText(chemin, $"#!/usr/bin/env bash\n{script}\n");
-        if (!OperatingSystem.IsWindows())
-        {
-            File.SetUnixFileMode(chemin, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-        }
     }
 }
