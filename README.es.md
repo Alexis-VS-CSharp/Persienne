@@ -313,8 +313,7 @@ máquina x64 y en arm64 en una máquina ARM64. Si una prueba falla, no se public
 La misma ejecución fabrica el paquete de Microsoft Store, **store-windows**, que no aparece en la
 página de versiones: se descarga al final de la página de la ejecución y después se envía a mano a
 la tienda. Se prueba aparte (**essai-store**). **Su fallo no bloquea la versión de GitHub**:
-compruebe esa prueba antes de cualquier envío. El procedimiento está en la
-[guía de Microsoft Store](GUIDE-STORE.es.md).
+compruebe esa prueba antes de cualquier envío.
 
 ## Confidencialidad
 

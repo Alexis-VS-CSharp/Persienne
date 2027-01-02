@@ -312,8 +312,7 @@ x64 machine and in arm64 on an ARM64 machine. If one test fails, nothing is publ
 The same run builds the Microsoft Store package, **store-windows**, which does not appear on the
 releases page: it is downloaded at the bottom of the run's page, then sent to the Store by hand.
 It is tested separately (**essai-store**). **Its failure does not block the GitHub release**:
-check this test before sending anything. The procedure is in the
-[Microsoft Store guide](GUIDE-STORE.md).
+check this test before sending anything.
 
 ## Privacy
 

@@ -31,7 +31,7 @@ public class ReadmeTests
             {
                 var existe = lien.StartsWith('#')
                     ? ancres.Contains(lien[1..])
-                    : File.Exists(Path.Combine(GuideStoreTests.Racine(), lien));
+                    : File.Exists(Path.Combine(ConfidentialiteTests.Racine(), lien));
                 Assert.True(existe, $"{fichier} : le lien « {lien} » n'aboutit pas.");
             }
         }
@@ -46,5 +46,5 @@ public class ReadmeTests
     private static string Ancre(string titre) =>
         Regex.Replace(titre.ToLowerInvariant(), @"[^\p{L}\p{N}_\- ]", "").Replace(' ', '-');
 
-    private static string Lire(string fichier) => File.ReadAllText(Path.Combine(GuideStoreTests.Racine(), fichier));
+    private static string Lire(string fichier) => File.ReadAllText(Path.Combine(ConfidentialiteTests.Racine(), fichier));
 }
