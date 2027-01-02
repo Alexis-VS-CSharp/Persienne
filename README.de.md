@@ -76,8 +76,9 @@ Die folgenden Anweisungen betreffen die von GitHub heruntergeladenen Dateien.
 
 Die Installation erfolgt nur für Ihr Konto, ohne Administratorrechte.
 
-**Aktualisieren.** Persienne aktualisiert sich nicht selbst. Schließen Sie es, laden Sie das neue
-Installationsprogramm herunter und starten Sie es: Es ersetzt die alte Version, ohne dass vorher
+**Aktualisieren.** Persienne kann das in seinen [Einstellungen](#die-einstellungen) erledigen.
+Sie können es auch von Hand tun: Schließen Sie Persienne, laden Sie das neue
+Installationsprogramm herunter und starten Sie es. Es ersetzt die alte Version, ohne dass vorher
 etwas deinstalliert werden muss.
 
 **Deinstallieren.** Schließen Sie Persienne, öffnen Sie **Einstellungen**, **Apps** und dann
@@ -101,17 +102,23 @@ Es muss nichts weiter installiert werden. Um Persienne leicht wiederzufinden, kl
 rechten Maustaste auf **Persienne.exe** und erstellen Sie eine Verknüpfung auf dem Desktop, oder
 heften Sie es an das Startmenü an.
 
-**Aktualisieren.** Laden Sie die neue Zip-Datei herunter, extrahieren Sie sie in einen neuen
-Ordner und löschen Sie dann den alten (und erstellen Sie Ihre Verknüpfung neu). Das bereits
-heruntergeladene KI-Modell ist getrennt gespeichert und bleibt erhalten.
+**Aktualisieren.** Aus den [Einstellungen](#die-einstellungen) heraus startet die Aktualisierung
+das Installationsprogramm: Persienne wird dann auf dem Computer installiert, und den entpackten
+Ordner (samt Ihrer alten Verknüpfung) müssen Sie selbst löschen. Wenn Sie weiter ohne
+Installation arbeiten möchten, laden Sie die neue Zip-Datei herunter, extrahieren Sie sie in
+einen neuen Ordner und löschen Sie dann den alten (und erstellen Sie Ihre Verknüpfung neu). In
+beiden Fällen ist das bereits heruntergeladene KI-Modell getrennt gespeichert und bleibt
+erhalten.
 
 **Deinstallieren.** Löschen Sie den Ordner, in den Sie Persienne extrahiert haben, und Ihre
 Verknüpfung. Das KI-Modell bleibt auf dem PC.
 
 ### Das KI-Modell unter Windows löschen
 
-Fügen Sie `%LOCALAPPDATA%` in die Adressleiste des Datei-Explorers ein, drücken Sie die
-Eingabetaste und löschen Sie dann den Ordner `Persienne`.
+Solange Persienne installiert ist, geht es am einfachsten mit der Schaltfläche **Lokale KI
+deinstallieren** in den [Einstellungen](#die-einstellungen). Sonst fügen Sie `%LOCALAPPDATA%` in
+die Adressleiste des Datei-Explorers ein, drücken Sie die Eingabetaste und löschen Sie dann den
+Ordner `Persienne` (er enthält auch Ihre Einstellungen).
 
 ## Unter Linux installieren
 
@@ -129,7 +136,8 @@ Um herauszufinden, welchen Prozessor Sie haben, öffnen Sie ein Terminal und fü
 32-Bit-ARM-Prozessoren (Antwort `armv7l`, zum Beispiel) werden nicht unterstützt.
 
 Die Pakete sind nicht signiert, und es gibt kein Online-Repository: Ihre Aktualisierungsverwaltung
-wird nie eine neue Version von Persienne anbieten.
+wird nie eine neue Version von Persienne anbieten. Persienne selbst kann jedoch in seinen
+[Einstellungen](#die-einstellungen) nach der neuen Version suchen und sie installieren.
 
 **Eine Einschränkung nur unter Linux: Man kann kein PDF in das Fenster ziehen.** Der
 Startbildschirm zeigt dort „PDF öffnen“: Verwenden Sie die Schaltfläche **PDF öffnen…** oder
@@ -199,9 +207,11 @@ Es fügt dem Anwendungsmenü nichts hinzu.
 
 ### Das KI-Modell unter Linux löschen
 
-Die Deinstallation lässt das KI-Modell an Ort und Stelle. Um es zu löschen, entfernen Sie den
-Ordner `~/.local/share/Persienne` (in Ihrem persönlichen Ordner; `.local` ist ein versteckter
-Ordner, den Strg+H in den meisten Dateimanagern anzeigt).
+Die Deinstallation von Persienne lässt das KI-Modell an Ort und Stelle. Vor der Deinstallation
+geht es am einfachsten mit der Schaltfläche **Lokale KI deinstallieren** in den
+[Einstellungen](#die-einstellungen). Sonst entfernen Sie den Ordner `~/.local/share/Persienne`
+(in Ihrem persönlichen Ordner; `.local` ist ein versteckter Ordner, den Strg+H in den meisten
+Dateimanagern anzeigt); er enthält auch Ihre Einstellungen.
 
 ## Das KI-Modell (einmal herunterzuladen)
 
@@ -216,8 +226,10 @@ herunterzuladenden Dateien enthalten ist. Die Anwendung führt Sie:
    unterbrochener Download beginnt beim nächsten Mal wieder von vorn.
 
 **Ihre Dokumente werden nie versendet**: Die Erkennung erfolgt vollständig auf Ihrem Computer.
-Dieser Download ist der einzige Moment, in dem Persienne das Internet nutzt; danach funktioniert
-alles offline.
+Außer für diesen Download nutzt Persienne das Internet nur für Updates: um nach einer neuen
+Version zu suchen (beim Start, wenn Sie zugestimmt haben, oder wenn Sie danach fragen) und um
+sie herunterzuladen, wenn Sie darauf klicken. Siehe [Die Einstellungen](#die-einstellungen).
+Die Erkennung selbst funktioniert offline.
 
 ## Ein PDF schwärzen
 
@@ -257,14 +269,55 @@ alles offline.
 Unter der Seite kann man mit einer schwebenden Leiste die Seite und die Anzeigegröße wechseln.
 Links führen die Miniaturansichten zu jeder Seite und zeigen in Schwarz, was geschwärzt wird.
 
-Oben rechts ändert die runde Schaltfläche **Design** die Farben des Fensters: **Hell** oder
-**Dunkel**, und sechs Farbsätze (**Fensterladenblau**, der anfängliche, **Olive**, **Glyzinie**,
-**Baskisch Rot**, **Schiefer** und **Hoher Kontrast**). Ihre Wahl wird beim nächsten Start
-beibehalten. Die Seiten des Dokuments bleiben weiß.
-
 Persienne speichert Ihre laufende Arbeit nicht: Die Liste der Bereiche geht beim Schließen
 verloren. Sind noch nicht exportierte Bereiche vorhanden, fragt es vorher nach (**Bereiche
 verwerfen** oder **Zurück zum Dokument**).
+
+### Die Einstellungen
+
+Oben rechts öffnet die runde Schaltfläche **Einstellungen** den Einstellungsbildschirm.
+**Schließen** bringt Sie zu Ihrem Dokument zurück, so wie Sie es verlassen haben.
+
+- **Design**: **Hell** oder **Dunkel**, und sechs Farbsätze (**Fensterladenblau**, der
+  anfängliche, **Olive**, **Glyzinie**, **Baskisch Rot**, **Schiefer** und **Hoher Kontrast**).
+  Ihre Wahl wird beim nächsten Start beibehalten. Die Seiten des Dokuments bleiben weiß.
+- **Sprache**: **English**, **Français**, **Deutsch**, **Nederlands** oder **Español**. Anfangs
+  folgt Persienne der Sprache des Computers. **Die neue Sprache gilt ab dem nächsten Start von
+  Persienne.**
+- **Lokale KI**: Der Bildschirm zeigt an, ob das KI-Modell installiert ist. **Lokale KI
+  deinstallieren** löscht nach einer Bestätigung (**Deinstallieren** oder **Behalten**) seine
+  Dateien (476 MB). Der Rest von Persienne bleibt unverändert, und die nächste Erkennung bietet
+  an, das Modell erneut herunterzuladen.
+- **Installierte Version**: die Nummer Ihres Persienne.
+- **Updates**: siehe unten.
+
+**Nach einer neuen Version suchen.** Die Prüfung beim Start ist ausgeschaltet, solange Sie ihr
+nicht zustimmen. Beim ersten Start bietet ein Hinweisbalken sie einmal an: **Annehmen** oder
+**Ablehnen**. Mit dem Schalter **Beim Start prüfen** können Sie Ihre Wahl ändern. Die
+Schaltfläche **Nach Updates suchen** funktioniert auch, wenn diese Prüfung ausgeschaltet ist.
+Persienne fragt dann bei GitHub nach der neuesten Version, ohne Dokumente oder Kennungen zu
+senden. Findet die Prüfung beim Start eine neuere Version, meldet ein Hinweisbalken sie, mit der
+Schaltfläche **Update ansehen**. Ohne Internet startet Persienne wie gewohnt, ohne
+Fehlermeldung.
+
+**Die neue Version installieren.** Klicken Sie auf **Herunterladen und installieren** (die Größe
+der Datei steht auf der Schaltfläche). Vor diesem Klick wird nichts heruntergeladen. Wie es
+weitergeht, hängt von Ihrer Installation ab:
+
+- **Windows, mit dem Installationsprogramm**: Das Installationsprogramm startet und Persienne
+  wird geschlossen. Folgen Sie seinen Schritten und öffnen Sie Persienne dann wieder über das
+  Startmenü. Sind noch nicht exportierte Bereiche vorhanden, fragt Persienne zuerst, ob sie
+  verworfen werden sollen.
+- **Windows, mit der Zip-Datei**: ebenso, aber das Installationsprogramm installiert Persienne
+  auf diesem Computer. Der entpackte Ordner bleibt erhalten: Löschen Sie ihn selbst.
+- **AppImage**: Die Datei wird ersetzt. Schließen Sie Persienne und öffnen Sie es erneut.
+- **.deb und .rpm**: Das System fragt nach Ihrem Passwort. Schließen Sie Persienne danach und
+  öffnen Sie es erneut.
+- **Microsoft Store**: Updates kommen über den Store; Persienne sucht und installiert selbst
+  nichts.
+
+Kann Persienne keine zu Ihrer Installation passende Datei anbieten, erscheint stattdessen die
+Schaltfläche **Versionsseite öffnen**.
 
 ## Die Grenzen, die man kennen sollte
 

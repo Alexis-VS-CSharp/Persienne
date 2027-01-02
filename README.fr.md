@@ -74,8 +74,9 @@ Les consignes qui suivent concernent les fichiers téléchargés depuis GitHub.
 
 L'installation se fait pour votre compte seulement, sans droits d'administrateur.
 
-**Mettre à jour.** Persienne ne se met pas à jour tout seul. Fermez-le, téléchargez le nouvel
-installeur et lancez-le : il remplace l'ancienne version, sans rien désinstaller avant.
+**Mettre à jour.** Persienne peut le faire depuis ses [Réglages](#les-réglages). Vous pouvez
+aussi le faire à la main : fermez-le, téléchargez le nouvel installeur et lancez-le. Il remplace
+l'ancienne version, sans rien désinstaller avant.
 
 **Désinstaller.** Fermez Persienne, ouvrez **Paramètres**, **Applications**, puis
 **Applications installées** (ou **Applications et fonctionnalités**), et désinstallez
@@ -97,17 +98,21 @@ installeur et lancez-le : il remplace l'ancienne version, sans rien désinstalle
 Il n'y a rien d'autre à installer. Pour retrouver Persienne facilement, faites un clic droit sur
 **Persienne.exe** et créez un raccourci sur le Bureau, ou épinglez-le au menu Démarrer.
 
-**Mettre à jour.** Téléchargez le nouveau zip, extrayez-le dans un nouveau dossier, puis
-supprimez l'ancien (et refaites votre raccourci). Le modèle d'IA déjà téléchargé est rangé à
-part et reste en place.
+**Mettre à jour.** Depuis les [Réglages](#les-réglages), la mise à jour lance l'installeur :
+Persienne est alors installé sur l'ordinateur, et le dossier décompressé reste à supprimer à la
+main (avec votre ancien raccourci). Pour rester sans installation, téléchargez le nouveau zip,
+extrayez-le dans un nouveau dossier, puis supprimez l'ancien (et refaites votre raccourci). Dans
+les deux cas, le modèle d'IA déjà téléchargé est rangé à part et reste en place.
 
 **Désinstaller.** Supprimez le dossier où vous avez extrait Persienne, et votre raccourci. Le
 modèle d'IA reste sur le PC.
 
 ### Supprimer le modèle d'IA sous Windows
 
-Collez `%LOCALAPPDATA%` dans la barre d'adresse de l'Explorateur de fichiers, appuyez sur
-Entrée, puis supprimez le dossier `Persienne`.
+Tant que Persienne est installé, le plus simple est le bouton **Désinstaller l'IA locale** des
+[Réglages](#les-réglages). Sinon, collez `%LOCALAPPDATA%` dans la barre d'adresse de
+l'Explorateur de fichiers, appuyez sur Entrée, puis supprimez le dossier `Persienne` (il contient
+aussi vos réglages).
 
 ## Installer sur Linux
 
@@ -124,7 +129,8 @@ Pour savoir quel processeur vous avez, ouvrez un terminal et lancez `uname -m` :
 Les processeurs ARM 32 bits (réponse `armv7l`, par exemple) ne sont pas pris en charge.
 
 Les paquets ne sont pas signés, et il n'y a pas de dépôt en ligne : votre gestionnaire de mises
-à jour ne proposera jamais de nouvelle version de Persienne.
+à jour ne proposera jamais de nouvelle version de Persienne. Persienne peut en revanche
+rechercher et installer la nouvelle version depuis ses [Réglages](#les-réglages).
 
 **Une limite propre à Linux : on ne peut pas glisser un PDF dans la fenêtre.** L'écran
 d'accueil y affiche « Ouvrez un PDF » : utilisez le bouton **Ouvrir un PDF…** ou
@@ -191,9 +197,11 @@ Elle n'ajoute rien au menu des applications.
 
 ### Supprimer le modèle d'IA sous Linux
 
-La désinstallation laisse le modèle d'IA en place. Pour le supprimer, effacez le dossier
-`~/.local/share/Persienne` (dans votre dossier personnel ; `.local` est un dossier caché, que
-Ctrl+H affiche dans la plupart des gestionnaires de fichiers).
+La désinstallation de Persienne laisse le modèle d'IA en place. Avant de désinstaller, le plus
+simple est le bouton **Désinstaller l'IA locale** des [Réglages](#les-réglages). Sinon, effacez
+le dossier `~/.local/share/Persienne` (dans votre dossier personnel ; `.local` est un dossier
+caché, que Ctrl+H affiche dans la plupart des gestionnaires de fichiers) ; il contient aussi vos
+réglages.
 
 ## Le modèle d'IA (à télécharger une fois)
 
@@ -208,8 +216,10 @@ aucun des fichiers à télécharger. L'application vous guide :
    interrompu repart de zéro la fois suivante.
 
 **Vos documents ne sont jamais envoyés** : la détection se fait entièrement sur votre
-ordinateur. Ce téléchargement est le seul moment où Persienne utilise Internet ; ensuite, tout
-fonctionne hors ligne.
+ordinateur. En dehors de ce téléchargement, Persienne n'utilise Internet que pour les mises à
+jour : chercher une nouvelle version (au lancement si vous l'avez accepté, ou quand vous le
+demandez) et la télécharger quand vous cliquez. Voir [Les Réglages](#les-réglages). La
+détection, elle, fonctionne hors ligne.
 
 ## Censurer un PDF
 
@@ -248,14 +258,54 @@ fonctionne hors ligne.
 Sous la page, une barre flottante permet de changer de page et de taille d'affichage. À gauche,
 les miniatures mènent à chaque page et montrent en noir ce qui sera censuré.
 
-En haut à droite, le bouton rond **Thème** change les couleurs de la fenêtre : **Clair** ou
-**Sombre**, et six jeux de couleurs (**Bleu volet**, celui de départ, **Olivier**, **Glycine**,
-**Rouge basque**, **Ardoise** et **Contraste élevé**). Votre choix est retenu au prochain
-lancement. Les pages du document restent blanches.
-
 Persienne n'enregistre pas votre travail en cours : la liste des zones est perdue à la fermeture.
 S'il reste des zones non exportées, il vous demande avant (**Abandonner les zones** ou
 **Revenir au document**).
+
+### Les Réglages
+
+En haut à droite, le bouton rond **Réglages** ouvre l'écran des réglages. **Fermer** vous ramène
+à votre document, tel que vous l'avez laissé.
+
+- **Thème** : **Clair** ou **Sombre**, et six jeux de couleurs (**Bleu volet**, celui de départ,
+  **Olivier**, **Glycine**, **Rouge basque**, **Ardoise** et **Contraste élevé**). Votre choix
+  est retenu au prochain lancement. Les pages du document restent blanches.
+- **Langue** : **English**, **Français**, **Deutsch**, **Nederlands** ou **Español**. Au départ,
+  Persienne suit la langue de l'ordinateur. **La nouvelle langue s'applique au prochain
+  lancement de Persienne.**
+- **IA locale** : l'écran indique si le modèle d'IA est installé. **Désinstaller l'IA locale**
+  supprime ses fichiers (476 Mo) après confirmation (**Désinstaller** ou **Conserver**). Le
+  reste de Persienne ne change pas, et la prochaine détection proposera de télécharger de nouveau
+  le modèle.
+- **Version installée** : le numéro de votre Persienne.
+- **Mises à jour** : voir ci-dessous.
+
+**Chercher une nouvelle version.** La vérification au lancement est désactivée tant que vous ne
+l'acceptez pas. Au premier lancement, un bandeau vous la propose une fois : **Accepter** ou
+**Refuser**. Vous pouvez changer d'avis avec l'interrupteur **Vérifier au lancement**. Le bouton
+**Rechercher une mise à jour** fonctionne même si cette vérification est désactivée. Persienne
+demande alors à GitHub quelle est la dernière version, sans envoyer ni document ni identifiant.
+Quand la vérification au lancement trouve une version plus récente, un bandeau l'annonce, avec le
+bouton **Voir la mise à jour**. Sans Internet, Persienne démarre comme d'habitude, sans message
+d'erreur.
+
+**Installer la nouvelle version.** Cliquez sur **Télécharger et installer** (la taille du fichier
+est indiquée sur le bouton). Rien n'est téléchargé avant ce clic. La suite dépend de votre
+installation :
+
+- **Windows, avec l'installeur** : l'installeur démarre et Persienne se ferme. Suivez ses étapes,
+  puis rouvrez Persienne depuis le menu Démarrer. S'il reste des zones non exportées, Persienne
+  demande d'abord s'il faut les abandonner.
+- **Windows, avec le zip** : même chose, mais l'installeur installe Persienne sur l'ordinateur.
+  Le dossier décompressé reste en place : supprimez-le à la main.
+- **AppImage** : le fichier est remplacé. Fermez puis relancez Persienne.
+- **.deb et .rpm** : le système demande votre mot de passe. Fermez ensuite puis relancez
+  Persienne.
+- **Microsoft Store** : les mises à jour passent par le Store ; Persienne ne cherche et
+  n'installe rien lui-même.
+
+Si Persienne ne peut pas proposer de fichier adapté à votre installation, le bouton **Ouvrir la
+page des versions** le remplace.
 
 ## Les limites à connaître
 
