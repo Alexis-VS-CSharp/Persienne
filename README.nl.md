@@ -282,7 +282,7 @@ terug naar uw document, zoals u het achterliet.
 - **Updates**: zie hieronder.
 
 **Naar een nieuwe versie zoeken.** De controle bij het starten staat uit zolang u die niet
-accepteert. Bij de eerste start stelt een balk die eenmaal voor: **Accepteren** of **Weigeren**.
+accepteert. Vanaf de eerste start stelt een balk die voor: **Accepteren** of **Weigeren**. Hij komt bij elke start terug tot u hebt geantwoord.
 Met de schakelaar **Controleren bij het starten** kunt u uw keuze wijzigen. De knop **Naar
 updates zoeken** werkt ook als deze controle uit staat. Persienne vraagt dan aan GitHub wat de
 nieuwste versie is, zonder documenten of identificatiegegevens te verzenden. Vindt de controle

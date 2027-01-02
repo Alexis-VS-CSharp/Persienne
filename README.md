@@ -273,8 +273,8 @@ back to your document, as you left it.
 - **Installed version**: the number of your Persienne.
 - **Updates**: see below.
 
-**Looking for a new version.** The check at startup is off until you accept it. At the first
-launch, a banner offers it once: **Accept** or **Decline**. You can change your mind with the
+**Looking for a new version.** The check at startup is off until you accept it. From the first
+launch, a banner offers it: **Accept** or **Decline**. It comes back at each launch until you answer. You can change your mind with the
 **Check at startup** switch. The **Check for updates** button works even if this check is off.
 Persienne then asks GitHub for the latest version, without sending any document or identifier.
 When the check at startup finds a newer version, a banner announces it, with the **See the

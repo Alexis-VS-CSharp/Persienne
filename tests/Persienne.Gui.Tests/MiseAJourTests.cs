@@ -71,7 +71,7 @@ public sealed class MiseAJourTests : BancDeFenetre, IDisposable
     }
 
     [AvaloniaFact]
-    public async Task Nothing_is_requested_until_accepted_and_the_question_is_asked_only_once()
+    public async Task Nothing_is_requested_until_accepted_and_the_question_stays_until_answered()
     {
         var github = Brancher(FauxGitHub.Publie("v999.0.0"));
 
@@ -82,11 +82,20 @@ public sealed class MiseAJourTests : BancDeFenetre, IDisposable
         premiere.Close(); // sans avoir répondu
 
         var seconde = await Lancer();
-        Assert.False(seconde.Invitation.IsVisible);
+        Assert.True(seconde.Invitation.IsVisible);
         Assert.False(seconde.Annonce.IsVisible);
         Cliquer(seconde.BoutonReglages);
         Assert.False(seconde.VerifierAuLancement.IsChecked);
         Assert.Empty(github.Requetes);
+    }
+
+    [AvaloniaFact]
+    public async Task A_refusal_written_by_merely_showing_the_question_is_not_an_answer()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(MiseAJour.Fichier)!);
+        File.WriteAllText(MiseAJour.Fichier, "non"); // ce qu'écrivait le seul affichage de la question
+
+        Assert.True((await Lancer()).Invitation.IsVisible);
     }
 
     [AvaloniaFact]

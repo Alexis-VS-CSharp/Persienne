@@ -277,7 +277,7 @@ devuelve a su documento, tal como lo dejó.
 - **Actualizaciones**: véase a continuación.
 
 **Buscar una versión nueva.** La comprobación al iniciar está desactivada mientras usted no la
-acepte. En el primer inicio, una franja la propone una sola vez: **Aceptar** o **Rechazar**.
+acepte. Desde el primer inicio, una franja la propone: **Aceptar** o **Rechazar**. Vuelve en cada inicio hasta que usted responda.
 Puede cambiar de opinión con el interruptor **Comprobar al iniciar**. El botón **Buscar
 actualizaciones** funciona aunque esta comprobación esté desactivada. Persienne pregunta entonces
 a GitHub cuál es la última versión, sin enviar documentos ni identificadores. Cuando la
