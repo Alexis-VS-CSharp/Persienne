@@ -18,12 +18,13 @@ tekening die erbovenop is gelegd. **Uw oorspronkelijke bestand wordt nooit gewij
 ## Persienne downloaden
 
 <p>
-  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/nl%20dark.svg" alt="Downloaden via Microsoft Store" height="56"></a>
+  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/nl%20dark.svg" alt="Downloaden via Microsoft Store" width="234"></a>
 </p>
 
 **Installeer Persienne op Windows uit de Microsoft Store (aanbevolen)**, zonder
-waarschuwingsscherm; zie [Uit de Microsoft Store](#uit-de-microsoft-store). De onderstaande
-rechtstreekse downloads blijven beschikbaar, voor Windows en voor Linux.
+waarschuwingsscherm: de Store kiest de versie die bij uw processor past en houdt ze bijgewerkt
+(minstens Windows 10 versie 1809). De onderstaande rechtstreekse downloads blijven beschikbaar,
+voor Windows en voor Linux.
 
 Open de pagina met versies: <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
 Wordt de pagina niet gevonden, meld u dan bij GitHub aan met een account dat toegang heeft tot
@@ -51,18 +52,6 @@ U hebt een pc met 64-bits Windows nodig. Om te weten welke processor hij heeft, 
 
 - “x64-processor” (ook AMD64 genoemd): neem een **x64**-bestand;
 - “ARM-processor” (“op ARM gebaseerde processor”): neem een **arm64**-bestand.
-
-### Uit de Microsoft Store
-
-Op Windows is dit de aanbevolen weg. Klik op de knop hierboven, of zoek Persienne in de app
-**Microsoft Store** van Windows (minstens Windows 10 versie 1809):
-
-- zonder het scherm “Windows heeft uw pc beschermd”, omdat Microsoft de toepassing ondertekent;
-- de Store kiest de versie die bij uw processor past en werkt Persienne bij;
-- bij het verwijderen van deze versie kan **ook het gedownloade AI-model worden gewist**, dat u
-  dan na een nieuwe installatie opnieuw zou moeten downloaden (dit gedrag is niet gecontroleerd).
-
-De volgende aanwijzingen gaan over de bestanden die u van GitHub downloadt.
 
 ### Met het installatieprogramma
 
@@ -117,6 +106,9 @@ Zolang Persienne geïnstalleerd is, is de knop **Lokale AI
 verwijderen** in de [Instellingen](#de-instellingen) de eenvoudigste weg. Plak anders `%LOCALAPPDATA%` in de
 adresbalk van Verkenner, druk op Enter en verwijder daarna de map `Persienne` (die bevat ook uw
 instellingen).
+
+Bij het verwijderen van de versie uit de Microsoft Store kan **ook het gedownloade AI-model
+worden gewist** (dit gedrag is niet gecontroleerd).
 
 ## Installeren op Linux
 

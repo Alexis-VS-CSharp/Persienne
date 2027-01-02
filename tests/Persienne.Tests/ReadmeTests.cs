@@ -53,6 +53,31 @@ public class ReadmeTests
         Assert.Contains($"src=\"https://get.microsoft.com/images/{langue}%20dark.svg\"", texte);
     }
 
+    // GitHub fait de « height » un simple plafond (height: auto) : le badge restait à sa taille
+    // d'origine, 44 px de haut, flou. Seule « width » l'agrandit. Le badge allemand est plus large.
+    [Theory]
+    [InlineData("README.md", 234)]
+    [InlineData("README.fr.md", 234)]
+    [InlineData("README.de.md", 266)]
+    [InlineData("README.nl.md", 234)]
+    [InlineData("README.es.md", 234)]
+    public void The_store_badge_is_enlarged_by_its_width(string fichier, int largeur)
+    {
+        var image = Regex.Match(Lire(fichier), "<img src=\"https://get\\.microsoft\\.com/[^>]*>").Value;
+
+        Assert.Contains($"width=\"{largeur}\"", image);
+        Assert.DoesNotContain("height=", image);
+    }
+
+    [Theory]
+    [InlineData("README.md", "From the Microsoft Store")]
+    [InlineData("README.fr.md", "Depuis le Microsoft Store")]
+    [InlineData("README.de.md", "Aus dem Microsoft Store")]
+    [InlineData("README.nl.md", "Uit de Microsoft Store")]
+    [InlineData("README.es.md", "Desde Microsoft Store")]
+    public void No_readme_repeats_the_store_button_in_a_section_of_its_own(string fichier, string titre) =>
+        Assert.DoesNotContain($"# {titre}", Lire(fichier));
+
     /// <summary>Cibles des liens Markdown, et des attributs src et srcset de la bannière.</summary>
     private static IEnumerable<string> Liens(string texte) =>
         Regex.Matches(texte, @"\]\(([^)\s]+)\)|(?:src|srcset)=""([^""]+)""")

@@ -19,12 +19,13 @@ jamais modifié.**
 ## Télécharger Persienne
 
 <p>
-  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/fr%20dark.svg" alt="Obtenir sur Microsoft Store" height="56"></a>
+  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/fr%20dark.svg" alt="Obtenir sur Microsoft Store" width="234"></a>
 </p>
 
 **Sous Windows, installez Persienne depuis le Microsoft Store (conseillé)**, sans écran
-d'avertissement ; voyez [Depuis le Microsoft Store](#depuis-le-microsoft-store). Les
-téléchargements directs ci-dessous restent proposés, pour Windows comme pour Linux.
+d'avertissement : le Store choisit la version adaptée à votre processeur et la met à jour
+(Windows 10 version 1809 au minimum). Les téléchargements directs ci-dessous restent proposés,
+pour Windows comme pour Linux.
 
 Ouvrez la page des versions : <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
 Si la page est introuvable, connectez-vous à GitHub avec un compte qui a accès à ce dépôt. Si
@@ -53,18 +54,6 @@ Il vous faut un PC sous Windows 64 bits. Pour savoir quel processeur il a, ouvre
 
 - « processeur x64 » (aussi appelé AMD64) : prenez un fichier **x64** ;
 - « processeur ARM » (« basé sur ARM ») : prenez un fichier **arm64**.
-
-### Depuis le Microsoft Store
-
-Sous Windows, c'est la voie conseillée. Cliquez sur le bouton ci-dessus, ou cherchez Persienne
-dans l'application **Microsoft Store** de Windows (Windows 10 version 1809 au minimum) :
-
-- sans l'écran « Windows a protégé votre ordinateur », car Microsoft signe l'application ;
-- le Store choisit la version adaptée à votre processeur et met Persienne à jour ;
-- désinstaller cette version pourra **supprimer aussi le modèle d'IA** téléchargé, qu'il faudrait
-  alors télécharger de nouveau après une réinstallation (ce comportement n'a pas été vérifié).
-
-Les consignes qui suivent concernent les fichiers téléchargés depuis GitHub.
 
 ### Avec l'installeur
 
@@ -117,6 +106,9 @@ Tant que Persienne est installé, le plus simple est le bouton **Désinstaller l
 [Réglages](#les-réglages). Sinon, collez `%LOCALAPPDATA%` dans la barre d'adresse de
 l'Explorateur de fichiers, appuyez sur Entrée, puis supprimez le dossier `Persienne` (il contient
 aussi vos réglages).
+
+Désinstaller la version du Microsoft Store pourra **supprimer aussi le modèle d'IA** téléchargé
+(ce comportement n'a pas été vérifié).
 
 ## Installer sur Linux
 
