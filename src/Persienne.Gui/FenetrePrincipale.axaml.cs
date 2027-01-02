@@ -97,6 +97,7 @@ public sealed partial class FenetrePrincipale : Window
         BoutonInterrompre.Click += (_, _) => _annulation?.Cancel();
         BoutonValider.Click += (_, _) => Valider();
         ConfirmerTelechargement = DemanderTelechargement;
+        ConfirmerDesinstallation = DemanderDesinstallation;
         BoutonToutAccepter.Click += (_, _) => AccepterTout(true);
         BoutonToutRefuser.Click += (_, _) => AccepterTout(false);
         Liste.AddHandler(Button.ClickEvent, Cocher);

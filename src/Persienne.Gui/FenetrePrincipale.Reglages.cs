@@ -1,5 +1,7 @@
 using System.Globalization;
 using Avalonia.Controls;
+using Persienne.Core.Modele;
+using Persienne.Ia;
 
 namespace Persienne.Gui;
 
@@ -37,13 +39,58 @@ public sealed partial class FenetrePrincipale
         BoutonReglages.Click += (_, _) =>
         {
             MontrerLangue();
+            MontrerModele();
             Reglages.IsVisible = true;
             Racine.IsVisible = false;
             // Le focus quitte le document caché, sinon Entrée dans la recherche l'analyserait encore.
             BoutonFermerReglages.Focus();
         };
         BoutonFermerReglages.Click += (_, _) => FermerReglages();
+        BoutonDesinstaller.Click += async (_, _) => await DesinstallerAsync();
     }
+
+    private void MontrerModele()
+    {
+        var installe = ModeleInstalle();
+        EtatModele.Text = Textes.Formater(installe ? "ModeleInstalle" : "ModeleAbsent", ModeleIa.Taille / 1_000_000);
+        BoutonDesinstaller.IsEnabled = installe && !_occupe;
+    }
+
+    private async Task DesinstallerAsync()
+    {
+        if (_occupe)
+        {
+            return; // une détection ou un téléchargement se sert du modèle
+        }
+
+        Occuper(true);
+        BoutonDesinstaller.IsEnabled = false;
+        try
+        {
+            if (await ConfirmerDesinstallation())
+            {
+                await Task.Run(DesinstallerModele);
+                Informer(Textes.Lire("Desinstallee"));
+            }
+        }
+        catch (PersienneException e)
+        {
+            Signaler(e.Message);
+        }
+        finally
+        {
+            Occuper(false);
+            MontrerModele();
+            BoutonFermerReglages.Focus();
+        }
+    }
+
+    private Task<bool> DemanderDesinstallation() => Demander(
+        Textes.Lire("DesinstallerTitre"),
+        Textes.Formater("DesinstallerQuestion", ModeleIa.Taille / 1_000_000),
+        Textes.Lire("DesinstallerBouton"),
+        Textes.Lire("Conserver"),
+        danger: true);
 
     private void FermerReglages()
     {

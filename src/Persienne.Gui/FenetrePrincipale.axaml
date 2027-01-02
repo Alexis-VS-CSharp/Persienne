@@ -332,6 +332,14 @@
                 </StackPanel>
               </Border>
               <Border Classes="section">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="titre" Margin="8,0" Text="{local:T IaLocale}" />
+                  <TextBlock x:Name="EtatModele" Margin="8,0" TextWrapping="Wrap" />
+                  <Button x:Name="BoutonDesinstaller" Classes="danger" Content="{local:T Desinstaller}" Margin="8,0"
+                          HorizontalAlignment="Left" />
+                </StackPanel>
+              </Border>
+              <Border Classes="section">
                 <StackPanel>
                   <TextBlock Classes="titre" Text="{local:T VersionInstallee}" />
                   <SelectableTextBlock x:Name="NumeroVersion" Margin="8,0" />

@@ -33,4 +33,7 @@
   <data name="InstallationImpossible" xml:space="preserve">
     <value>The model could not be installed in “{0}”: {1}</value>
   </data>
+  <data name="DesinstallationImpossible" xml:space="preserve">
+    <value>The AI model could not be completely removed from “{0}”: {1} Close any other Persienne window, then try again.</value>
+  </data>
 </root>

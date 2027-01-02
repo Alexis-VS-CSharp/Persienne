@@ -116,6 +116,7 @@ public sealed class LangueTests : BancDeFenetre
 
         Relever(fenetre, "accueil");
 
+        fenetre.ModeleInstalle = () => true; // le bouton de désinstallation actif, et sa question
         Cliquer(fenetre.BoutonReglages);
         Relever(fenetre, "reglages");
         fenetre.DefilementReglages.ScrollToEnd();
@@ -150,6 +151,7 @@ public sealed class LangueTests : BancDeFenetre
         fenetre = new FenetrePrincipale { Width = largeur, Height = hauteur };
         fenetre.Show();
         await Dialogue(fenetre.ConfirmerTelechargement, "modele");
+        await Dialogue(fenetre.ConfirmerDesinstallation, "desinstallation");
 
         await fenetre.OuvrirAsync(Scan());
         Relever(fenetre, "scan");

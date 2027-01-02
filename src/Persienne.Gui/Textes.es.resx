@@ -407,4 +407,28 @@ Sus documentos nunca se envían: la detección se hace por completo en este equi
   <data name="TexteIllisible" xml:space="preserve">
     <value>No se ha podido leer el texto de la página {0} ({1}): use la herramienta Rectángulo.</value>
   </data>
+  <data name="ModeleInstalle" xml:space="preserve">
+    <value>El modelo de IA está instalado ({0} MB).</value>
+  </data>
+  <data name="ModeleAbsent" xml:space="preserve">
+    <value>El modelo de IA no está instalado ({0} MB por descargar). «Detectar nombres y direcciones» ofrecerá descargarlo.</value>
+  </data>
+  <data name="Desinstaller" xml:space="preserve">
+    <value>Desinstalar la IA local</value>
+  </data>
+  <data name="DesinstallerTitre" xml:space="preserve">
+    <value>¿Desinstalar la IA local?</value>
+  </data>
+  <data name="DesinstallerQuestion" xml:space="preserve">
+    <value>Se eliminarán los archivos del modelo de IA ({0} MB). Para volver a detectar nombres y direcciones, tendrá que descargarlos de nuevo.</value>
+  </data>
+  <data name="DesinstallerBouton" xml:space="preserve">
+    <value>Desinstalar</value>
+  </data>
+  <data name="Conserver" xml:space="preserve">
+    <value>Conservar</value>
+  </data>
+  <data name="Desinstallee" xml:space="preserve">
+    <value>La IA local se ha desinstalado.</value>
+  </data>
 </root>

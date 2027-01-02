@@ -407,4 +407,28 @@ Uw documenten worden nooit verzonden: de detectie gebeurt volledig op deze compu
   <data name="TexteIllisible" xml:space="preserve">
     <value>De tekst van pagina {0} kon niet worden gelezen ({1}): gebruik het gereedschap Rechthoek.</value>
   </data>
+  <data name="ModeleInstalle" xml:space="preserve">
+    <value>Het AI-model is geïnstalleerd ({0} MB).</value>
+  </data>
+  <data name="ModeleAbsent" xml:space="preserve">
+    <value>Het AI-model is niet geïnstalleerd ({0} MB te downloaden). ‘Namen en adressen detecteren’ stelt voor het te downloaden.</value>
+  </data>
+  <data name="Desinstaller" xml:space="preserve">
+    <value>Lokale AI verwijderen</value>
+  </data>
+  <data name="DesinstallerTitre" xml:space="preserve">
+    <value>Lokale AI verwijderen?</value>
+  </data>
+  <data name="DesinstallerQuestion" xml:space="preserve">
+    <value>De bestanden van het AI-model ({0} MB) worden verwijderd. Om weer namen en adressen te detecteren, moet u ze opnieuw downloaden.</value>
+  </data>
+  <data name="DesinstallerBouton" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="Conserver" xml:space="preserve">
+    <value>Behouden</value>
+  </data>
+  <data name="Desinstallee" xml:space="preserve">
+    <value>De lokale AI is verwijderd.</value>
+  </data>
 </root>

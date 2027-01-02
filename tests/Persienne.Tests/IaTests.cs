@@ -62,6 +62,71 @@ public sealed class IaTests : IDisposable
     }
 
     [Fact]
+    public void Uninstall_removes_the_model_and_download_leftovers_but_nothing_else()
+    {
+        var modele = Path.Combine(_dossier, "revision");
+        var reste = $"{modele}.{Guid.NewGuid():N}.tmp";
+        var autres = new[] { $"{modele}.mes-notes.tmp", Path.Combine(_dossier, "autre-revision") };
+        foreach (var dossier in autres.Append(modele).Append(reste))
+        {
+            Directory.CreateDirectory(dossier);
+            File.WriteAllText(Path.Combine(dossier, "b.bin"), "contenu");
+        }
+
+        var reglages = Path.Combine(_dossier, "theme");
+        File.WriteAllText(reglages, "sombre");
+
+        ModeleIa.Desinstaller(modele);
+        ModeleIa.Desinstaller(modele); // déjà désinstallé : sans effet
+
+        Assert.Equal(autres.Append(reglages).Order(), Directory.GetFileSystemEntries(_dossier).Order());
+        Assert.All(autres, d => Assert.True(File.Exists(Path.Combine(d, "b.bin"))));
+    }
+
+    [Fact]
+    public void Uninstall_without_any_model_folder_does_nothing()
+    {
+        var parent = Path.Combine(_dossier, "jamais-cree");
+
+        ModeleIa.Desinstaller(Path.Combine(parent, "revision"));
+
+        Assert.False(Directory.Exists(parent));
+    }
+
+    [Fact]
+    public void Uninstall_that_is_refused_says_why_and_keeps_the_model_whole()
+    {
+        var parent = Path.Combine(_dossier, "modeles");
+        var modele = Path.Combine(parent, "revision");
+        Directory.CreateDirectory(modele);
+        var fichier = Path.Combine(modele, "b.bin");
+        File.WriteAllText(fichier, "contenu");
+
+        // Sous Windows, un fichier ouvert sans partage ; ailleurs, un dossier parent sans droit d'écriture.
+        using var verrou = OperatingSystem.IsWindows() ? File.Open(fichier, FileMode.Open, FileAccess.Read, FileShare.None) : null;
+        if (!OperatingSystem.IsWindows())
+        {
+            File.SetUnixFileMode(parent, UnixFileMode.UserRead | UnixFileMode.UserExecute);
+        }
+
+        try
+        {
+            var erreur = Assert.Throws<PersienneException>(() => ModeleIa.Desinstaller(modele));
+
+            Assert.Contains(modele, erreur.Message);
+            Assert.DoesNotContain("modele installer", erreur.Message);
+            Assert.True(File.Exists(fichier));
+        }
+        finally
+        {
+            if (!OperatingSystem.IsWindows())
+            {
+                File.SetUnixFileMode(parent, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            }
+        }
+    }
+
+    [Fact]
     public void Chunks_overlap_and_cover_every_word()
     {
         // Des mots de 1 à 16 jetons : les deux limites, en mots et en jetons, sont atteintes.

@@ -33,4 +33,7 @@
   <data name="InstallationImpossible" xml:space="preserve">
     <value>Le modèle n'a pas pu être installé dans « {0} » : {1}</value>
   </data>
+  <data name="DesinstallationImpossible" xml:space="preserve">
+    <value>Le modèle d'IA n'a pas pu être entièrement supprimé de « {0} » : {1} Fermez les autres fenêtres de Persienne, puis réessayez.</value>
+  </data>
 </root>

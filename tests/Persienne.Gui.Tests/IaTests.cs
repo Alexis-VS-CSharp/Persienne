@@ -184,6 +184,104 @@ public sealed class IaTests : BancDeFenetre
         Assert.Single(fenetre.Propositions);
     }
 
+    /// <summary>Les Réglages ouverts, sur un faux modèle installé que la suppression fait disparaître.</summary>
+    private static Func<int> OuvrirReglages(FenetrePrincipale fenetre)
+    {
+        var suppressions = 0;
+        fenetre.ModeleInstalle = () => suppressions == 0;
+        fenetre.DesinstallerModele = () => suppressions++;
+        Cliquer(fenetre, fenetre.BoutonReglages);
+        return () => suppressions;
+    }
+
+    private static async Task Jusqua(Func<bool> condition)
+    {
+        for (var i = 0; i < 500 && !condition(); i++)
+        {
+            await Task.Delay(10);
+            Stabiliser();
+        }
+
+        Assert.True(condition());
+    }
+
+    /// <summary>Clique à la souris le bouton de désinstallation, plus bas que la fenêtre tant qu'on n'a pas défilé.</summary>
+    private static void Desinstaller(FenetrePrincipale fenetre)
+    {
+        fenetre.BoutonDesinstaller.BringIntoView();
+        Stabiliser();
+        Cliquer(fenetre, fenetre.BoutonDesinstaller);
+    }
+
+    private static void Repondre(FenetrePrincipale fenetre, string bouton)
+    {
+        var question = Assert.Single(fenetre.OwnedWindows);
+        Cliquer(question, question.GetVisualDescendants().OfType<Button>().Single(b => Equals(b.Content, bouton)));
+    }
+
+    [AvaloniaFact]
+    public async Task Uninstall_needs_a_confirmation_and_the_next_detection_asks_to_download_again()
+    {
+        var fenetre = await Ouvrir(Lignes("Paul Durand"));
+        Simuler(fenetre, "Paul Durand");
+        await Detecter(fenetre);
+        var zones = fenetre.Propositions.ToArray();
+        var suppressions = OuvrirReglages(fenetre);
+        var mo = Persienne.Ia.ModeleIa.Taille / 1_000_000;
+        Assert.Equal($"Le modèle d’IA est installé ({mo} Mo).", fenetre.EtatModele.Text);
+
+        // Refus par le bouton, par Échap puis par Entrée : rien n'est supprimé.
+        foreach (var touche in new PhysicalKey?[] { null, PhysicalKey.Escape, PhysicalKey.Enter })
+        {
+            Desinstaller(fenetre);
+            if (touche is { } t)
+            {
+                var question = Assert.Single(fenetre.OwnedWindows);
+                question.KeyPressQwerty(t, RawInputModifiers.None);
+                Stabiliser();
+            }
+            else
+            {
+                Repondre(fenetre, "Conserver");
+            }
+
+            await Jusqua(() => fenetre.BoutonDesinstaller.IsEffectivelyEnabled);
+            Assert.Equal(0, suppressions());
+        }
+
+        Desinstaller(fenetre);
+        Repondre(fenetre, "Désinstaller");
+        await Jusqua(() => fenetre.Message.Text == "L’IA locale a été désinstallée.");
+
+        Assert.Equal(1, suppressions());
+        Assert.False(fenetre.BoutonDesinstaller.IsEffectivelyEnabled);
+        Assert.StartsWith("Le modèle d’IA n’est pas installé", fenetre.EtatModele.Text);
+
+        Cliquer(fenetre, fenetre.BoutonFermerReglages);
+        Assert.Equal(zones, fenetre.Propositions);
+        Assert.True(fenetre.Relecture.IsVisible);
+        var demandes = 0;
+        fenetre.ConfirmerTelechargement = () => Task.FromResult(++demandes < 0);
+        await Detecter(fenetre);
+        Assert.Equal(1, demandes);
+    }
+
+    [AvaloniaFact]
+    public async Task Failed_uninstall_says_why_and_leaves_the_application_usable()
+    {
+        var fenetre = await Ouvrir(Lignes("Paul"));
+        OuvrirReglages(fenetre);
+        fenetre.DesinstallerModele = () => throw new PersienneException("Le fichier est utilisé.");
+        fenetre.ConfirmerDesinstallation = () => Task.FromResult(true);
+
+        Desinstaller(fenetre);
+        await Jusqua(() => fenetre.Message.Text == "Le fichier est utilisé.");
+
+        Assert.True(fenetre.BoutonDesinstaller.IsEffectivelyEnabled); // on peut réessayer
+        Cliquer(fenetre, fenetre.BoutonFermerReglages);
+        Assert.True(fenetre.BoutonDetecter.IsEffectivelyEnabled);
+    }
+
     [AvaloniaTheory]
     [InlineData(false)]
     [InlineData(true)]

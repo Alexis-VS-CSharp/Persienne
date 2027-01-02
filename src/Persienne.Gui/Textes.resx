@@ -407,4 +407,28 @@ Your documents are never sent: detection takes place entirely on this computer.<
   <data name="TexteIllisible" xml:space="preserve">
     <value>The text of page {0} could not be read ({1}): use the Rectangle tool.</value>
   </data>
+  <data name="ModeleInstalle" xml:space="preserve">
+    <value>The AI model is installed ({0} MB).</value>
+  </data>
+  <data name="ModeleAbsent" xml:space="preserve">
+    <value>The AI model is not installed ({0} MB to download). “Detect names and addresses” will offer to download it.</value>
+  </data>
+  <data name="Desinstaller" xml:space="preserve">
+    <value>Uninstall the local AI</value>
+  </data>
+  <data name="DesinstallerTitre" xml:space="preserve">
+    <value>Uninstall the local AI?</value>
+  </data>
+  <data name="DesinstallerQuestion" xml:space="preserve">
+    <value>The AI model files ({0} MB) will be deleted. To detect names and addresses again, you will have to download them again.</value>
+  </data>
+  <data name="DesinstallerBouton" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="Conserver" xml:space="preserve">
+    <value>Keep it</value>
+  </data>
+  <data name="Desinstallee" xml:space="preserve">
+    <value>The local AI has been uninstalled.</value>
+  </data>
 </root>

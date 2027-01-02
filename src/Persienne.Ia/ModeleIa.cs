@@ -4,7 +4,8 @@ using Persienne.Core.Modele;
 namespace Persienne.Ia;
 
 /// <summary>
-/// Le modèle d'IA sur la machine : son dossier et son unique téléchargement, le seul accès réseau de Persienne.
+/// Le modèle d'IA sur la machine : son dossier et son unique téléchargement, le seul accès réseau de Persienne,
+/// et sa suppression.
 /// </summary>
 public static class ModeleIa
 {
@@ -113,6 +114,46 @@ public static class ModeleIa
             {
                 Directory.Delete(provisoire, recursive: true);
             }
+        }
+    }
+
+    /// <summary>
+    /// Supprime le modèle et les restes de téléchargement. Le dossier parent reste : PERSIENNE_MODELES peut désigner un
+    /// dossier de la personne.
+    /// </summary>
+    public static void Desinstaller() => Desinstaller(Dossier);
+
+    internal static void Desinstaller(string dossier)
+    {
+        var enCours = dossier;
+        try
+        {
+            // Renommé d'abord : sous Windows, un fichier ouvert ailleurs refuse le renommage et le modèle reste entier,
+            // au lieu d'être à moitié supprimé.
+            if (Directory.Exists(dossier))
+            {
+                Directory.Move(dossier, dossier + $".{Guid.NewGuid():N}.tmp");
+            }
+
+            var parent = Path.GetDirectoryName(dossier)!;
+            if (!Directory.Exists(parent))
+            {
+                return;
+            }
+
+            var prefixe = Path.GetFileName(dossier) + ".";
+            foreach (var reste in Directory.GetDirectories(parent, prefixe + "*.tmp"))
+            {
+                if (Guid.TryParseExact(Path.GetFileName(reste)[prefixe.Length..^".tmp".Length], "N", out _))
+                {
+                    enCours = reste;
+                    Directory.Delete(reste, recursive: true);
+                }
+            }
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            throw new PersienneException(Textes.Formater("DesinstallationImpossible", enCours, e.Message), e);
         }
     }
 
