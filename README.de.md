@@ -19,12 +19,13 @@ verändert.**
 ## Persienne herunterladen
 
 <p>
-  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/de%20dark.svg" alt="Im Microsoft Store herunterladen" height="56"></a>
+  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/de%20dark.svg" alt="Im Microsoft Store herunterladen" width="266"></a>
 </p>
 
 **Unter Windows installieren Sie Persienne am besten aus dem Microsoft Store (empfohlen)**, ohne
-Warnbildschirm; siehe [Aus dem Microsoft Store](#aus-dem-microsoft-store). Die folgenden
-direkten Downloads werden weiterhin angeboten, für Windows wie für Linux.
+Warnbildschirm: Der Store wählt die zu Ihrem Prozessor passende Version und hält sie aktuell
+(mindestens Windows 10 Version 1809). Die folgenden direkten Downloads werden weiterhin
+angeboten, für Windows wie für Linux.
 
 Öffnen Sie die Seite mit den Versionen: <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
 Wird die Seite nicht gefunden, melden Sie sich bei GitHub mit einem Konto an, das Zugriff auf
@@ -52,20 +53,6 @@ Sie **Einstellungen**, **System**, **Info**, und lesen Sie die Zeile **Systemtyp
 
 - „x64-basierter Prozessor“ (auch AMD64 genannt): Nehmen Sie eine **x64**-Datei;
 - „ARM-basierter Prozessor“: Nehmen Sie eine **arm64**-Datei.
-
-### Aus dem Microsoft Store
-
-Unter Windows ist dies der empfohlene Weg. Klicken Sie auf die Schaltfläche oben, oder suchen
-Sie Persienne in der App **Microsoft Store** von Windows (mindestens Windows 10 Version 1809):
-
-- ohne den Bildschirm „Der Computer wurde durch Windows geschützt“, weil Microsoft die Anwendung
-  signiert;
-- der Store wählt die zu Ihrem Prozessor passende Version und aktualisiert Persienne;
-- beim Deinstallieren dieser Version kann **auch das heruntergeladene KI-Modell gelöscht
-  werden**, das Sie dann nach einer Neuinstallation erneut herunterladen müssten (dieses
-  Verhalten wurde nicht geprüft).
-
-Die folgenden Anweisungen betreffen die von GitHub heruntergeladenen Dateien.
 
 ### Mit dem Installationsprogramm
 
@@ -123,6 +110,9 @@ Solange Persienne installiert ist, geht es am einfachsten mit der Schaltfläche 
 deinstallieren** in den [Einstellungen](#die-einstellungen). Sonst fügen Sie `%LOCALAPPDATA%` in
 die Adressleiste des Datei-Explorers ein, drücken Sie die Eingabetaste und löschen Sie dann den
 Ordner `Persienne` (er enthält auch Ihre Einstellungen).
+
+Beim Deinstallieren der Version aus dem Microsoft Store kann **auch das heruntergeladene
+KI-Modell gelöscht werden** (dieses Verhalten wurde nicht geprüft).
 
 ## Unter Linux installieren
 

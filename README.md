@@ -18,12 +18,12 @@ drawing placed on top. **Your original file is never modified.**
 ## Download Persienne
 
 <p>
-  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" height="56"></a>
+  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="234"></a>
 </p>
 
 **On Windows, install Persienne from the Microsoft Store (recommended)**, without any warning
-screen; see [From the Microsoft Store](#from-the-microsoft-store). The direct downloads below
-remain available, for Windows and for Linux.
+screen: the Store picks the version for your processor and keeps it up to date (Windows 10
+version 1809 at least). The direct downloads below remain available, for Windows and for Linux.
 
 Open the releases page: <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
 If the page cannot be found, sign in to GitHub with an account that has access to this
@@ -51,18 +51,6 @@ You need a PC running 64-bit Windows. To find out which processor it has, open
 
 - “x64-based processor” (also called AMD64): take an **x64** file;
 - “ARM-based processor”: take an **arm64** file.
-
-### From the Microsoft Store
-
-On Windows, this is the recommended way. Click the button above, or search for Persienne in the
-**Microsoft Store** app in Windows (Windows 10 version 1809 at least):
-
-- without the “Windows protected your PC” screen, because Microsoft signs the application;
-- the Store chooses the version suited to your processor and updates Persienne;
-- uninstalling this version may **also delete the downloaded AI model**, which you would then
-  have to download again after reinstalling (this behaviour has not been checked).
-
-The instructions that follow are about the files downloaded from GitHub.
 
 ### With the installer
 
@@ -114,6 +102,9 @@ stays on the PC.
 While Persienne is installed, the easiest way is the **Uninstall the local AI** button in the
 [Settings](#the-settings). Otherwise, paste `%LOCALAPPDATA%` into the address bar of File
 Explorer, press Enter, then delete the `Persienne` folder (it also holds your settings).
+
+Uninstalling the Microsoft Store version may **also delete the downloaded AI model** (this has
+not been checked).
 
 ## Install on Linux
 

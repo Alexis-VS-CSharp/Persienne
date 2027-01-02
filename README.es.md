@@ -18,12 +18,13 @@ definitiva: no es un simple dibujo puesto encima. **Su archivo original nunca se
 ## Descargar Persienne
 
 <p>
-  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Consíguelo en Microsoft Store" height="56"></a>
+  <a href="https://apps.microsoft.com/detail/9nw4k8wnr379"><img src="https://get.microsoft.com/images/es%20dark.svg" alt="Consíguelo en Microsoft Store" width="234"></a>
 </p>
 
 **En Windows, instale Persienne desde Microsoft Store (recomendado)**, sin ninguna pantalla de
-advertencia; consulte [Desde Microsoft Store](#desde-microsoft-store). Las descargas directas
-siguientes se siguen ofreciendo, para Windows y para Linux.
+advertencia: la tienda elige la versión adecuada para su procesador y la mantiene actualizada
+(como mínimo Windows 10 versión 1809). Las descargas directas siguientes se siguen ofreciendo,
+para Windows y para Linux.
 
 Abra la página de versiones: <https://github.com/Alexis-VS-CSharp/Persienne/releases>.
 Si la página no se encuentra, inicie sesión en GitHub con una cuenta que tenga acceso a este
@@ -51,19 +52,6 @@ Necesita un PC con Windows de 64 bits. Para saber qué procesador tiene, abra **
 
 - «procesador x64» (también llamado AMD64): elija un archivo **x64**;
 - «procesador ARM» («procesador basado en ARM»): elija un archivo **arm64**.
-
-### Desde Microsoft Store
-
-En Windows, es la vía recomendada. Haga clic en el botón de arriba, o busque Persienne en la
-aplicación **Microsoft Store** de Windows (como mínimo Windows 10 versión 1809):
-
-- sin la pantalla «Windows protegió su PC», porque Microsoft firma la aplicación;
-- la tienda elige la versión adecuada para su procesador y actualiza Persienne;
-- al desinstalar esta versión **puede que también se elimine el modelo de IA** descargado, que
-  entonces habría que descargar de nuevo tras reinstalar (este comportamiento no se ha
-  comprobado).
-
-Las instrucciones siguientes se refieren a los archivos descargados desde GitHub.
 
 ### Con el instalador
 
@@ -117,6 +105,9 @@ Mientras Persienne está instalado, lo más sencillo es el botón **Desinstalar 
 los [Ajustes](#los-ajustes). Si no, pegue `%LOCALAPPDATA%` en la barra de direcciones del
 Explorador de archivos, pulse Intro y después elimine la carpeta `Persienne` (contiene también
 sus ajustes).
+
+Al desinstalar la versión de Microsoft Store **puede que también se elimine el modelo de IA**
+descargado (este comportamiento no se ha comprobado).
 
 ## Instalar en Linux
 
