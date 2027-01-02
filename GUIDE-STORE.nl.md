@@ -157,11 +157,16 @@ U hebt er minstens één nodig, in **PNG**-formaat, van **1366 × 768 pixels of 
 
 1. Installeer de GitHub-versie van Persienne en open een **verzonnen** PDF, zonder echte
    persoonsgegevens: de schermafbeelding wordt openbaar.
+   Vraagt Persienne of er naar nieuwe versies moet worden gezocht, klik dan eerst op
+   **Weigeren**, zodat de vraag niet op de schermafbeelding staat.
 2. Markeer enkele zones en vergroot het venster tot volledig scherm.
 3. Druk tegelijk op de **Windows**-toets en de toets **Print Screen**. De afbeelding wordt
    opgeslagen in **Afbeeldingen**, **Schermopnamen**.
 4. De afmetingen staan in **Eigenschappen**, tabblad **Details**. U hebt een scherm van minstens
    1366 × 768 nodig.
+
+Voor een schermafbeelding in een andere taal kiest u die in de **Instellingen**, waarna u
+Persienne sluit en opnieuw opent.
 
 ### Insturen
 
@@ -352,10 +357,10 @@ Persienne is a classic .NET desktop application (Win32, Avalonia UI) packaged as
 Plak in **Notes for certification** (Opmerkingen voor certificering):
 
 ```text
-No account needed. The user interface follows the Windows display language (English, French, German, Dutch or Spanish); the button names below are the English ones.
+No account needed. The user interface follows the Windows display language (English, French, German, Dutch or Spanish) unless another language is chosen in Settings (applied at the next start); the button names below are the English ones.
 1. Click "Open a PDF…" and open any PDF containing text.
 2. Select text or draw a rectangle ("Rectangle"), then click "Export redacted copy…".
-Optional: "Detect names and addresses" asks for consent, then downloads a 476 MB AI model from huggingface.co (click "Download (476 MB)"). After an AI detection, click "Confirm review" before exporting. The rest of the app works offline without the model.
+Optional: "Detect names and addresses" asks for consent, then downloads a 476 MB AI model from huggingface.co (click "Download (476 MB)"). After an AI detection, click "Confirm review" before exporting. The rest of the app works offline without the model, which can be uninstalled in Settings. This Store version does not check for updates: the model download is its only network access.
 ```
 
 Lees alles na en klik dan op **Submit to the Store**. De certificering duurt doorgaans tot **drie
@@ -391,4 +396,4 @@ Documentatie: [lijst met onderdelen van een inzending](https://learn.microsoft.c
    gebruiken, en dan blijft ze bestaan. Verbeter daarna de README volgens wat u vaststelt.
 4. **Elke nieuwe versie wordt met de hand ingestuurd**: herhaal stap 5, maak dan in Partner
    Center een update van de inzending, vervang het pakket en stuur in. Publiceren op GitHub werkt
-   de Store niet bij.
+   de Store niet bij, en de Store-versie zoekt niet op GitHub naar updates.

@@ -151,11 +151,16 @@ You need at least one, in **PNG** format, **1366 × 768 pixels or larger**.
 
 1. Install the GitHub version of Persienne and open a **made-up** PDF, with no real personal data:
    the screenshot will be public.
+   If Persienne asks whether to check for new versions, click **Decline** first, so that the
+   question is not in the screenshot.
 2. Mark a few areas, and maximise the window to full screen.
 3. Press the **Windows** key and the **Print Screen** key at the same time. The image is saved in
    **Pictures**, **Screenshots**.
 4. Its dimensions are shown in **Properties**, **Details** tab. You need a screen of at least
    1366 × 768.
+
+To take a screenshot in another language, choose it in **Settings**, then close Persienne and
+open it again.
 
 ### Submit
 
@@ -342,10 +347,10 @@ Persienne is a classic .NET desktop application (Win32, Avalonia UI) packaged as
 In **Notes for certification** (notes to the tester), paste:
 
 ```text
-No account needed. The user interface follows the Windows display language (English, French, German, Dutch or Spanish); the button names below are the English ones.
+No account needed. The user interface follows the Windows display language (English, French, German, Dutch or Spanish) unless another language is chosen in Settings (applied at the next start); the button names below are the English ones.
 1. Click "Open a PDF…" and open any PDF containing text.
 2. Select text or draw a rectangle ("Rectangle"), then click "Export redacted copy…".
-Optional: "Detect names and addresses" asks for consent, then downloads a 476 MB AI model from huggingface.co (click "Download (476 MB)"). After an AI detection, click "Confirm review" before exporting. The rest of the app works offline without the model.
+Optional: "Detect names and addresses" asks for consent, then downloads a 476 MB AI model from huggingface.co (click "Download (476 MB)"). After an AI detection, click "Confirm review" before exporting. The rest of the app works offline without the model, which can be uninstalled in Settings. This Store version does not check for updates: the model download is its only network access.
 ```
 
 Proofread, then click **Submit to the Store**. Certification generally takes up to **three
@@ -379,4 +384,4 @@ Documentation: [list of submission items](https://learn.microsoft.com/en-us/wind
    remain. Then correct the README according to what you observe.
 4. **Each new version is submitted by hand**: redo step 5, then, in Partner Center, create an
    update of the submission, replace the package and submit. Publishing on GitHub does not update
-   the Store.
+   the Store, and the Store version does not look for updates on GitHub.

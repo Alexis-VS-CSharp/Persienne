@@ -2,7 +2,7 @@ English | [Français](CONFIDENTIALITE.fr.md) | [Deutsch](CONFIDENTIALITE.de.md) 
 
 # Persienne privacy policy
 
-Last updated: 31 December 2026.
+Last updated: 2 January 2027.
 
 This policy is published by the publisher of Persienne (GitHub account
 [Alexis-VS-CSharp](https://github.com/Alexis-VS-CSharp)). It applies to the Persienne application,
@@ -11,6 +11,8 @@ however you install it, and to its command line.
 ## In short
 
 - Your documents are processed on your computer. Persienne does not send them anywhere.
+- The application uses the Internet for two things only: downloading its AI model, and looking for
+  and downloading an update from GitHub. The second does not happen at startup unless you accept it.
 - Persienne has no user account, no telemetry, no usage statistics and no advertising.
 - The publisher of Persienne receives no data from the application.
 
@@ -24,7 +26,9 @@ The application keeps no history and no copy of your documents. The command line
 request, write a file listing the passages found: it contains those passages in clear text. It
 stays on your computer, and it is up to you to delete it.
 
-## The only Internet access: the AI model
+## The two Internet accesses
+
+### The AI model
 
 To find names and addresses, Persienne needs an AI model (about 476 MB). It is downloaded only if
 you ask for it: in the application, after clicking **Download**; on the command line, with the
@@ -36,14 +40,39 @@ connection. Persienne sends them no document and no extract from a document. How
 processes this information is described in its
 [privacy policy](https://huggingface.co/privacy).
 
-Once the model has been downloaded, Persienne works offline.
+### Updates
+
+The application can ask GitHub whether a newer version of Persienne exists. The command line never
+does.
+
+- **At startup**, only if you accept. The check is off until then: Persienne asks you once, and you
+  can change your answer at any time in **Settings**, with **Check at startup**.
+- **On request**, with the **Check for updates** button in Settings. It asks GitHub too, even if the
+  check at startup is off.
+- **Download**: a newer version is downloaded only after you click **Download and install**, from
+  the address given by its GitHub release (GitHub redirects to its file servers).
+
+GitHub then sees your **IP address** and the connection information, including the name of the
+application, Persienne. No document, no extract from a document and no identifier is sent. How
+GitHub processes this information is described in its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+The **Open the releases page** button, when shown, opens GitHub in your web browser.
+
+The Microsoft Store version does not do this check and downloads no update: the Store takes care of
+updates.
+
+Apart from these two accesses, the application works offline.
 
 ## What is stored on your computer
 
 In a `Persienne` folder within your application data:
 
-- the AI model, if you downloaded it;
-- the colour theme you chose.
+- the AI model, if you downloaded it. You can uninstall it in Settings, under **Local AI**, with
+  **Uninstall**;
+- the colour theme you chose;
+- the language you chose in Settings;
+- your choice about checking for updates at startup;
+- the update file you downloaded, in the `telechargements` subfolder. On Linux it is deleted once
+  the update is installed; on Windows, or if the installation does not complete, it stays there.
 
 You can delete this folder at any time. The [README](README.md) explains where to find it.
 

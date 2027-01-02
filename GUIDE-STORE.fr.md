@@ -153,11 +153,16 @@ Il en faut au moins une, au format **PNG**, de **1366 × 768 pixels ou plus**.
 
 1. Installez la version GitHub de Persienne et ouvrez un PDF **inventé**, sans vraie donnée
    personnelle : la capture sera publique.
+   Si Persienne demande s'il faut vérifier les nouvelles versions, cliquez d'abord sur
+   **Refuser**, pour que la question ne soit pas sur la capture.
 2. Marquez quelques zones, et agrandissez la fenêtre en plein écran.
 3. Appuyez sur la touche **Windows** et la touche **Impr. écran** en même temps. L'image est
    rangée dans **Images**, **Captures d'écran**.
 4. Ses dimensions s'affichent dans **Propriétés**, onglet **Détails**. Il faut un écran d'au
    moins 1366 × 768.
+
+Pour une capture dans une autre langue, choisissez-la dans les **Réglages**, puis fermez
+Persienne et rouvrez-le.
 
 ### Envoyer
 
@@ -345,10 +350,10 @@ Persienne is a classic .NET desktop application (Win32, Avalonia UI) packaged as
 Dans **Notes for certification** (notes au testeur), collez :
 
 ```text
-No account needed. The user interface follows the Windows display language (English, French, German, Dutch or Spanish); the button names below are the English ones.
+No account needed. The user interface follows the Windows display language (English, French, German, Dutch or Spanish) unless another language is chosen in Settings (applied at the next start); the button names below are the English ones.
 1. Click "Open a PDF…" and open any PDF containing text.
 2. Select text or draw a rectangle ("Rectangle"), then click "Export redacted copy…".
-Optional: "Detect names and addresses" asks for consent, then downloads a 476 MB AI model from huggingface.co (click "Download (476 MB)"). After an AI detection, click "Confirm review" before exporting. The rest of the app works offline without the model.
+Optional: "Detect names and addresses" asks for consent, then downloads a 476 MB AI model from huggingface.co (click "Download (476 MB)"). After an AI detection, click "Confirm review" before exporting. The rest of the app works offline without the model, which can be uninstalled in Settings. This Store version does not check for updates: the model download is its only network access.
 ```
 
 Relisez, puis cliquez sur **Submit to the Store**. La certification prend en général jusqu'à
@@ -385,4 +390,5 @@ Documentation : [liste des éléments d'une soumission](https://learn.microsoft.
    et il restera. Corrigez ensuite le README selon ce que vous constatez.
 4. **Chaque nouvelle version se soumet à la main** : refaites l'étape 5, puis, dans Partner
    Center, créez une mise à jour de la soumission, remplacez le paquet et envoyez. Publier sur
-   GitHub ne met pas le Store à jour.
+   GitHub ne met pas le Store à jour, et la version du Store ne cherche pas de mise à jour sur
+   GitHub.

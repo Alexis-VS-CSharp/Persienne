@@ -155,11 +155,15 @@ Hace falta al menos una, en formato **PNG**, de **1366 × 768 píxeles o más**.
 
 1. Instale la versión de GitHub de Persienne y abra un PDF **inventado**, sin datos personales
    reales: la captura será pública.
+   Si Persienne pregunta si debe buscar versiones nuevas, haga clic primero en **Rechazar**,
+   para que la pregunta no salga en la captura.
 2. Marque algunas zonas y maximice la ventana a pantalla completa.
 3. Pulse a la vez la tecla **Windows** y la tecla **Impr Pant**. La imagen se guarda en
    **Imágenes**, **Capturas de pantalla**.
 4. Sus dimensiones aparecen en **Propiedades**, pestaña **Detalles**. Hace falta una pantalla de
    al menos 1366 × 768.
+
+Para una captura en otro idioma, elíjalo en **Ajustes**, cierre Persienne y vuelva a abrirlo.
 
 ### Enviar
 
@@ -349,10 +353,10 @@ Persienne is a classic .NET desktop application (Win32, Avalonia UI) packaged as
 En **Notes for certification** (Notas para la certificación), pegue:
 
 ```text
-No account needed. The user interface follows the Windows display language (English, French, German, Dutch or Spanish); the button names below are the English ones.
+No account needed. The user interface follows the Windows display language (English, French, German, Dutch or Spanish) unless another language is chosen in Settings (applied at the next start); the button names below are the English ones.
 1. Click "Open a PDF…" and open any PDF containing text.
 2. Select text or draw a rectangle ("Rectangle"), then click "Export redacted copy…".
-Optional: "Detect names and addresses" asks for consent, then downloads a 476 MB AI model from huggingface.co (click "Download (476 MB)"). After an AI detection, click "Confirm review" before exporting. The rest of the app works offline without the model.
+Optional: "Detect names and addresses" asks for consent, then downloads a 476 MB AI model from huggingface.co (click "Download (476 MB)"). After an AI detection, click "Confirm review" before exporting. The rest of the app works offline without the model, which can be uninstalled in Settings. This Store version does not check for updates: the model download is its only network access.
 ```
 
 Revise y haga clic en **Submit to the Store**. La certificación suele tardar hasta **tres días
@@ -387,4 +391,4 @@ Documentación: [lista de elementos de un envío](https://learn.microsoft.com/es
    permanecerá. Corrija después el README según lo que observe.
 4. **Cada nueva versión se envía a mano**: repita el paso 5 y después, en Partner Center, cree
    una actualización del envío, sustituya el paquete y envíe. Publicar en GitHub no actualiza la
-   Store.
+   Store, y la versión de la Store no busca actualizaciones en GitHub.

@@ -163,11 +163,16 @@ Sie benötigen mindestens einen, im Format **PNG**, mit **1366 × 768 Pixeln ode
 
 1. Installieren Sie die GitHub-Version von Persienne und öffnen Sie eine **erfundene** PDF-Datei
    ohne echte personenbezogene Daten: Der Screenshot wird öffentlich sein.
+   Fragt Persienne, ob nach neuen Versionen gesucht werden soll, klicken Sie zuerst auf
+   **Ablehnen**, damit die Frage nicht auf dem Screenshot erscheint.
 2. Markieren Sie einige Bereiche und vergrößern Sie das Fenster auf den ganzen Bildschirm.
 3. Drücken Sie gleichzeitig die **Windows**-Taste und die Taste **Druck**. Das Bild wird unter
    **Bilder**, **Bildschirmfotos** abgelegt.
 4. Seine Abmessungen stehen unter **Eigenschaften**, Reiter **Details**. Sie benötigen einen
    Bildschirm mit mindestens 1366 × 768.
+
+Für einen Screenshot in einer anderen Sprache wählen Sie diese in den **Einstellungen**,
+schließen Persienne und öffnen es erneut.
 
 ### Einsenden
 
@@ -358,10 +363,10 @@ Persienne is a classic .NET desktop application (Win32, Avalonia UI) packaged as
 Fügen Sie in **Notes for certification** (Hinweise für Zertifizierung) ein:
 
 ```text
-No account needed. The user interface follows the Windows display language (English, French, German, Dutch or Spanish); the button names below are the English ones.
+No account needed. The user interface follows the Windows display language (English, French, German, Dutch or Spanish) unless another language is chosen in Settings (applied at the next start); the button names below are the English ones.
 1. Click "Open a PDF…" and open any PDF containing text.
 2. Select text or draw a rectangle ("Rectangle"), then click "Export redacted copy…".
-Optional: "Detect names and addresses" asks for consent, then downloads a 476 MB AI model from huggingface.co (click "Download (476 MB)"). After an AI detection, click "Confirm review" before exporting. The rest of the app works offline without the model.
+Optional: "Detect names and addresses" asks for consent, then downloads a 476 MB AI model from huggingface.co (click "Download (476 MB)"). After an AI detection, click "Confirm review" before exporting. The rest of the app works offline without the model, which can be uninstalled in Settings. This Store version does not check for updates: the model download is its only network access.
 ```
 
 Lesen Sie alles noch einmal durch und klicken Sie dann auf **Submit to the Store**. Die
@@ -399,4 +404,5 @@ Dokumentation: [Liste der Bestandteile einer Übermittlung](https://learn.micros
    Beobachtungen.
 4. **Jede neue Version wird von Hand übermittelt**: Wiederholen Sie Schritt 5, erstellen Sie dann
    im Partner Center eine Aktualisierung der Übermittlung, ersetzen Sie das Paket und senden Sie
-   sie ein. Eine Veröffentlichung auf GitHub aktualisiert den Store nicht.
+   sie ein. Eine Veröffentlichung auf GitHub aktualisiert den Store nicht, und die Store-Version sucht nicht
+   auf GitHub nach Updates.
