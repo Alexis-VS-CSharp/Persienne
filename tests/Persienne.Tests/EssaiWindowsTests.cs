@@ -11,11 +11,13 @@ public sealed class EssaiWindowsTests : IDisposable
 
     // L'installeur crée la clé .pdf pour s'inscrire dans « Ouvrir avec » : cela ne change pas sa valeur par défaut.
     [TheorieSousLinux]
-    [InlineData(null, null, null)]
-    [InlineData("AcroExch.Document", null, null)]
-    [InlineData(null, "Persienne.pdf", "l'installation a changé la valeur par défaut de .pdf.")]
-    [InlineData("AcroExch.Document", "Persienne.pdf", "l'installation a changé la valeur par défaut de .pdf.")]
-    public async Task The_trial_fails_only_when_the_default_value_of_pdf_changes(string? avant, string? ecrit, string? erreur)
+    [InlineData(null, null, false, null)]
+    [InlineData("AcroExch.Document", null, false, null)]
+    [InlineData(null, "Persienne.pdf", false, "l'installation a changé la valeur par défaut de .pdf.")]
+    [InlineData("AcroExch.Document", "Persienne.pdf", false, "l'installation a changé la valeur par défaut de .pdf.")]
+    [InlineData(null, null, true, "l'installation a laissé l'ancien nom que Windows avait retenu.")]
+    public async Task The_trial_fails_when_the_installation_touches_the_pdf_default_or_keeps_the_old_name(
+        string? avant, string? ecrit, bool nomGarde, string? erreur)
     {
         // Le registre est un dossier : une clé est un sous-dossier, une valeur un fichier, « @ » celle par défaut.
         var registre = Path.Combine(_dossier, "registre");
@@ -32,10 +34,14 @@ public sealed class EssaiWindowsTests : IDisposable
         // Comme le vrai : une clé sans valeur par défaut répond quand même à /ve, par une ligne REG_SZ.
         Outil("reg", """
             cle=$REGISTRE/${2//\\//}
+            # Un nom de valeur peut être un chemin.
+            nom=${4-}
+            nom=${nom//\//_}
+            if [ "$1" = add ]; then mkdir -p "$cle"; echo "$6" > "$cle/$nom"; exit; fi
             [ -d "$cle" ] || exit 1
             case ${3-} in
               /ve) echo "    (Default)    REG_SZ    $(cat "$cle/@" 2>/dev/null || echo '(value not set)')" ;;
-              /v) [ -f "$cle/$4" ] || exit 1; echo "    $4    REG_SZ    $(cat "$cle/$4")" ;;
+              /v) [ -f "$cle/$nom" ] || exit 1; echo "    $4    REG_SZ    $(cat "$cle/$nom")" ;;
             esac
             """);
         // [Microsoft.Win32.Registry]::GetValue ne rend rien pour une clé absente, une ligne vide faute de valeur.
@@ -69,6 +75,9 @@ public sealed class EssaiWindowsTests : IDisposable
             echo '"C:\Persienne.exe" "%1"' > "$hkcu/Classes/Persienne.pdf/shell/open/command/@"
             touch "$hkcu/Classes/.pdf/OpenWithProgids/Persienne.pdf" "$hkcu/RegisteredApplications/Persienne"
             echo Persienne.pdf > "$hkcu/Persienne/Capabilities/FileAssociations/.pdf"
+            if [ -z "$NOM_GARDE" ]; then
+              rm -f "$hkcu/Classes/Local Settings/Software/Microsoft/Windows/Shell/MuiCache/"*FriendlyAppName
+            fi
             if [ -n "$ECRIT" ]; then echo "$ECRIT" > "$hkcu/Classes/.pdf/@"; fi
             """);
         // Comme Inno : la clé .pdf, qu'il a pu créer, reste après la désinstallation.
@@ -87,6 +96,7 @@ public sealed class EssaiWindowsTests : IDisposable
             ["REGISTRE"] = registre,
             ["OUTILS"] = _dossier,
             ["ECRIT"] = ecrit ?? "",
+            ["NOM_GARDE"] = nomGarde ? "oui" : "",
         });
 
         Assert.True(code == (erreur is null ? 0 : 1), journal);
